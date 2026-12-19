@@ -5,6 +5,8 @@
     "homeDescription": "Bienvenue sur MyLogbook. Découvrez les derniers articles et sujets à la une.",
     "aboutTitle": "À propos",
     "aboutDescription": "Découvrez le profil de l'auteur, son parcours et sa stack technologique.",
+    "contactTitle": "Contact",
+    "contactDescription": "Contactez-moi pour me faire part de vos retours ou pour toute demande de collaboration.",
     "postsTitle": "Publications",
     "postsDescription": "Parcourez toutes les publications couvrant la technologie, le fitness et le style de vie.",
     "adminDashboardTitle": "Tableau de bord",
@@ -26,7 +28,8 @@
   },
   "Header": {
     "articles": "Articles",
-    "about": "À propos"
+    "about": "À propos",
+    "contact": "Contact"
   },
   "SearchBar": {
     "placeholder": "Rechercher des articles, des tags, des sujets..."
@@ -171,6 +174,50 @@
           "description": "Travail en parallèle avec mes études universitaires. Expérience accumulée dans le raffinement d'un produit unique tout en collaborant avec une équipe multinationale dans l'environnement sous haute pression et interculturel d'une cuisine. Les compétences en gestion du temps et en communication forgées dans ce cadre exigeant, ainsi qu'un dévouement sans faille aux détails et à la qualité, constituent aujourd'hui le socle solide de mes valeurs professionnelles."
         }
       ]
+    }
+  },
+  "Contact": {
+    "title": "Contact",
+    "description": "Contactez-moi pour me faire part de vos retours ou pour toute demande de collaboration.",
+    "AutoReply": {
+      "subject": "Merci pour votre message",
+      "preview": "Merci pour votre message, {name}",
+      "heading": "Merci de nous avoir contactés\u00a0!",
+      "greeting": "Bonjour {name},",
+      "body": "Nous avons bien reçu votre message ci-dessous. Nous l’examinerons et vous répondrons dans les plus brefs délais.",
+      "categoryLabel": "Type de demande",
+      "yourMessage": "Votre message",
+      "noReplyNotice": "Remarque: cet e-mail a été envoyé automatiquement depuis une adresse d’envoi uniquement\u00a0; les réponses ne peuvent pas être reçues. Pour toute précision, veuillez utiliser à nouveau le formulaire de contact."
+    },
+    "ContactForm": {
+      "fields": {
+        "name": "Nom",
+        "email": "Adresse e-mail",
+        "category": "Type de demande",
+        "message": "Message"
+      },
+      "categories": {
+        "placeholder": "Veuillez sélectionner",
+        "work": "Demande professionnelle / Collaboration",
+        "feedback": "Retour sur le site",
+        "other": "Autre demande"
+      },
+      "buttons": {
+        "submit": "Envoyer",
+        "sending": "Envoi en cours..."
+      },
+      "errors": {
+        "name_required": "Le nom est requis.",
+        "email_invalid": "Veuillez entrer une adresse e-mail valide.",
+        "category_required": "Veuillez sélectionner un type de demande.",
+        "message_min_length": "Le message doit comporter au moins 10 caractères."
+      },
+      "messages": {
+        "send_success": "Votre message a été envoyé avec succès. Merci !",
+        "send_failed": "L'envoi du message a échoué. Veuillez réessayer plus tard.",
+        "server_error": "Une erreur de serveur s'est produite. Veuillez réessayer plus tard.",
+        "too_fast": "Envoi trop rapide. Veuillez patienter un instant et réessayer."
+      }
     }
   },
   "Posts": {

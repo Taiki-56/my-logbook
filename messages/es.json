@@ -5,6 +5,8 @@
     "homeDescription": "Bienvenido a MyLogbook. Descubre los últimos artículos y temas destacados.",
     "aboutTitle": "Sobre mí",
     "aboutDescription": "Conoce más sobre el perfil del autor, su trayectoria y su stack tecnológico.",
+    "contactTitle": "Contacto",
+    "contactDescription": "Contáctame para enviar tus comentarios o propuestas de trabajo.",
     "postsTitle": "Publicaciones",
     "postsDescription": "Explora todas las publicaciones sobre tecnología, fitness y estilo de vida.",
     "adminDashboardTitle": "Panel de control",
@@ -26,7 +28,8 @@
   },
   "Header": {
     "articles": "Artículos",
-    "about": "Perfil"
+    "about": "Perfil",
+    "contact": "Contacto"
   },
   "SearchBar": {
     "placeholder": "Buscar artículos, etiquetas, temas..."
@@ -171,6 +174,50 @@
           "description": "Trabajé simultáneamente con mis estudios universitarios. Experiencia acumulada en el perfeccionamiento de un solo producto mientras colaboraba con un equipo multinacional en un entorno de cocina intercultural y de alta presión. Las habilidades de gestión del tiempo y comunicación forjadas en este entorno exigente, junto con una dedicación inquebrantable a los detalles y la calidad, sirven hoy como la base firme para mis valores profesionales."
         }
       ]
+    }
+  },
+  "Contact": {
+    "title": "Contacto",
+    "description": "Contáctame para enviar tus comentarios o propuestas de trabajo.",
+    "AutoReply": {
+      "subject": "Gracias por tu mensaje",
+      "preview": "Gracias por tu mensaje, {name}",
+      "heading": "¡Gracias por contactarnos!",
+      "greeting": "Hola {name},",
+      "body": "Hemos recibido tu mensaje, que aparece a continuación. Lo revisaremos y te responderemos lo antes posible.",
+      "categoryLabel": "Tipo de consulta",
+      "yourMessage": "Tu mensaje",
+      "noReplyNotice": "Nota: este correo se envió automáticamente desde una dirección solo de envío, por lo que no se pueden recibir respuestas. Si deseas añadir algo, utiliza de nuevo el formulario de contacto."
+    },
+    "ContactForm": {
+      "fields": {
+        "name": "Nombre",
+        "email": "Correo electrónico",
+        "category": "Tipo de consulta",
+        "message": "Mensaje"
+      },
+      "categories": {
+        "placeholder": "Por favor selecciona",
+        "work": "Propuesta de trabajo / Consulta",
+        "feedback": "Comentarios sobre el sitio web",
+        "other": "Otras consultas"
+      },
+      "buttons": {
+        "submit": "Enviar mensaje",
+        "sending": "Enviando..."
+      },
+      "errors": {
+        "name_required": "El nombre es obligatorio.",
+        "email_invalid": "Por favor, introduce un correo electrónico válido.",
+        "category_required": "Por favor, selecciona un tipo de consulta.",
+        "message_min_length": "El mensaje debe tener al menos 10 caracteres."
+      },
+      "messages": {
+        "send_success": "Tu mensaje ha sido enviado con éxito. ¡Gracias!",
+        "send_failed": "Error al enviar el mensaje. Por favor, inténtalo de nuevo más tarde.",
+        "server_error": "Ocurrió un error en el servidor. Por favor, inténtalo de nuevo más tarde.",
+        "too_fast": "Enviaste el formulario demasiado rápido. Espera un momento e inténtalo de nuevo."
+      }
     }
   },
   "Posts": {
