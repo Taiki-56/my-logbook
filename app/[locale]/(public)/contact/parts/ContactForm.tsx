@@ -66,11 +66,11 @@ const ContactForm = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto p-6 bg-white rounded-lg shadow-sm">
+    <div className="p-6 md:p-8 bg-white border border-[#c1c6d7] border-solid rounded">
       {serverState?.success ? (
-        <div role="status" className="p-4 mb-6 text-green-700 bg-green-50 rounded-md">{t("messages.send_success")}</div>
+        <div role="status" className="p-4 mb-6 text-green-700 bg-green-50 rounded">{t("messages.send_success")}</div>
       ) : serverState?.message ? (
-        <div role="alert" className="p-4 mb-6 text-red-700 bg-red-50 rounded-md">{t(`messages.${serverState.message}`)}</div>
+        <div role="alert" className="p-4 mb-6 text-red-700 bg-red-50 rounded">{t(`messages.${serverState.message}`)}</div>
       ) : null}
 
       <form
@@ -94,7 +94,7 @@ const ContactForm = () => {
         <div>
           <label
             htmlFor="name"
-            className="block text-sm font-medium text-gray-700 mb-1">
+            className="block text-sm font-medium text-[#414754] mb-1">
             {t("fields.name")}
           </label>
           <input
@@ -103,7 +103,7 @@ const ContactForm = () => {
             {...register("name")}
             aria-invalid={!!errors.name}
             aria-describedby={errors.name ? "name-error" : undefined}
-            className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            className="w-full px-4 py-2 bg-[#f5f3f3] border border-[#c1c6d7] border-solid rounded text-[#1b1c1c] focus:border-[#0058c3] focus:outline-none"
             disabled={isPending}
           />
           {errors.name && <p id="name-error" className="mt-1 text-sm text-red-600">{t(`errors.${errors.name.message}`)}</p>}
@@ -112,7 +112,7 @@ const ContactForm = () => {
         <div>
           <label
             htmlFor="email"
-            className="block text-sm font-medium text-gray-700 mb-1">
+            className="block text-sm font-medium text-[#414754] mb-1">
             {t("fields.email")}
           </label>
           <input
@@ -121,7 +121,7 @@ const ContactForm = () => {
             {...register("email")}
             aria-invalid={!!errors.email}
             aria-describedby={errors.email ? "email-error" : undefined}
-            className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            className="w-full px-4 py-2 bg-[#f5f3f3] border border-[#c1c6d7] border-solid rounded text-[#1b1c1c] focus:border-[#0058c3] focus:outline-none"
             disabled={isPending}
           />
           {errors.email && <p id="email-error" className="mt-1 text-sm text-red-600">{t(`errors.${errors.email.message}`)}</p>}
@@ -131,7 +131,7 @@ const ContactForm = () => {
         <div>
           <label
             htmlFor="category"
-            className="block text-sm font-medium text-gray-700 mb-1">
+            className="block text-sm font-medium text-[#414754] mb-1">
             {t("fields.category")}
           </label>
           <select
@@ -139,7 +139,7 @@ const ContactForm = () => {
             {...register("category")}
             aria-invalid={!!errors.category}
             aria-describedby={errors.category ? "category-error" : undefined}
-            className="w-full px-4 py-2 border rounded-md bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            className="w-full px-4 py-2 bg-[#f5f3f3] border border-[#c1c6d7] border-solid rounded text-[#1b1c1c] focus:border-[#0058c3] focus:outline-none"
             disabled={isPending}>
             <option value="">{t("categories.placeholder")}</option>
             <option value="work">{t("categories.work")}</option>
@@ -152,7 +152,7 @@ const ContactForm = () => {
         <div>
           <label
             htmlFor="message"
-            className="block text-sm font-medium text-gray-700 mb-1">
+            className="block text-sm font-medium text-[#414754] mb-1">
             {t("fields.message")}
           </label>
           <textarea
@@ -161,7 +161,7 @@ const ContactForm = () => {
             {...register("message")}
             aria-invalid={!!errors.message}
             aria-describedby={errors.message ? "message-error" : undefined}
-            className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            className="w-full px-4 py-2 bg-[#f5f3f3] border border-[#c1c6d7] border-solid rounded text-[#1b1c1c] focus:border-[#0058c3] focus:outline-none"
             disabled={isPending}
           />
           {errors.message && <p id="message-error" className="mt-1 text-sm text-red-600">{t(`errors.${errors.message.message}`)}</p>}
@@ -170,7 +170,7 @@ const ContactForm = () => {
         <button
           type="submit"
           disabled={isPending}
-          className="w-full px-4 py-2 text-white bg-blue-600 rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+          className="w-full px-4 py-2 text-white bg-[#0058c3] rounded hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
           {isPending ? t("buttons.sending") : t("buttons.submit")}
         </button>
       </form>
