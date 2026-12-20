@@ -22,6 +22,7 @@ Follow all of them (comment language, TSDoc scope, Better Comments syntax, Next.
 
 - Explain things to the user in Japanese.
 - Code comments, docstrings, and commit messages are written in English.
+- GitHub issues and pull requests (titles, bodies, comments) are written in English. This project is a portfolio piece for job hunting in Luxembourg.
 
 ## Commits, branches, and PRs
 
