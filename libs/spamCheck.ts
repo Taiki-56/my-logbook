@@ -24,10 +24,12 @@ const checkSpam = (formData: FormData, now: number = Date.now()): SpamCheckResul
   }
 
   const startedAt = Number(formData.get(STARTED_AT_FIELD));
-  if (!Number.isFinite(startedAt) || startedAt <= 0 || startedAt > now) {
+  // * A missing or invalid timestamp means the request did not come from our form
+  if (!Number.isFinite(startedAt) || startedAt <= 0) {
     return "honeypot";
   }
 
+  // * A client clock ahead of the server yields a negative elapsed time, which safely surfaces as "too_fast" (retryable)
   return now - startedAt < MIN_FILL_TIME_MS ? "too_fast" : "ok";
 };
 
