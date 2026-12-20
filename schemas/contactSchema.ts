@@ -22,13 +22,13 @@ const contactSchema = z.object({
     .string()
     .trim()
     .min(1, { message: "name_required" })
-    .max(100)
+    .max(100, { message: "name_too_long" })
     .refine((value) => !/[\r\n]/.test(value), { message: "name_required" }),
   email: z.email({ message: "email_invalid" }),
   category: z.enum(CONTACT_CATEGORIES, {
     message: "category_required"
   }),
-  message: z.string().min(10, { message: "message_min_length" }).max(5000)
+  message: z.string().min(10, { message: "message_min_length" }).max(5000, { message: "message_too_long" })
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;

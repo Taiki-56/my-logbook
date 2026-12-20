@@ -208,9 +208,11 @@
       },
       "errors": {
         "name_required": "Le nom est requis.",
+        "name_too_long": "Le nom ne doit pas dépasser 100 caractères.",
         "email_invalid": "Veuillez entrer une adresse e-mail valide.",
         "category_required": "Veuillez sélectionner un type de demande.",
-        "message_min_length": "Le message doit comporter au moins 10 caractères."
+        "message_min_length": "Le message doit comporter au moins 10 caractères.",
+        "message_too_long": "Le message ne doit pas dépasser 5000 caractères."
       },
       "messages": {
         "send_success": "Votre message a été envoyé avec succès. Merci !",

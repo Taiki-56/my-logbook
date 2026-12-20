@@ -208,9 +208,11 @@
       },
       "errors": {
         "name_required": "お名前を入力してください。",
+        "name_too_long": "お名前は100文字以内で入力してください。",
         "email_invalid": "有効なメールアドレスを入力してください。",
         "category_required": "お問い合わせの種類を選択してください。",
-        "message_min_length": "メッセージは10文字以上で入力してください。"
+        "message_min_length": "メッセージは10文字以上で入力してください。",
+        "message_too_long": "メッセージは5000文字以内で入力してください。"
       },
       "messages": {
         "send_success": "メッセージを送信しました。お問い合わせいただきありがとうございます。",

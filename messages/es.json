@@ -208,9 +208,11 @@
       },
       "errors": {
         "name_required": "El nombre es obligatorio.",
+        "name_too_long": "El nombre no puede superar los 100 caracteres.",
         "email_invalid": "Por favor, introduce un correo electrónico válido.",
         "category_required": "Por favor, selecciona un tipo de consulta.",
-        "message_min_length": "El mensaje debe tener al menos 10 caracteres."
+        "message_min_length": "El mensaje debe tener al menos 10 caracteres.",
+        "message_too_long": "El mensaje no puede superar los 5000 caracteres."
       },
       "messages": {
         "send_success": "Tu mensaje ha sido enviado con éxito. ¡Gracias!",

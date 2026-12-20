@@ -208,9 +208,11 @@
       },
       "errors": {
         "name_required": "Name is required.",
+        "name_too_long": "Name must be 100 characters or fewer.",
         "email_invalid": "Please enter a valid email address.",
         "category_required": "Please select an inquiry type.",
-        "message_min_length": "Message must be at least 10 characters long."
+        "message_min_length": "Message must be at least 10 characters long.",
+        "message_too_long": "Message must be 5000 characters or fewer."
       },
       "messages": {
         "send_success": "Your message has been sent successfully. Thank you!",
