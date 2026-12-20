@@ -6,7 +6,7 @@
 import AdminNotification from "@/components/emails/AdminNotification";
 import AutoReply from "@/components/emails/AutoReply";
 import { checkSpam } from "@/libs/spamCheck";
-import { contactSchema } from "@/libs/validations/contact";
+import { contactSchema } from "@/schemas/contactSchema";
 import { ContactActionState } from "@/types/contact";
 import { routing } from "@/i18n/routing";
 import { getTranslations } from "next-intl/server";

@@ -4,7 +4,7 @@
  * Client component for the contact inquiry form.
  */
 import { submitContact } from "@/actions/contact";
-import { contactSchema, type ContactFormData } from "@/libs/validations/contact";
+import { contactSchema, type ContactFormData } from "@/schemas/contactSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
 import { HONEYPOT_FIELD, STARTED_AT_FIELD } from "@/libs/spamCheck";

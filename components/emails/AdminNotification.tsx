@@ -1,7 +1,7 @@
 /**
  * React Email template for admin notifications.
  */
-import { CONTACT_CATEGORY_LABELS, ContactFormData } from "@/libs/validations/contact";
+import { CONTACT_CATEGORY_LABELS, ContactFormData } from "@/schemas/contactSchema";
 import { Body, Container, Head, Heading, Html, Preview, Section, Text } from "@react-email/components";
 
 interface AdminNotificationProps {
