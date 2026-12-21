@@ -71,6 +71,7 @@ Articles written in Japanese are automatically translated into multiple language
   - **Keyword Search**: Fetches article data for the current locale and filters titles/descriptions in-memory on the Next.js side. By not relying on external search engines, it delivers the simplest and fastest UX for small-to-medium scale blogs.
   - **Tag Search**: Accurately fetches only the articles associated with selected tags by traversing database relationships.
 - 🌐 **Seamless Localization**: A locale switcher in the header enables instant language switching via `next-intl` routing.
+- 📬 **Contact Form**: Validated with Zod on both client and server. A Server Action sends an admin notification and an auto-reply to the sender at once via Resend, using React Email templates. Spam is filtered without CAPTCHA by combining a honeypot field with a minimum fill-in time check (`libs/spamCheck.ts`).
 
 **For Administrators**
 
@@ -226,6 +227,14 @@ pnpm install
 cp .env.example .env
 ```
 
+To use the contact form, also set the following (see `.env.example`):
+
+| Variable            | Description                                                                                         |
+| ------------------- | --------------------------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`    | Resend API key (Sending access)                                                                     |
+| `RESEND_FROM_EMAIL` | Sender address on a domain verified in Resend (e.g. `noreply@yourdomain.com`)                       |
+| `CONTACT_TO_EMAIL`  | Address that receives contact notifications (also used as the Reply-To of the auto-reply)           |
+
 ### 4. Database setup
 
 ```bash
@@ -267,7 +276,6 @@ Detailed tasks, current issues, and technical debt management are tracked on the
 - 🏷️ **Tag Normalization**: Implementing a UI to prevent duplicate tag creation.
 - 📈 **Featured Posts Logic**: Advanced logic and display order control for highlighted articles.
 - ⏱️ **Estimated Reading Time Calculation**: Using AI text analysis to automatically calculate and display reading times to improve user UX.
-- 📬 **Contact Form Implementation**: Automated confirmation emails to admins and users using Resend.
 - ✉️ **Newsletter Delivery**: An automated notification system via Resend to alert subscribers when new articles are published.
 
 <br>
@@ -343,6 +351,7 @@ Detailed tasks, current issues, and technical debt management are tracked on the
   - **キーワード検索**: 該当言語の記事データを取得後、Next.js側（メモリ上）でタイトル・説明文をフィルタリングするアプローチを採用。外部の検索エンジンに依存せず、小〜中規模のブログにおいて最もシンプルかつ高速なUXを実現しています。
   - **タグ検索**: 選択したタグに紐づく記事のみをデータベースからリレーションを辿って正確に取得します。
 - 🌐 **多言語切り替え**: ヘッダーの Locale Switcher により、ルーティング（next-intl）を利用したシームレスな言語切り替えが可能。
+- 📬 **お問い合わせフォーム**: Zod によるクライアント・サーバー両方のバリデーション。Server Action から Resend 経由で、管理者への通知メールと送信者への自動返信メールを同時送信（テンプレートは React Email）。スパム対策は CAPTCHA を使わず、ハニーポットと最短入力時間チェックの組み合わせで行っています（`libs/spamCheck.ts`）。
 
 **管理者向け (Admin)**
 
@@ -498,6 +507,14 @@ pnpm install
 cp .env.example .env
 ```
 
+お問い合わせフォームを使う場合は、以下も設定してください（`.env.example` 参照）。
+
+| 変数名              | 説明                                                                                       |
+| ------------------- | ------------------------------------------------------------------------------------------ |
+| `RESEND_API_KEY`    | Resend の API キー（Sending access）                                                       |
+| `RESEND_FROM_EMAIL` | Resend で認証済みのドメインの送信元アドレス（例: `noreply@yourdomain.com`）                |
+| `CONTACT_TO_EMAIL`  | お問い合わせ通知の送信先アドレス（自動返信の Reply-To にも使われます）                     |
+
 ### 4. データベースのセットアップ
 
 ```bash
@@ -540,4 +557,3 @@ pnpm prisma db seed
 - 📈 Featured（注目記事）のロジック高度化と表示順序制御の実装
 - ⏱️ 推定読了時間の自動算出・表示（AIのテキスト解析による、読者のUXを向上させる読む目安時間の提示機能）
 - ✉️ ニュースレター配信機能（新規記事公開時にResend経由で購読者へ自動通知するシステム）
-- 📬 お問い合わせ機能の実装（Resendを活用した管理者および質問者への自動確認メール送信）

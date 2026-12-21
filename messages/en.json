@@ -5,6 +5,8 @@
     "homeDescription": "Welcome to MyLogbook. Discover the latest articles and featured topics.",
     "aboutTitle": "About",
     "aboutDescription": "Learn more about the author's profile, background, and tech stack.",
+    "contactTitle": "Contact Us",
+    "contactDescription": "Get in touch with us for feedback or work inquiries.",
     "postsTitle": "Posts",
     "postsDescription": "Browse all articles covering technology, fitness, and lifestyle.",
     "adminDashboardTitle": "Dashboard",
@@ -26,7 +28,8 @@
   },
   "Header": {
     "articles": "Articles",
-    "about": "About"
+    "about": "About",
+    "contact": "Contact"
   },
   "SearchBar": {
     "placeholder": "Search articles, tags, topics..."
@@ -171,6 +174,52 @@
           "description": "Worked concurrently with my college studies. Accumulated experience in refining a single product while collaborating with a multinational team in a high-pressure, cross-cultural kitchen environment. The time management and communication skills forged in this demanding setting, along with an uncompromising dedication to detail and quality, serve as the firm foundation for my professional values today."
         }
       ]
+    }
+  },
+  "Contact": {
+    "title": "Contact Us",
+    "description": "Get in touch for feedback or work inquiries.",
+    "AutoReply": {
+      "subject": "Thank you for your inquiry",
+      "preview": "Thank you for your inquiry, {name}",
+      "heading": "Thank you for contacting us!",
+      "greeting": "Hi {name},",
+      "body": "We have received your message as shown below. We will review it and get back to you as soon as possible.",
+      "categoryLabel": "Inquiry Type",
+      "yourMessage": "Your Message",
+      "noReplyNotice": "Note: This email was sent automatically from a send-only address, so replies cannot be received. If you have anything to add, please use the contact form again."
+    },
+    "ContactForm": {
+      "fields": {
+        "name": "Name",
+        "email": "Email Address",
+        "category": "Inquiry Type",
+        "message": "Message"
+      },
+      "categories": {
+        "placeholder": "Please select",
+        "work": "Work Inquiry / Consultation",
+        "feedback": "Website Feedback",
+        "other": "Other Inquiries"
+      },
+      "buttons": {
+        "submit": "Send Message",
+        "sending": "Sending..."
+      },
+      "errors": {
+        "name_required": "Name is required.",
+        "name_too_long": "Name must be 100 characters or fewer.",
+        "email_invalid": "Please enter a valid email address.",
+        "category_required": "Please select an inquiry type.",
+        "message_min_length": "Message must be at least 10 characters long.",
+        "message_too_long": "Message must be 5000 characters or fewer."
+      },
+      "messages": {
+        "send_success": "Your message has been sent successfully. Thank you!",
+        "send_failed": "Failed to send the message. Please try again later.",
+        "server_error": "A server error occurred. Please try again later.",
+        "too_fast": "You submitted too quickly. Please wait a moment and try again."
+      }
     }
   },
   "Posts": {

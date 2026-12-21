@@ -50,6 +50,18 @@ const Header = () => {
                 {t("Header.about")}
               </span>
             </Link>
+            <Link
+              href={`/contact`}
+              className={`flex flex-col items-start pb-1 border-b-2 transition-colors ${
+                isActive("/contact") ? "border-[#0058c3]" : "border-transparent hover:border-[#c1c6d7]"
+              }`}>
+              <span
+                className={`font-normal text-sm sm:text-base leading-6 whitespace-nowrap transition-colors ${
+                  isActive("/contact") ? "text-[#0058c3]" : "text-[#414754] hover:text-[#1b1c1c]"
+                }`}>
+                {t("Header.contact")}
+              </span>
+            </Link>
             <div className="flex items-center pb-1 border-b-2 border-transparent">
               <LanguageSwitcher />
             </div>
