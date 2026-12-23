@@ -5,7 +5,7 @@ import { auth } from "@/libs/auth";
 import { Prisma } from "@/libs/generated/client";
 import { PostFormValues, SaveContentInput, postSchema, saveContentSchema } from "@/schemas/postSchema";
 import { getDashboardStats } from "@/services/dashboard";
-import { createPost, createTranslatedPost, getPostBySlug, getPublishedPosts, updatePost } from "@/services/post";
+import { createPost, createTranslatedPost, getPublishedPostBySlug, getPublishedPosts, updatePost } from "@/services/post";
 import { Locale } from "@/types/config";
 import { PostAction, PostWithRelations } from "@/types/post";
 import { getLocale } from "next-intl/server";
@@ -159,13 +159,13 @@ const getPublishedPostsAction = async (locale: Locale): Promise<PostAction<PostW
 };
 
 /**
- * Fetches a single post by its slug.
+ * Fetches a single published post by its slug (drafts are treated as not found).
  * @param slug - The slug of the post to fetch.
  * @returns `{ success: true, data }` with the post, or `{ success: false, error }` if not found or on failure.
  */
 const getPostBySlugAction = async (slug: string): Promise<PostAction<PostWithRelations | null>> => {
   try {
-    const post = await getPostBySlug(slug);
+    const post = await getPublishedPostBySlug(slug);
     if (!post) {
       return { success: false, error: "Couldn't find a post" };
     }

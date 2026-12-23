@@ -271,13 +271,14 @@ const getPostContentBySlug = async (slug: string) => {
 };
 
 /**
- * Retrieves the parent post entity based on a content slug.
+ * Retrieves the parent post of a published content slug, including only its published localizations.
+ * Used by public pages: drafts must never be reachable or used as a locale fallback.
  */
-const getPostBySlug = async (slug: string) => {
+const getPublishedPostBySlug = async (slug: string) => {
   return await prisma.post.findFirst({
-    where: { contents: { some: { slug } } },
+    where: { contents: { some: { slug, status: "PUBLISHED" } } },
     include: {
-      contents: true,
+      contents: { where: { status: "PUBLISHED" } },
       postTags: {
         include: {
           tag: { include: { contents: true } }
@@ -513,7 +514,7 @@ export {
   getFeaturedPosts,
   getLatestPosts,
   getPopularTags,
-  getPostBySlug,
+  getPublishedPostBySlug,
   getPostContentBySlug,
   getPublishedPosts,
   getSourcePost,
