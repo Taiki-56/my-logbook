@@ -4,7 +4,8 @@
  */
 
 // * Name of the hidden field that humans never see (bots tend to fill every input)
-const HONEYPOT_FIELD = "website";
+// ! Avoid names that browser autofill recognizes (website, url, company, ...): real messages get dropped
+const HONEYPOT_FIELD = "botcheck";
 // * Name of the field carrying the timestamp (ms) at which the form was displayed
 const STARTED_AT_FIELD = "startedAt";
 // * Humans need more than this to read, type 10+ characters, and submit

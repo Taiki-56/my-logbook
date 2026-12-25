@@ -80,14 +80,17 @@ const ContactForm = () => {
         <div
           aria-hidden="true"
           className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-          <label htmlFor={HONEYPOT_FIELD}>Website</label>
+          {/* No label and a neutral name so that autofill and password managers leave it empty */}
           <input
             value={honeypot}
             onChange={(e) => setHoneypot(e.target.value)}
-            id={HONEYPOT_FIELD}
+            name={HONEYPOT_FIELD}
             type="text"
             tabIndex={-1}
             autoComplete="off"
+            data-1p-ignore
+            data-bwignore
+            data-lpignore="true"
           />
         </div>
 
