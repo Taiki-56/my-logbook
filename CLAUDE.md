@@ -29,6 +29,9 @@ Follow all of them (comment language, TSDoc scope, Better Comments syntax, Next.
 - Use Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, ...).
 - Split commits per implementation unit so each one is easy to review. Do not squash everything into one commit.
 - Branch names look like `feat/...`, `fix/...`, `chore/...`.
+- Branch flow: create every work branch from the latest `dev`, and open its PR against `dev`. Never branch from or merge a work branch directly into `main`.
+- `main` is production. Merge `dev` into `main` only when a release is ready and the user asks for it.
+- `dev` is the GitHub default branch, so `Closes #<issue>` takes effect when the PR is merged into `dev`.
 - PR descriptions include `Closes #<issue>`. List any new environment variables and how to register them on Vercel.
 
 ## Safety rules
