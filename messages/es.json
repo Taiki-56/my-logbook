@@ -20,7 +20,9 @@
     "adminMediaTitle": "Biblioteca de medios",
     "adminMediaDescription": "Gestionar imágenes y medios subidos.",
     "notFoundTitle": "Página no encontrada",
-    "notFoundDescription": "No se pudo encontrar la página que buscas."
+    "notFoundDescription": "No se pudo encontrar la página que buscas.",
+    "privacyTitle": "Política de privacidad",
+    "privacyDescription": "Cómo trata MyLogbook los datos personales."
   },
   "Common": {
     "siteName": "Chronicle",
@@ -402,6 +404,59 @@
     },
     "header": {
       "searchPlaceholder": "Buscar..."
+    }
+  },
+  "Footer": {
+    "privacy": "Política de privacidad"
+  },
+  "Privacy": {
+    "title": "Política de privacidad",
+    "updated": "Última actualización: 26 de diciembre de 2026",
+    "intro": "Esta página explica cómo MyLogbook (el «sitio») trata la información de sus visitantes.",
+    "sections": {
+      "operator": {
+        "title": "Responsable del sitio",
+        "p1": "El sitio lo gestiona Taiki Honda a título personal. Puedes contactarme mediante el <contact>formulario de contacto</contact>."
+      },
+      "collected": {
+        "title": "Información recopilada",
+        "p1": "Cuando usas el formulario de contacto, recibo tu nombre, dirección de correo electrónico, tipo de consulta y mensaje.",
+        "p2": "Al servir el sitio, también pueden registrarse en el servidor datos de acceso, como tu dirección IP y el tipo de navegador."
+      },
+      "purpose": {
+        "title": "Finalidades y base legal",
+        "p1": "Esta información se usa únicamente para responder a tu consulta, prevenir abusos y mantener la seguridad del sitio.",
+        "p2": "La base legal es mi interés legítimo en responder a las consultas y gestionar el sitio de forma segura."
+      },
+      "services": {
+        "title": "Proveedores de servicios",
+        "p1": "El sitio usa Vercel para el alojamiento, Supabase para almacenar datos e imágenes y Resend para enviar correos.",
+        "p2": "Estos proveedores pueden tratar la información fuera de tu país. No vendo tu información ni la comparto con otros fines, salvo obligación legal."
+      },
+      "cookies": {
+        "title": "Cookies",
+        "p1": "El sitio usa una cookie (NEXT_LOCALE) para recordar el idioma de visualización.",
+        "p2": "Puedes eliminar o bloquear las cookies en la configuración de tu navegador."
+      },
+      "advertising": {
+        "title": "Publicidad",
+        "p1": "El sitio prevé mostrar anuncios mediante Google AdSense. Cuando se muestren anuncios, proveedores externos, incluido Google, usarán cookies para publicar anuncios basados en tus visitas anteriores a este u otros sitios web.",
+        "p2": "El uso de cookies publicitarias permite a Google y a sus socios mostrarte anuncios basados en tus visitas a este sitio y/o a otros sitios de Internet.",
+        "p3": "Puedes desactivar la publicidad personalizada en la <ads>configuración de anuncios</ads>. También puedes rechazar las cookies de proveedores externos en <about>www.aboutads.info</about>."
+      },
+      "retention": {
+        "title": "Conservación",
+        "p1": "Las consultas se conservan solo el tiempo necesario para atenderlas y dejar constancia, y se eliminan cuando dejan de ser necesarias."
+      },
+      "rights": {
+        "title": "Tus derechos",
+        "p1": "Puedes solicitar el acceso, la rectificación, la supresión, la limitación, la oposición o la portabilidad de tus datos. Envía tu solicitud mediante el formulario de contacto.",
+        "p2": "También puedes presentar una reclamación ante la autoridad de protección de datos de tu lugar de residencia."
+      },
+      "changes": {
+        "title": "Cambios",
+        "p1": "Esta política puede actualizarse si cambian el sitio o la ley. La versión vigente siempre se publica en esta página."
+      }
     }
   }
 }
