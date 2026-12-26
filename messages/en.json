@@ -20,7 +20,9 @@
     "adminMediaTitle": "Media Library",
     "adminMediaDescription": "Manage uploaded images and media.",
     "notFoundTitle": "Page Not Found",
-    "notFoundDescription": "The page you are looking for could not be found."
+    "notFoundDescription": "The page you are looking for could not be found.",
+    "privacyTitle": "Privacy Policy",
+    "privacyDescription": "How MyLogbook handles personal information."
   },
   "Common": {
     "siteName": "Chronicle",
@@ -402,6 +404,59 @@
     },
     "header": {
       "searchPlaceholder": "Search..."
+    }
+  },
+  "Footer": {
+    "privacy": "Privacy Policy"
+  },
+  "Privacy": {
+    "title": "Privacy Policy",
+    "updated": "Last updated: December 26, 2026",
+    "intro": "This page explains how MyLogbook (the \"site\") handles information about its visitors.",
+    "sections": {
+      "operator": {
+        "title": "Who runs this site",
+        "p1": "The site is run by Taiki Honda as an individual. You can reach me through the <contact>contact form</contact>."
+      },
+      "collected": {
+        "title": "Information collected",
+        "p1": "When you use the contact form, I receive your name, email address, inquiry type, and message.",
+        "p2": "Serving the site may also record access information, such as your IP address and browser type, in server logs."
+      },
+      "purpose": {
+        "title": "Purposes and legal basis",
+        "p1": "This information is used only to answer your inquiry, prevent abuse, and keep the site secure.",
+        "p2": "The legal basis is my legitimate interest in responding to inquiries and running the site safely."
+      },
+      "services": {
+        "title": "Service providers",
+        "p1": "The site uses Vercel for hosting, Supabase to store data and images, and Resend to send email.",
+        "p2": "These providers may process information outside your country. I do not sell your information or share it for other purposes, except where required by law."
+      },
+      "cookies": {
+        "title": "Cookies",
+        "p1": "The site uses a cookie (NEXT_LOCALE) to remember your display language.",
+        "p2": "You can delete or block cookies in your browser settings."
+      },
+      "advertising": {
+        "title": "Advertising",
+        "p1": "The site plans to show ads through Google AdSense. When ads are shown, third-party vendors, including Google, use cookies to serve ads based on your prior visits to this site or other websites.",
+        "p2": "Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.",
+        "p3": "You can opt out of personalized advertising in <ads>Ads Settings</ads>. You can also opt out of third-party vendors' cookies at <about>www.aboutads.info</about>."
+      },
+      "retention": {
+        "title": "Retention",
+        "p1": "Inquiries are kept only as long as needed to handle them and keep a record, and are deleted once no longer needed."
+      },
+      "rights": {
+        "title": "Your rights",
+        "p1": "You can ask to access, correct, delete, restrict, object to the use of, or receive a copy of your information. Send your request through the contact form.",
+        "p2": "You can also lodge a complaint with the data protection authority where you live."
+      },
+      "changes": {
+        "title": "Changes",
+        "p1": "This policy may be updated when the site or the law changes. The latest version is always published on this page."
+      }
     }
   }
 }

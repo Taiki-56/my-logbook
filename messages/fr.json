@@ -20,7 +20,9 @@
     "adminMediaTitle": "Médiathèque",
     "adminMediaDescription": "Gérer les images et les médias téléchargés.",
     "notFoundTitle": "Page introuvable",
-    "notFoundDescription": "La page que vous recherchez est introuvable."
+    "notFoundDescription": "La page que vous recherchez est introuvable.",
+    "privacyTitle": "Politique de confidentialité",
+    "privacyDescription": "Comment MyLogbook traite les données personnelles."
   },
   "Common": {
     "siteName": "Chronicle",
@@ -402,6 +404,59 @@
     },
     "header": {
       "searchPlaceholder": "Rechercher..."
+    }
+  },
+  "Footer": {
+    "privacy": "Politique de confidentialité"
+  },
+  "Privacy": {
+    "title": "Politique de confidentialité",
+    "updated": "Dernière mise à jour\u00a0: 26 décembre 2026",
+    "intro": "Cette page explique comment MyLogbook (le «\u00a0site\u00a0») traite les informations de ses visiteurs.",
+    "sections": {
+      "operator": {
+        "title": "Responsable du site",
+        "p1": "Le site est géré par Taiki Honda à titre individuel. Vous pouvez me joindre via le <contact>formulaire de contact</contact>."
+      },
+      "collected": {
+        "title": "Informations collectées",
+        "p1": "Lorsque vous utilisez le formulaire de contact, je reçois votre nom, votre adresse e-mail, le type de demande et votre message.",
+        "p2": "La diffusion du site peut également enregistrer des données d'accès, comme votre adresse IP et votre type de navigateur, dans les journaux du serveur."
+      },
+      "purpose": {
+        "title": "Finalités et base légale",
+        "p1": "Ces informations servent uniquement à répondre à votre demande, à prévenir les abus et à assurer la sécurité du site.",
+        "p2": "La base légale est mon intérêt légitime à répondre aux demandes et à exploiter le site en toute sécurité."
+      },
+      "services": {
+        "title": "Prestataires",
+        "p1": "Le site utilise Vercel pour l'hébergement, Supabase pour le stockage des données et des images, et Resend pour l'envoi des e-mails.",
+        "p2": "Ces prestataires peuvent traiter les informations en dehors de votre pays. Je ne vends pas vos informations et ne les partage pas à d'autres fins, sauf obligation légale."
+      },
+      "cookies": {
+        "title": "Cookies",
+        "p1": "Le site utilise un cookie (NEXT_LOCALE) pour mémoriser votre langue d'affichage.",
+        "p2": "Vous pouvez supprimer ou bloquer les cookies dans les réglages de votre navigateur."
+      },
+      "advertising": {
+        "title": "Publicité",
+        "p1": "Le site prévoit d'afficher des annonces via Google AdSense. Lorsque des annonces sont affichées, des fournisseurs tiers, dont Google, utilisent des cookies pour diffuser des annonces en fonction de vos visites antérieures sur ce site ou d'autres sites.",
+        "p2": "Grâce aux cookies publicitaires, Google et ses partenaires peuvent vous proposer des annonces en fonction de votre visite sur ce site et/ou d'autres sites sur Internet.",
+        "p3": "Vous pouvez désactiver la publicité personnalisée dans les <ads>paramètres des annonces</ads>. Vous pouvez aussi refuser les cookies de fournisseurs tiers sur <about>www.aboutads.info</about>."
+      },
+      "retention": {
+        "title": "Durée de conservation",
+        "p1": "Les demandes sont conservées uniquement le temps nécessaire à leur traitement et à leur suivi, puis supprimées."
+      },
+      "rights": {
+        "title": "Vos droits",
+        "p1": "Vous pouvez demander l'accès, la rectification, l'effacement, la limitation, l'opposition ou la portabilité de vos données. Envoyez votre demande via le formulaire de contact.",
+        "p2": "Vous pouvez également introduire une réclamation auprès de l'autorité de protection des données de votre lieu de résidence."
+      },
+      "changes": {
+        "title": "Modifications",
+        "p1": "Cette politique peut être mise à jour si le site ou la loi évolue. La version en vigueur est toujours publiée sur cette page."
+      }
     }
   }
 }
