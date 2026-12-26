@@ -4,7 +4,8 @@
  * Server actions for AI-assisted translation of posts and tags.
  */
 
-import { getSourcePost } from "@/services/post";
+import slugify from "@/helpers/slugify";
+import { findAvailableSlug, getSourcePost } from "@/services/post";
 import { translatePost, translateTags } from "@/services/translation";
 import { Locale } from "@/types/config";
 import { TranslatedPost, TranslatedPostResponse } from "@/types/translation";
@@ -76,9 +77,13 @@ const translatePostAction = async (targetLang: Locale, postId: string): Promise<
 
     const thumbnail = sourcePost.post?.thumbnail;
 
+    // * Slugs are unique across locales, so suggest a free one before the admin reviews the form
+    const slug = await findAvailableSlug(slugify(translatedData.slug), { postId, locale: targetLang });
+
     // * 4. Merge the translated post data with the organized tag list and return it
     return {
       ...translatedData,
+      slug,
       html: unescapedHtml,
       thumbnail,
       tags: translatedTags
