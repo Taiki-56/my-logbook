@@ -30,6 +30,8 @@ const submitContact = async (formData: FormData): Promise<ContactActionState> =>
 
   // * Pretend success for bots so they get no signal to adapt to; nothing is sent
   if (spamResult === "honeypot") {
+    // ! Logged so that false positives can be noticed; never include the submitted values
+    console.warn("Contact form submission dropped by the honeypot check.");
     return { success: true, message: "send_success" };
   }
 
