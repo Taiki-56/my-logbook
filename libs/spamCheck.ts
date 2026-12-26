@@ -3,8 +3,8 @@
  * Combines a honeypot field and a minimum fill-in time check.
  */
 
-// * Name of the hidden field that humans never see (bots tend to fill every input)
-// ! Avoid names that browser autofill recognizes (website, url, company, ...): real messages get dropped
+// * Name of the hidden checkbox that humans never see (bots tend to fill every input)
+// ! Keep it a checkbox: browser autofill fills hidden text inputs, so real messages get dropped
 const HONEYPOT_FIELD = "botcheck";
 // * Name of the field carrying the timestamp (ms) at which the form was displayed
 const STARTED_AT_FIELD = "startedAt";

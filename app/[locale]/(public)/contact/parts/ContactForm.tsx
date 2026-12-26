@@ -19,7 +19,7 @@ const ContactForm = () => {
   const locale = useLocale();
   const [isPending, startTransition] = useTransition();
   // * Anti-spam: honeypot input and the time at which the form was displayed
-  const [honeypot, setHoneypot] = useState("");
+  const [honeypot, setHoneypot] = useState(false);
   // * Lazy initializer runs once on the client when the form mounts; it is never rendered
   const [startedAt] = useState(() => Date.now());
   const [serverState, setServerState] = useState<{ success?: boolean; message?: string } | null>(null);
@@ -43,7 +43,7 @@ const ContactForm = () => {
       formData.append("category", data.category);
       formData.append("message", data.message);
       formData.append("locale", locale);
-      formData.append(HONEYPOT_FIELD, honeypot);
+      formData.append(HONEYPOT_FIELD, honeypot ? "on" : "");
       formData.append(STARTED_AT_FIELD, String(startedAt));
 
       const result = await submitContact(formData);
@@ -80,17 +80,14 @@ const ContactForm = () => {
         <div
           aria-hidden="true"
           className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-          {/* No label and a neutral name so that autofill and password managers leave it empty */}
+          {/* A checkbox, because autofill writes into text inputs but does not tick boxes */}
           <input
-            value={honeypot}
-            onChange={(e) => setHoneypot(e.target.value)}
+            checked={honeypot}
+            onChange={(e) => setHoneypot(e.target.checked)}
             name={HONEYPOT_FIELD}
-            type="text"
+            type="checkbox"
             tabIndex={-1}
             autoComplete="off"
-            data-1p-ignore
-            data-bwignore
-            data-lpignore="true"
           />
         </div>
 
