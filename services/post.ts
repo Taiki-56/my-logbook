@@ -20,8 +20,8 @@ import { AdminDisplayPost, DisplayPost, PopularTagView, PostWithRelations, Updat
 
 // * Thrown when a slug already belongs to another localized content.
 class SlugTakenError extends Error {
-  constructor(slug: string) {
-    super(`The slug "${slug}" is already used by another post. Please choose a different one.`);
+  constructor(readonly slug: string) {
+    super(`The slug "${slug}" is already used by another post.`);
     this.name = "SlugTakenError";
   }
 }

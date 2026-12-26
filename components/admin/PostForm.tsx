@@ -226,7 +226,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
             }
           });
           if (!res.success) {
-            alert(`Server Error:\n${res.error}`);
+            alert(`${t("errors.serverError")}\n${res.error}`);
           } else {
             alert("Translation saved successfully!");
             router.push("/admin/posts");
@@ -238,7 +238,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
         try {
           const res = await createPostAction(payload);
           if (res?.error) {
-            alert(`Server Error:\n${res.error}`);
+            alert(`${t("errors.serverError")}\n${res.error}`);
           } else {
             router.push("/admin/posts");
           }
@@ -259,7 +259,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
         });
 
         if (!res.success) {
-          alert(`Server Error:\n${res.error}`);
+          alert(`${t("errors.serverError")}\n${res.error}`);
         } else {
           alert("Changes saved successfully!");
         }

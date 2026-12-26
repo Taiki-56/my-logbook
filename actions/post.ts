@@ -21,18 +21,23 @@ import {
 } from "@/services/post";
 import { Locale } from "@/types/config";
 import { PostAction, PostWithRelations } from "@/types/post";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { revalidatePath } from "next/cache";
 import z from "zod";
+
+// * Error messages are shown in the admin's UI language
+const getErrorTranslations = () => getTranslations("Admin.editor.errors");
 
 //* Create the post with the initial language
 const createPostAction = async (
   formData: PostFormValues & { projectData?: Prisma.InputJsonValue | null; html?: string | null; tags?: string[] }
 ) => {
+  const t = await getErrorTranslations();
+
   //* Server-side validation
   const validFormData = postSchema.safeParse(formData);
   if (!validFormData.success) {
-    return { error: "Validation failed. Please check your input." };
+    return { error: t("invalidInput") };
   }
 
   const locale = await getLocale();
@@ -40,7 +45,7 @@ const createPostAction = async (
   const authorId = session?.user?.id;
 
   if (!authorId) {
-    return { error: "Unauthorized. Please log in." };
+    return { error: t("unauthorized") };
   }
 
   let newPost;
@@ -50,10 +55,10 @@ const createPostAction = async (
     newPost = await createPost(authorId, pureFormData);
   } catch (error) {
     if (error instanceof SlugTakenError) {
-      return { error: error.message };
+      return { error: t("slugTaken", { slug: error.slug }) };
     }
     console.error("Database error while creating post: ", error);
-    return { error: "Failed to save the post to the database." };
+    return { error: t("saveFailed") };
   }
 
   const savedSlug = newPost.contents[0].slug;
@@ -82,15 +87,17 @@ type CreateTranslatedPostInput = {
  * @returns `{ success: true }` on success, or `{ success: false, error }` if auth/validation/database steps fail.
  */
 const createTranslatedPostAction = async (input: CreateTranslatedPostInput): Promise<PostAction> => {
+  const t = await getErrorTranslations();
+
   const session = await auth();
   if (!session?.user?.id) {
-    return { success: false, error: "Unauthorized" };
+    return { success: false, error: t("unauthorized") };
   }
 
   const validated = translatedPostSchema.safeParse(input);
   if (!validated.success) {
     console.error("Invalid translation payload:", validated.error.issues);
-    return { success: false, error: "Invalid content payload" };
+    return { success: false, error: t("invalidInput") };
   }
 
   const { postId, targetLang, translatedData } = validated.data;
@@ -99,10 +106,10 @@ const createTranslatedPostAction = async (input: CreateTranslatedPostInput): Pro
     await createTranslatedPost(postId, targetLang, translatedData);
   } catch (error) {
     if (error instanceof SlugTakenError) {
-      return { success: false, error: error.message };
+      return { success: false, error: t("slugTaken", { slug: error.slug }) };
     }
     console.error("Failed to save translated post:", error);
-    return { success: false, error: "Database update failed while saving translation." };
+    return { success: false, error: t("saveFailed") };
   }
 
   try {
@@ -122,9 +129,11 @@ const createTranslatedPostAction = async (input: CreateTranslatedPostInput): Pro
  * @returns `{ success: true }` on success, or `{ success: false, error }` if auth/validation/database steps fail.
  */
 const savePostAction = async (input: SaveContentInput): Promise<PostAction> => {
+  const t = await getErrorTranslations();
+
   const session = await auth();
   if (!session?.user?.id) {
-    return { success: false, error: "Unauthorized" };
+    return { success: false, error: t("unauthorized") };
   }
 
   const normalizedInput = JSON.parse(JSON.stringify(input)) as SaveContentInput;
@@ -137,7 +146,7 @@ const savePostAction = async (input: SaveContentInput): Promise<PostAction> => {
       fieldErrors: flattened.properties,
       issues: validated.error.issues
     });
-    return { success: false, error: "Invalid content payload" };
+    return { success: false, error: t("invalidInput") };
   }
 
   const safeData = JSON.parse(JSON.stringify(validated.data)) as SaveContentInput;
@@ -152,10 +161,10 @@ const savePostAction = async (input: SaveContentInput): Promise<PostAction> => {
     });
   } catch (error) {
     if (error instanceof SlugTakenError) {
-      return { success: false, error: error.message };
+      return { success: false, error: t("slugTaken", { slug: error.slug }) };
     }
     console.error("Failed to update post content:", error);
-    return { success: false, error: "Database update failed" };
+    return { success: false, error: t("saveFailed") };
   }
 
   try {

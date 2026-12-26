@@ -334,6 +334,13 @@
       }
     },
     "editor": {
+      "errors": {
+        "serverError": "サーバーエラー:",
+        "slugTaken": "スラッグ「{slug}」は他の記事で使用されています。別のスラッグを指定してください。",
+        "unauthorized": "ログインし直してください。",
+        "invalidInput": "入力内容に誤りがあります。確認してください。",
+        "saveFailed": "保存に失敗しました。"
+      },
       "title": "投稿エディタ",
       "editTitle": "投稿を編集",
       "languageTabs": {
