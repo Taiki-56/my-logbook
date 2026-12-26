@@ -15,8 +15,8 @@ Write the whole report in Japanese. Keep code comments you add in English.
 
 1. Read `CLAUDE.md` and `.github/copilot-instructions.md`. Those are the rules to enforce.
 2. Determine the scope:
-   - Commits: `git log --oneline main..HEAD`
-   - Changed files: `git diff --stat main...HEAD` plus uncommitted changes from `git status --short`
+   - Commits: `git log --oneline dev..HEAD`
+   - Changed files: `git diff --stat dev...HEAD` plus uncommitted changes from `git status --short`
 3. Check whether a dev server is running (`ps aux | grep "next dev"`). If it is, do NOT run `pnpm build`; say so in the report.
 
 ## 1. Review viewpoints
