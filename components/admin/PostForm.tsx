@@ -64,7 +64,8 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
     resolver: zodResolver(postSchema),
     defaultValues: {
       title: initialData?.title ?? "",
-      status: initialData?.status ?? "DRAFT",
+      // * A translation starts from finished content, so it defaults to published
+      status: initialData?.status ?? (sourceData ? "PUBLISHED" : "DRAFT"),
       category: initialData?.category,
       isFeatured: initialData?.isFeatured ?? false,
       slug: initialData?.slug ?? "",
@@ -216,6 +217,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
             targetLang: sourceData.targetLang,
             translatedData: {
               title: payload.title,
+              status: payload.status,
               slug: payload.slug,
               html: payload.html ?? "",
               seoTitle: payload.seoTitle ?? "",

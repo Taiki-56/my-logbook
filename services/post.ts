@@ -8,7 +8,7 @@
 import pickAvailableSlug from "@/helpers/pickAvailableSlug";
 import slugify from "@/helpers/slugify";
 import { Prisma } from "@/libs/generated/client";
-import { Category } from "@/libs/generated/enums";
+import { Category, PostStatus } from "@/libs/generated/enums";
 import prisma from "@/libs/prisma";
 import { PostFormValues } from "@/schemas/postSchema";
 import { Locale } from "@/types/config";
@@ -215,6 +215,7 @@ const createTranslatedPost = async (
   targetLang: Locale,
   translatedData: {
     title: string;
+    status: PostStatus;
     slug: string;
     html: string;
     seoTitle: string;
@@ -224,7 +225,7 @@ const createTranslatedPost = async (
     isFeatured?: boolean;
   }
 ) => {
-  const { title, slug, html, seoTitle, seoDescription, tags, thumbnail, isFeatured } = translatedData;
+  const { title, status, slug, html, seoTitle, seoDescription, tags, thumbnail, isFeatured } = translatedData;
 
   await assertSlugAvailable(slug, { postId, locale: targetLang });
 
@@ -247,7 +248,7 @@ const createTranslatedPost = async (
 
   const updated = await prisma.postContent.upsert({
     where: { postId_locale: { postId, locale: targetLang } },
-    update: { title, slug, html, seoTitle, seoDescription, isFeatured },
+    update: { title, status, slug, html, seoTitle, seoDescription, isFeatured },
     create: {
       postId,
       locale: targetLang,
@@ -256,7 +257,7 @@ const createTranslatedPost = async (
       html,
       seoTitle,
       seoDescription,
-      status: "DRAFT",
+      status,
       isFeatured: isFeatured ?? false
     }
   });

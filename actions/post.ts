@@ -71,6 +71,7 @@ type CreateTranslatedPostInput = {
   targetLang: Locale;
   translatedData: {
     title: string;
+    status: PostFormValues["status"];
     slug: string;
     html: string;
     seoTitle: string;

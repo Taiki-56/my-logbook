@@ -104,19 +104,31 @@ const saveContentSchema = z
 const translatedPostSchema = z.object({
   postId: z.string().uuid(),
   targetLang: z.enum(routingLocales),
-  translatedData: z.object({
-    title: z.string().min(1),
-    slug: z.string().min(1),
-    html: z.string(),
-    seoTitle: z.string().max(60),
-    seoDescription: z.string().max(160),
-    tags: z.array(z.string()).optional(),
-    thumbnail: z
-      .union([z.string().url(), z.literal("")])
-      .optional()
-      .nullable(),
-    isFeatured: z.boolean().optional()
-  })
+  translatedData: z
+    .object({
+      title: z.string().min(1),
+      status: z.enum(STATUS_VALUES),
+      slug: z.string().min(1),
+      html: z.string(),
+      seoTitle: z.string().max(60),
+      seoDescription: z.string().max(160),
+      tags: z.array(z.string()).optional(),
+      thumbnail: z
+        .union([z.string().url(), z.literal("")])
+        .optional()
+        .nullable(),
+      isFeatured: z.boolean().optional()
+    })
+    .superRefine((data, ctx) => {
+      if (data.status === "PUBLISHED") {
+        if (data.seoTitle.trim() === "") {
+          ctx.addIssue({ code: "custom", path: ["seoTitle"], message: "Seo title required when published" });
+        }
+        if (data.seoDescription.trim() === "") {
+          ctx.addIssue({ code: "custom", path: ["seoDescription"], message: "Seo description required when published" });
+        }
+      }
+    })
 });
 
 type SaveContentInput = z.infer<typeof saveContentSchema>;
