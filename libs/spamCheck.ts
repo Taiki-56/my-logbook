@@ -15,7 +15,7 @@ type SpamCheckResult = "ok" | "honeypot" | "too_fast";
 
 /**
  * Inspects the spam-related fields of a submission.
- * - "honeypot": the hidden field was filled, or the timestamp is missing/invalid (not our form)
+ * - "honeypot": the hidden checkbox was ticked, or the timestamp is missing/invalid (not our form)
  * - "too_fast": submitted sooner than a human plausibly could
  */
 const checkSpam = (formData: FormData, now: number = Date.now()): SpamCheckResult => {
