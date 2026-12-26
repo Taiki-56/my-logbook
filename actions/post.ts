@@ -5,7 +5,14 @@ import { auth } from "@/libs/auth";
 import { Prisma } from "@/libs/generated/client";
 import { PostFormValues, SaveContentInput, postSchema, saveContentSchema } from "@/schemas/postSchema";
 import { getDashboardStats } from "@/services/dashboard";
-import { createPost, createTranslatedPost, getPublishedPostBySlug, getPublishedPosts, updatePost } from "@/services/post";
+import {
+  createPost,
+  createTranslatedPost,
+  getPublishedPostBySlug,
+  getPublishedPosts,
+  SlugTakenError,
+  updatePost
+} from "@/services/post";
 import { Locale } from "@/types/config";
 import { PostAction, PostWithRelations } from "@/types/post";
 import { getLocale } from "next-intl/server";
@@ -36,6 +43,9 @@ const createPostAction = async (
     const pureFormData = JSON.parse(JSON.stringify(formData));
     newPost = await createPost(authorId, pureFormData);
   } catch (error) {
+    if (error instanceof SlugTakenError) {
+      return { error: error.message };
+    }
     console.error("Database error while creating post: ", error);
     return { error: "Failed to save the post to the database." };
   }
@@ -79,6 +89,9 @@ const createTranslatedPostAction = async (input: CreateTranslatedPostInput): Pro
   try {
     await createTranslatedPost(postId, targetLang, translatedData);
   } catch (error) {
+    if (error instanceof SlugTakenError) {
+      return { success: false, error: error.message };
+    }
     console.error("Failed to save translated post:", error);
     return { success: false, error: "Database update failed while saving translation." };
   }
@@ -129,6 +142,9 @@ const savePostAction = async (input: SaveContentInput): Promise<PostAction> => {
       tags: safeData.tags
     });
   } catch (error) {
+    if (error instanceof SlugTakenError) {
+      return { success: false, error: error.message };
+    }
     console.error("Failed to update post content:", error);
     return { success: false, error: "Database update failed" };
   }

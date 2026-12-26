@@ -5,6 +5,7 @@
  * user streaks, and formatting data for display and admin interfaces.
  */
 
+import pickAvailableSlug from "@/helpers/pickAvailableSlug";
 import slugify from "@/helpers/slugify";
 import { Prisma } from "@/libs/generated/client";
 import { Category } from "@/libs/generated/enums";
@@ -16,6 +17,26 @@ import { AdminDisplayPost, DisplayPost, PopularTagView, PostWithRelations, Updat
 // * ==========================================
 // * Internal Helpers
 // * ==========================================
+
+// * Thrown when a slug already belongs to another localized content.
+class SlugTakenError extends Error {
+  constructor(slug: string) {
+    super(`The slug "${slug}" is already used by another post. Please choose a different one.`);
+    this.name = "SlugTakenError";
+  }
+}
+
+// * The localized content being saved, which may keep its own slug
+type SlugOwner = { postId: string; locale: Locale };
+
+// ! Call this before any write so that a rejected save leaves the post untouched
+const assertSlugAvailable = async (slug: string, owner?: SlugOwner) => {
+  const existing = await prisma.postContent.findUnique({ where: { slug }, select: { postId: true, locale: true } });
+
+  if (existing && (existing.postId !== owner?.postId || existing.locale !== owner?.locale)) {
+    throw new SlugTakenError(slug);
+  }
+};
 
 // * Resolves tag relations: finds existing tags or creates new ones with localized content.
 const resolveTags = async (tags: string[], locale: Locale) => {
@@ -147,6 +168,7 @@ const createPost = async (
 ) => {
   const { tags, thumbnail, status, title, slug, seoTitle, seoDescription, projectData, html, isFeatured, category } =
     payload;
+  await assertSlugAvailable(slug);
   const tagIds = tags && tags.length > 0 ? await resolveTags(tags, "ja") : [];
 
   const post = await prisma.post.create({
@@ -203,6 +225,8 @@ const createTranslatedPost = async (
   }
 ) => {
   const { title, slug, html, seoTitle, seoDescription, tags, thumbnail, isFeatured } = translatedData;
+
+  await assertSlugAvailable(slug, { postId, locale: targetLang });
 
   if (tags !== undefined) {
     await prisma.postTag.deleteMany({ where: { postId } });
@@ -427,6 +451,20 @@ const getSourcePost = async (postId: string, sourceLang: Locale) => {
 };
 
 /**
+ * Suggests a slug for a localized content that does not collide with any other one.
+ */
+const findAvailableSlug = async (slug: string, owner: SlugOwner) => {
+  if (!slug) return slug;
+
+  const others = await prisma.postContent.findMany({
+    where: { slug: { startsWith: slug }, NOT: { postId: owner.postId, locale: owner.locale } },
+    select: { slug: true }
+  });
+
+  return pickAvailableSlug(slug, owner.locale, new Set(others.map((content) => content.slug)));
+};
+
+/**
  * Retrieves the most popular tags based on usage count for a specific locale.
  */
 const getPopularTags = async (locale: Locale, limit: number): Promise<PopularTagView[]> => {
@@ -476,6 +514,8 @@ const updatePost = async (payload: UpdatePost & { tags?: string[]; category: Cat
     isFeatured
   } = payload;
 
+  await assertSlugAvailable(slug, { postId, locale });
+
   if (tags !== undefined) {
     await prisma.postTag.deleteMany({ where: { postId } });
     if (tags.length > 0) {
@@ -510,6 +550,7 @@ const updatePost = async (payload: UpdatePost & { tags?: string[]; category: Cat
 export {
   createPost,
   createTranslatedPost,
+  findAvailableSlug,
   getAdminPosts,
   getFeaturedPosts,
   getLatestPosts,
@@ -518,5 +559,6 @@ export {
   getPostContentBySlug,
   getPublishedPosts,
   getSourcePost,
+  SlugTakenError,
   updatePost
 };
