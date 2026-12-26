@@ -98,6 +98,27 @@ const saveContentSchema = z
     }
   });
 
+//* ==========================================
+//* Schema for saving an AI-translated post
+//* ==========================================
+const translatedPostSchema = z.object({
+  postId: z.string().uuid(),
+  targetLang: z.enum(routingLocales),
+  translatedData: z.object({
+    title: z.string().min(1),
+    slug: z.string().min(1),
+    html: z.string(),
+    seoTitle: z.string().max(60),
+    seoDescription: z.string().max(160),
+    tags: z.array(z.string()).optional(),
+    thumbnail: z
+      .union([z.string().url(), z.literal("")])
+      .optional()
+      .nullable(),
+    isFeatured: z.boolean().optional()
+  })
+});
+
 type SaveContentInput = z.infer<typeof saveContentSchema>;
 
-export { postSchema, saveContentSchema, type PostFormValues, type SaveContentInput };
+export { postSchema, saveContentSchema, translatedPostSchema, type PostFormValues, type SaveContentInput };

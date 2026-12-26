@@ -3,7 +3,13 @@
 import { redirect } from "@/i18n/navigation";
 import { auth } from "@/libs/auth";
 import { Prisma } from "@/libs/generated/client";
-import { PostFormValues, SaveContentInput, postSchema, saveContentSchema } from "@/schemas/postSchema";
+import {
+  PostFormValues,
+  SaveContentInput,
+  postSchema,
+  saveContentSchema,
+  translatedPostSchema
+} from "@/schemas/postSchema";
 import { getDashboardStats } from "@/services/dashboard";
 import {
   createPost,
@@ -81,10 +87,13 @@ const createTranslatedPostAction = async (input: CreateTranslatedPostInput): Pro
     return { success: false, error: "Unauthorized" };
   }
 
-  const { postId, targetLang, translatedData } = input;
-  if (!postId || !targetLang || !translatedData) {
-    return { success: false, error: "Missing required fields for translation." };
+  const validated = translatedPostSchema.safeParse(input);
+  if (!validated.success) {
+    console.error("Invalid translation payload:", validated.error.issues);
+    return { success: false, error: "Invalid content payload" };
   }
+
+  const { postId, targetLang, translatedData } = validated.data;
 
   try {
     await createTranslatedPost(postId, targetLang, translatedData);
