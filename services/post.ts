@@ -451,9 +451,7 @@ const getSourcePost = async (postId: string, sourceLang: Locale) => {
   });
 };
 
-/**
- * Suggests a slug for a localized content that does not collide with any other one.
- */
+// * Suggests a slug for a localized content that does not collide with any other one.
 const findAvailableSlug = async (slug: string, owner: SlugOwner) => {
   if (!slug) return slug;
 
