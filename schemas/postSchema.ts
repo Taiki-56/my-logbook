@@ -132,5 +132,13 @@ const translatedPostSchema = z.object({
 });
 
 type SaveContentInput = z.infer<typeof saveContentSchema>;
+type CreateTranslatedPostInput = z.infer<typeof translatedPostSchema>;
 
-export { postSchema, saveContentSchema, translatedPostSchema, type PostFormValues, type SaveContentInput };
+export {
+  postSchema,
+  saveContentSchema,
+  translatedPostSchema,
+  type CreateTranslatedPostInput,
+  type PostFormValues,
+  type SaveContentInput
+};

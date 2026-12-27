@@ -4,6 +4,7 @@ import { redirect } from "@/i18n/navigation";
 import { auth } from "@/libs/auth";
 import { Prisma } from "@/libs/generated/client";
 import {
+  CreateTranslatedPostInput,
   PostFormValues,
   SaveContentInput,
   postSchema,
@@ -63,23 +64,6 @@ const createPostAction = async (
 
   const savedSlug = newPost.contents[0].slug;
   redirect({ href: `/admin/posts/edit/${savedSlug}`, locale: locale });
-};
-
-//* Payload definition for the translation action
-type CreateTranslatedPostInput = {
-  postId: string;
-  targetLang: Locale;
-  translatedData: {
-    title: string;
-    status: PostFormValues["status"];
-    slug: string;
-    html: string;
-    seoTitle: string;
-    seoDescription: string;
-    tags?: string[];
-    thumbnail?: string | null;
-    isFeatured?: boolean;
-  };
 };
 
 /**

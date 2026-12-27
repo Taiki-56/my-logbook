@@ -8,9 +8,9 @@
 import pickAvailableSlug from "@/helpers/pickAvailableSlug";
 import slugify from "@/helpers/slugify";
 import { Prisma } from "@/libs/generated/client";
-import { Category, PostStatus } from "@/libs/generated/enums";
+import { Category } from "@/libs/generated/enums";
 import prisma from "@/libs/prisma";
-import { PostFormValues } from "@/schemas/postSchema";
+import { CreateTranslatedPostInput, PostFormValues } from "@/schemas/postSchema";
 import { Locale } from "@/types/config";
 import { AdminDisplayPost, DisplayPost, PopularTagView, PostWithRelations, UpdatePost } from "@/types/post";
 
@@ -213,17 +213,7 @@ const createPost = async (
 const createTranslatedPost = async (
   postId: string,
   targetLang: Locale,
-  translatedData: {
-    title: string;
-    status: PostStatus;
-    slug: string;
-    html: string;
-    seoTitle: string;
-    seoDescription: string;
-    tags?: string[];
-    thumbnail?: string | null;
-    isFeatured?: boolean;
-  }
+  translatedData: CreateTranslatedPostInput["translatedData"]
 ) => {
   const { title, status, slug, html, seoTitle, seoDescription, tags, thumbnail, isFeatured } = translatedData;
 
