@@ -337,6 +337,13 @@
       }
     },
     "editor": {
+      "errors": {
+        "serverError": "Error del servidor:",
+        "slugTaken": "El slug «{slug}» ya está en uso en otro artículo. Elige uno diferente.",
+        "unauthorized": "No autorizado. Inicia sesión.",
+        "invalidInput": "Datos no válidos. Revisa los campos.",
+        "saveFailed": "No se pudo guardar el artículo."
+      },
       "title": "Editor de publicaciones",
       "editTitle": "Editar publicación",
       "languageTabs": {

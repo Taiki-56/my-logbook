@@ -98,6 +98,47 @@ const saveContentSchema = z
     }
   });
 
-type SaveContentInput = z.infer<typeof saveContentSchema>;
+//* ==========================================
+//* Schema for saving an AI-translated post
+//* ==========================================
+const translatedPostSchema = z.object({
+  postId: z.string().uuid(),
+  targetLang: z.enum(routingLocales),
+  translatedData: z
+    .object({
+      title: z.string().min(1),
+      status: z.enum(STATUS_VALUES),
+      slug: z.string().min(1),
+      html: z.string(),
+      seoTitle: z.string().max(60),
+      seoDescription: z.string().max(160),
+      tags: z.array(z.string()).optional(),
+      thumbnail: z
+        .union([z.string().url(), z.literal("")])
+        .optional()
+        .nullable(),
+      isFeatured: z.boolean().optional()
+    })
+    .superRefine((data, ctx) => {
+      if (data.status === "PUBLISHED") {
+        if (data.seoTitle.trim() === "") {
+          ctx.addIssue({ code: "custom", path: ["seoTitle"], message: "Seo title required when published" });
+        }
+        if (data.seoDescription.trim() === "") {
+          ctx.addIssue({ code: "custom", path: ["seoDescription"], message: "Seo description required when published" });
+        }
+      }
+    })
+});
 
-export { postSchema, saveContentSchema, type PostFormValues, type SaveContentInput };
+type SaveContentInput = z.infer<typeof saveContentSchema>;
+type CreateTranslatedPostInput = z.infer<typeof translatedPostSchema>;
+
+export {
+  postSchema,
+  saveContentSchema,
+  translatedPostSchema,
+  type CreateTranslatedPostInput,
+  type PostFormValues,
+  type SaveContentInput
+};

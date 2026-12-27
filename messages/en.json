@@ -337,6 +337,13 @@
       }
     },
     "editor": {
+      "errors": {
+        "serverError": "Server Error:",
+        "slugTaken": "The slug \"{slug}\" is already used by another post. Please choose a different one.",
+        "unauthorized": "Unauthorized. Please log in.",
+        "invalidInput": "Validation failed. Please check your input.",
+        "saveFailed": "Failed to save the post."
+      },
       "title": "Post Editor",
       "editTitle": "Edit Post",
       "languageTabs": {

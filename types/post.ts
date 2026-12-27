@@ -6,7 +6,7 @@
  */
 
 import { Prisma } from "@/libs/generated/client";
-import { Category, PostStatus } from "@/libs/generated/enums";
+import { PostStatus } from "@/libs/generated/enums";
 import { Locale } from "./config";
 
 // * Formatted post data optimized for rendering on the public UI
@@ -88,54 +88,6 @@ type AdminDisplayPost = {
   updatedAt: string;
 };
 
-// * Payload structure for creating a completely new post
-type CreatePostPayload = {
-  title: string;
-  status: PostStatus;
-  category: Category;
-  isFeatured?: boolean;
-  slug: string;
-  html?: string;
-  projectData?: Prisma.InputJsonValue;
-  seoTitle?: string;
-  seoDescription?: string;
-  tags?: string[];
-  thumbnail?: string | null;
-};
-
-// * Payload structure for submitting a new AI-translated post
-type CreateTranslatedPostInput = {
-  postId: string;
-  targetLang: string;
-  translatedData: {
-    title: string;
-    slug: string;
-    html: string;
-    seoTitle: string;
-    seoDescription: string;
-    tags?: string[];
-    thumbnail?: string | null;
-    isFeatured?: boolean;
-  };
-};
-
-// * Payload structure for saving (creating or updating) post content
-type SavePostPayload = {
-  postId: string;
-  locale: Locale;
-  title: string;
-  status: PostStatus;
-  category: Category;
-  isFeatured?: boolean;
-  slug: string;
-  html?: string;
-  projectData?: Prisma.InputJsonValue;
-  seoTitle?: string;
-  seoDescription?: string;
-  tags?: string[];
-  thumbnail?: string | null;
-};
-
 // * Represents the localized text content of a tag
 type TagContent = {
   locale: Locale;
@@ -180,8 +132,6 @@ type PublishedPost = {
 
 export type {
   AdminDisplayPost,
-  CreatePostPayload,
-  CreateTranslatedPostInput,
   DisplayPost,
   PopularTagView,
   PostAction,
@@ -190,7 +140,6 @@ export type {
   PostTag,
   PostWithRelations,
   PublishedPost,
-  SavePostPayload,
   Tag,
   TagContent,
   UpdatePost

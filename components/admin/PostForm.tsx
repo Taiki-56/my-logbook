@@ -64,7 +64,8 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
     resolver: zodResolver(postSchema),
     defaultValues: {
       title: initialData?.title ?? "",
-      status: initialData?.status ?? "DRAFT",
+      // * A translation starts from finished content, so it defaults to published
+      status: initialData?.status ?? (sourceData ? "PUBLISHED" : "DRAFT"),
       category: initialData?.category,
       isFeatured: initialData?.isFeatured ?? false,
       slug: initialData?.slug ?? "",
@@ -216,6 +217,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
             targetLang: sourceData.targetLang,
             translatedData: {
               title: payload.title,
+              status: payload.status,
               slug: payload.slug,
               html: payload.html ?? "",
               seoTitle: payload.seoTitle ?? "",
@@ -226,7 +228,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
             }
           });
           if (!res.success) {
-            alert(`Server Error:\n${res.error}`);
+            alert(`${t("errors.serverError")}\n${res.error}`);
           } else {
             alert("Translation saved successfully!");
             router.push("/admin/posts");
@@ -238,7 +240,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
         try {
           const res = await createPostAction(payload);
           if (res?.error) {
-            alert(`Server Error:\n${res.error}`);
+            alert(`${t("errors.serverError")}\n${res.error}`);
           } else {
             router.push("/admin/posts");
           }
@@ -259,7 +261,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
         });
 
         if (!res.success) {
-          alert(`Server Error:\n${res.error}`);
+          alert(`${t("errors.serverError")}\n${res.error}`);
         } else {
           alert("Changes saved successfully!");
         }
