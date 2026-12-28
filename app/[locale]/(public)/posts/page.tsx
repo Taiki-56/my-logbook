@@ -4,6 +4,7 @@
  */
 
 import { getPublishedPostsAction } from "@/actions/post";
+import getTagName from "@/helpers/getTagName";
 import DEFAULT_POST_IMAGE from "@/libs/constants";
 import { getFeaturedPosts } from "@/services/post";
 import { Locale } from "@/types/config";
@@ -78,15 +79,12 @@ const Page = async (props: Props) => {
 
       const localizedTags: string[] = [];
 
-      post.postTags?.forEach((pt) => {
-        const tagContent = pt.tag?.contents?.find((c) => c.locale === locale);
+      content?.tags.forEach(({ tag }) => {
+        const tagName = getTagName(tag, locale);
+        localizedTags.push(tagName);
 
-        if (tagContent) {
-          localizedTags.push(tagContent.name);
-
-          if (pt.tag?.slug && !uniqueTagsMap.has(pt.tag.slug)) {
-            uniqueTagsMap.set(pt.tag.slug, tagContent.name);
-          }
+        if (!uniqueTagsMap.has(tag.slug)) {
+          uniqueTagsMap.set(tag.slug, tagName);
         }
       });
 

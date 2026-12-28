@@ -4,7 +4,9 @@
  * Server actions for AI-assisted translation of posts and tags.
  */
 
+import getTagName from "@/helpers/getTagName";
 import slugify from "@/helpers/slugify";
+import { TagInput } from "@/schemas/postSchema";
 import { findAvailableSlug, getSourcePost } from "@/services/post";
 import { translatePost, translateTags } from "@/services/translation";
 import { Locale } from "@/types/config";
@@ -25,34 +27,37 @@ const translatePostAction = async (targetLang: Locale, postId: string): Promise<
       throw new Error("The source post could not be found");
     }
 
-    const existingTags = sourcePost.post.postTags.map((pt) => pt.tag);
+    const existingTags = sourcePost.tags.map(({ tag }) => tag);
 
-    // * PostForm expects an array shaped like `{ name: "tag name" }`, so prepare the matching type here
-    const translatedTags: { name: string }[] = [];
-    const missingTagNames: string[] = [];
+    // * Keep each tag's ID so saving links the same tag instead of creating a look-alike
+    const translatedTags: TagInput[] = [];
+    const missing: { id: string; name: string }[] = [];
 
-    // * 1. Existing tags: reuse the target locale's content if it already exists, otherwise queue it for translation
+    // * 1. Reuse the target locale's name if it exists, otherwise queue the tag for translation
     for (const tag of existingTags) {
       const targetContent = tag.contents.find((c) => c.locale === targetLang);
       if (targetContent) {
-        // * Use the tag as-is when the target locale content already exists
-        translatedTags.push({ name: targetContent.name });
+        translatedTags.push({ id: tag.id, name: targetContent.name });
       } else {
-        // * Otherwise, grab the source locale (Japanese) name and add it to the translation queue
-        const sourceTagContent = tag.contents.find((c) => c.locale === sourceLang);
-        if (sourceTagContent) {
-          missingTagNames.push(sourceTagContent.name);
-        }
+        missing.push({ id: tag.id, name: getTagName(tag, sourceLang) });
       }
     }
 
-    // * 2. Batch-translate any queued tags with AI
-    if (missingTagNames.length > 0) {
-      const translatedTagsData = await translateTags(targetLang, missingTagNames);
+    // * 2. Batch-translate the queued tags with AI
+    if (missing.length > 0) {
+      const translatedTagsData = await translateTags(
+        targetLang,
+        missing.map((tag) => tag.name)
+      );
 
-      for (const translated of translatedTagsData) {
-        // * Not persisted to the database here; only added for the form to display
-        translatedTags.push({ name: translated.translatedName });
+      // * Not persisted here; only added for the form to display
+      for (const tag of missing) {
+        const translated = translatedTagsData.find((item) => item.originalName === tag.name);
+        translatedTags.push(
+          translated
+            ? { id: tag.id, name: translated.translatedName }
+            : { id: tag.id, name: tag.name, isFallback: true }
+        );
       }
     }
 
@@ -86,6 +91,7 @@ const translatePostAction = async (targetLang: Locale, postId: string): Promise<
       slug,
       html: unescapedHtml,
       thumbnail,
+      category: sourcePost.post.category,
       tags: translatedTags
     };
   } catch (error) {

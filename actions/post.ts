@@ -31,7 +31,7 @@ const getErrorTranslations = () => getTranslations("Admin.editor.errors");
 
 //* Create the post with the initial language
 const createPostAction = async (
-  formData: PostFormValues & { projectData?: Prisma.InputJsonValue | null; html?: string | null; tags?: string[] }
+  formData: PostFormValues & { projectData?: Prisma.InputJsonValue | null; html?: string | null }
 ) => {
   const t = await getErrorTranslations();
 

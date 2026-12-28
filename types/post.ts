@@ -54,12 +54,15 @@ type UpdatePost = {
 // * Full Prisma post payload including nested relations (contents, tags, tag contents)
 type PostWithRelations = Prisma.PostGetPayload<{
   include: {
-    contents: true;
-    postTags: {
+    contents: {
       include: {
-        tag: {
+        tags: {
           include: {
-            contents: true;
+            tag: {
+              include: {
+                contents: true;
+              };
+            };
           };
         };
       };

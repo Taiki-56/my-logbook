@@ -62,6 +62,7 @@ const TagTranslationPrompt = (targetLang: string, sourceTags: string[]) => {
     
     【Rules】
     1. translatedName: Provide a natural-sounding tag name in ${targetLang}.
+       - Keep technology and product names unchanged (e.g., React, Next.js, AWS).
     2. translatedSlug: Generate a URL-friendly slug based on the translated tag name.
        - Use ONLY half-width lowercase letters, separate words with hyphens (-). No symbols allowed.
        - If the target language is "Japanese (ja)", the slug MUST be generated in "Romaji".
@@ -71,4 +72,19 @@ const TagTranslationPrompt = (targetLang: string, sourceTags: string[]) => {
   `;
 };
 
-export { postTranslationPrompt, TagTranslationPrompt };
+// * Generates a prompt that names newly created tags in every supported language.
+const newTagNamesPrompt = (sourceLang: string, sourceTags: string[]) => {
+  return `
+    The following blog tags were written on a ${sourceLang} page. Give each one a tag name in Japanese (ja), English (en), French (fr) and Spanish (es).
+
+    【Rules】
+    1. originalName: Repeat the input tag exactly.
+    2. Keep technology and product names unchanged in every language (e.g., React, Next.js, AWS).
+    3. Use each language's usual name for places and common words, keeping all accents.
+
+    【Target Tags】
+    ${JSON.stringify(sourceTags)}
+  `;
+};
+
+export { newTagNamesPrompt, postTranslationPrompt, TagTranslationPrompt };

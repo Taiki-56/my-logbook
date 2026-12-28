@@ -1,14 +1,16 @@
+import getTagName from "@/helpers/getTagName";
 import { Link } from "@/i18n/navigation";
 import { PostWithRelations } from "@/types/post";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 type Props = {
-  postTags: PostWithRelations["postTags"];
+  tags: PostWithRelations["contents"][number]["tags"];
 };
 
 /** Sidebar widget listing a post's tags as links back to the filtered posts list. */
-const TagsWidget = async ({ postTags }: Props) => {
+const TagsWidget = async ({ tags }: Props) => {
   const t = await getTranslations("Posts.slug.tagsWidget");
+  const locale = await getLocale();
   return (
     <div className="bg-white rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-[#e4e2e2] p-5 lg:p-7">
       <h3 className="font-['JetBrains_Mono'] font-bold text-[13px] tracking-widest uppercase text-[#414754] mb-5 border-b border-gray-100 pb-2.5 flex items-center gap-2">
@@ -29,9 +31,8 @@ const TagsWidget = async ({ postTags }: Props) => {
         Tags
       </h3>
       <div className="flex flex-wrap gap-2">
-        {postTags.map((pt) => {
-          const tagContent = pt.tag.contents?.[0];
-          const tagName = tagContent?.name || decodeURIComponent(pt.tag.slug);
+        {tags.map((pt) => {
+          const tagName = getTagName(pt.tag, locale);
 
           return (
             <Link
@@ -42,7 +43,7 @@ const TagsWidget = async ({ postTags }: Props) => {
             </Link>
           );
         })}
-        {postTags.length === 0 && <span className="text-sm text-gray-400">{t("noTags")}</span>}
+        {tags.length === 0 && <span className="text-sm text-gray-400">{t("noTags")}</span>}
       </div>
     </div>
   );
