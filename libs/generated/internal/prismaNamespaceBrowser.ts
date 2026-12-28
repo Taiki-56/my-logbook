@@ -56,6 +56,7 @@ export const ModelName = {
   PostContent: 'PostContent',
   Tag: 'Tag',
   TagContent: 'TagContent',
+  PostContentTag: 'PostContentTag',
   PostTag: 'PostTag',
   Media: 'Media',
   PostMedia: 'PostMedia'
@@ -142,6 +143,14 @@ export const TagContentScalarFieldEnum = {
 } as const
 
 export type TagContentScalarFieldEnum = (typeof TagContentScalarFieldEnum)[keyof typeof TagContentScalarFieldEnum]
+
+
+export const PostContentTagScalarFieldEnum = {
+  postContentId: 'postContentId',
+  tagId: 'tagId'
+} as const
+
+export type PostContentTagScalarFieldEnum = (typeof PostContentTagScalarFieldEnum)[keyof typeof PostContentTagScalarFieldEnum]
 
 
 export const PostTagScalarFieldEnum = {
