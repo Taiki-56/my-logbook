@@ -334,6 +334,13 @@
       }
     },
     "editor": {
+      "tagInput": {
+        "placeholder": "タグを入力(Enter で追加)",
+        "add": "追加",
+        "remove": "削除",
+        "rename": "名前を変更",
+        "fallbackHint": "この言語の名前がまだありません"
+      },
       "errors": {
         "serverError": "サーバーエラー:",
         "slugTaken": "スラッグ「{slug}」は他の記事で使用されています。別のスラッグを指定してください。",

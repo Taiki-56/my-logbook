@@ -337,6 +337,13 @@
       }
     },
     "editor": {
+      "tagInput": {
+        "placeholder": "Saisir un tag (touche Entrée)",
+        "add": "Ajouter",
+        "remove": "Supprimer",
+        "rename": "Renommer",
+        "fallbackHint": "Pas encore de nom dans cette langue"
+      },
       "errors": {
         "serverError": "Erreur du serveur\u00a0:",
         "slugTaken": "Le slug «\u00a0{slug}\u00a0» est déjà utilisé par un autre article. Veuillez en choisir un autre.",

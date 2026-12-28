@@ -337,6 +337,13 @@
       }
     },
     "editor": {
+      "tagInput": {
+        "placeholder": "Enter tag (Press Enter)",
+        "add": "Add",
+        "remove": "Remove",
+        "rename": "Rename",
+        "fallbackHint": "No name in this language yet"
+      },
       "errors": {
         "serverError": "Server Error:",
         "slugTaken": "The slug \"{slug}\" is already used by another post. Please choose a different one.",

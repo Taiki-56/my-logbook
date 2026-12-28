@@ -337,6 +337,13 @@
       }
     },
     "editor": {
+      "tagInput": {
+        "placeholder": "Escribe una etiqueta (pulsa Intro)",
+        "add": "Añadir",
+        "remove": "Quitar",
+        "rename": "Cambiar nombre",
+        "fallbackHint": "Aún no tiene nombre en este idioma"
+      },
       "errors": {
         "serverError": "Error del servidor:",
         "slugTaken": "El slug «{slug}» ya está en uso en otro artículo. Elige uno diferente.",
