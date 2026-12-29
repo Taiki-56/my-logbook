@@ -78,6 +78,7 @@ Articles written in Japanese are automatically translated into multiple language
 - ✍️ **Rich Text Editor**: Intuitive article authoring utilizing Tiptap.
 - 🤖 **AI Auto-Translation**: Generates translated articles and tags (e.g., to English) from Japanese source text with a single click using Gemini AI.
 - 🎛️ **Admin Dashboard**: Comprehensive management of post statuses (publish/draft) and metadata.
+- 🏷️ **Multilingual Tags**: The editor suggests existing tags to prevent duplicates, and a new tag is automatically named in all four languages.
 
 <br>
 
@@ -122,13 +123,15 @@ To enhance maintainability and scalability, the directory structure is designed 
 Data modeling was the biggest focus in supporting multiple languages.
 I adopted the **Entity-Translation Pattern**, strictly separating article metadata (`Post`) from language-specific content (`PostContent`). This highly scalable design allows for adding infinite new languages in the future without altering the core schema.
 
+Tags are shared by the whole blog and have one name per language, while each language version chooses its own set of tags (`PostContentTag`).
+
 ```mermaid
 erDiagram
     User ||--o{ Post : "authors"
     Post ||--o{ PostContent : "has localized contents"
     Tag ||--o{ TagContent : "has localized contents"
-    Post ||--o{ PostTag : "has"
-    Tag ||--o{ PostTag : "belongs to"
+    PostContent ||--o{ PostContentTag : "has"
+    Tag ||--o{ PostContentTag : "belongs to"
     Post ||--o{ PostMedia : "contains"
     Media ||--o{ PostMedia : "used in"
 
@@ -145,6 +148,10 @@ erDiagram
         string title
         text html
         enum status
+    }
+    PostContentTag {
+        uuid postContentId PK, FK
+        uuid tagId PK, FK
     }
     Tag {
         uuid id PK
@@ -273,7 +280,6 @@ Detailed tasks, current issues, and technical debt management are tracked on the
 **Upcoming Milestones:**
 
 - 🖼️ **Media Library Construction**: Optimizing image management through Supabase Storage integration.
-- 🏷️ **Tag Normalization**: Implementing a UI to prevent duplicate tag creation.
 - 📈 **Featured Posts Logic**: Advanced logic and display order control for highlighted articles.
 - ⏱️ **Estimated Reading Time Calculation**: Using AI text analysis to automatically calculate and display reading times to improve user UX.
 - ✉️ **Newsletter Delivery**: An automated notification system via Resend to alert subscribers when new articles are published.
@@ -358,6 +364,7 @@ Detailed tasks, current issues, and technical debt management are tracked on the
 - ✍️ **リッチテキストエディタ**: Tiptap を活用した直感的な記事作成。
 - 🤖 **AI 自動翻訳機能**: 日本語のソース記事から、Gemini AI を用いて他言語（英語など）の記事・タグをワンクリックで生成。
 - 🎛️ **管理ダッシュボード**: 記事のステータス管理（公開/非公開）、メタデータの管理。
+- 🏷️ **多言語タグ**: 編集画面で既存のタグを候補表示して重複を防ぎ、新しいタグは4言語の名前を自動で作成します。
 
 <br>
 
@@ -402,13 +409,15 @@ Detailed tasks, current issues, and technical debt management are tracked on the
 多言語対応において最もこだわったのはデータモデリングです。
 記事のメタデータ（`Post`）と、言語ごとのコンテンツ（`PostContent`）を分離する Entity-Translation パターンを採用し、将来の言語追加にも柔軟に対応できる設計にしました。
 
+タグはブログ全体で共有して言語ごとの名前を持ち、どのタグを付けるかは言語版ごとに選びます（`PostContentTag`）。
+
 ```mermaid
 erDiagram
     User ||--o{ Post : "authors"
     Post ||--o{ PostContent : "has localized contents"
     Tag ||--o{ TagContent : "has localized contents"
-    Post ||--o{ PostTag : "has"
-    Tag ||--o{ PostTag : "belongs to"
+    PostContent ||--o{ PostContentTag : "has"
+    Tag ||--o{ PostContentTag : "belongs to"
     Post ||--o{ PostMedia : "contains"
     Media ||--o{ PostMedia : "used in"
 
@@ -425,6 +434,10 @@ erDiagram
         string title
         text html
         enum status
+    }
+    PostContentTag {
+        uuid postContentId PK, FK
+        uuid tagId PK, FK
     }
     Tag {
         uuid id PK
@@ -553,7 +566,6 @@ pnpm prisma db seed
 **現在予定している主なマイルストーン:**
 
 - 🖼️ メディアライブラリの構築（Supabase Storage連携による画像管理の最適化）
-- 🏷️ タグの正規化と重複作成防止UIの実装
 - 📈 Featured（注目記事）のロジック高度化と表示順序制御の実装
 - ⏱️ 推定読了時間の自動算出・表示（AIのテキスト解析による、読者のUXを向上させる読む目安時間の提示機能）
 - ✉️ ニュースレター配信機能（新規記事公開時にResend経由で購読者へ自動通知するシステム）
