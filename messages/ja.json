@@ -334,7 +334,19 @@
       }
     },
     "editor": {
+      "tagInput": {
+        "placeholder": "タグを入力(Enter で追加)",
+        "add": "追加",
+        "remove": "削除",
+        "rename": "名前を変更",
+        "fallbackHint": "この言語の名前がまだありません"
+      },
       "errors": {
+        "required": "必須項目です。",
+        "requiredToPublish": "公開時は必須です。",
+        "tooLong": "{max}文字以内です。",
+        "invalidUrl": "画像のURLが不正です。",
+        "contentRequired": "公開する前に本文を入力してください。",
         "serverError": "サーバーエラー:",
         "slugTaken": "スラッグ「{slug}」は他の記事で使用されています。別のスラッグを指定してください。",
         "unauthorized": "ログインし直してください。",
@@ -359,7 +371,7 @@
       "publishSettings": "公開設定",
       "status": "ステータス",
       "draft": "下書き",
-      "published": "公開済み",
+      "published": "公開",
       "scheduled": "予約投稿",
       "visibility": "表示設定",
       "public": "公開",

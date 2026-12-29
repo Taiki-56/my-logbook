@@ -54,12 +54,15 @@ type UpdatePost = {
 // * Full Prisma post payload including nested relations (contents, tags, tag contents)
 type PostWithRelations = Prisma.PostGetPayload<{
   include: {
-    contents: true;
-    postTags: {
+    contents: {
       include: {
-        tag: {
+        tags: {
           include: {
-            contents: true;
+            tag: {
+              include: {
+                contents: true;
+              };
+            };
           };
         };
       };
@@ -88,24 +91,6 @@ type AdminDisplayPost = {
   updatedAt: string;
 };
 
-// * Represents the localized text content of a tag
-type TagContent = {
-  locale: Locale;
-  name: string;
-};
-
-// * Represents a taxonomy tag, optionally including its localized contents
-type Tag = {
-  slug: string;
-  contents?: TagContent[];
-};
-
-// * Represents the relationship between a post and a tag
-type PostTag = {
-  tagId: string;
-  tag: Tag;
-};
-
 // * Data structure for displaying popular tags with their usage count
 type PopularTagView = {
   name: string;
@@ -113,34 +98,12 @@ type PopularTagView = {
   count: number;
 };
 
-// * Core localized content details for a post
-type PostContent = {
-  locale: Locale;
-  title: string;
-  seoDescription: string | null;
-  slug: string;
-};
-
-// * Represents a published post with its contents and tags
-type PublishedPost = {
-  id: string;
-  createdAt: Date | string;
-  thumbnail?: string | null;
-  contents: PostContent[];
-  postTags: PostTag[];
-};
-
 export type {
   AdminDisplayPost,
   DisplayPost,
   PopularTagView,
   PostAction,
-  PostContent,
   PostForm,
-  PostTag,
   PostWithRelations,
-  PublishedPost,
-  Tag,
-  TagContent,
   UpdatePost
 };

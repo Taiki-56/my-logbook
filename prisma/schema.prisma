@@ -7,7 +7,7 @@
 
 generator client {
   provider = "prisma-client"
-  output   = "../lib/generated"
+  output   = "../libs/generated"
 }
 
 datasource db {
@@ -85,7 +85,8 @@ model PostContent {
   updatedAt      DateTime    @updatedAt
 
   //* Relations
-  post           Post        @relation(fields: [postId], references: [id], onDelete: Cascade)
+  post           Post             @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tags           PostContentTag[]
 
   @@unique([postId, locale])
   @@map("post_contents")
@@ -104,6 +105,7 @@ model Tag {
   //* Relations
   contents  TagContent[]
   tags      PostTag[]
+  postContentTags PostContentTag[]
 
   @@map("tags")
 }
@@ -124,6 +126,20 @@ model TagContent {
   @@map("tag_contents")
 }
 
+// * Tags chosen for one language version of a post
+model PostContentTag {
+  postContentId String @db.Uuid
+  tagId         String @db.Uuid
+
+  //* Relations
+  postContent   PostContent @relation(fields: [postContentId], references: [id], onDelete: Cascade)
+  tag           Tag         @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postContentId, tagId])
+  @@map("post_content_tags")
+}
+
+// ! No longer read or written. Drop it once production runs on PostContentTag.
 model PostTag {
   postId String @db.Uuid
   tagId  String @db.Uuid

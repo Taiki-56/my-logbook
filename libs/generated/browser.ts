@@ -43,6 +43,11 @@ export type Tag = Prisma.TagModel
  */
 export type TagContent = Prisma.TagContentModel
 /**
+ * Model PostContentTag
+ * 
+ */
+export type PostContentTag = Prisma.PostContentTagModel
+/**
  * Model PostTag
  * 
  */

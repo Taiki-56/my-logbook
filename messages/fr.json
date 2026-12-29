@@ -337,7 +337,19 @@
       }
     },
     "editor": {
+      "tagInput": {
+        "placeholder": "Saisir un tag (touche Entrée)",
+        "add": "Ajouter",
+        "remove": "Supprimer",
+        "rename": "Renommer",
+        "fallbackHint": "Pas encore de nom dans cette langue"
+      },
       "errors": {
+        "required": "Champ requis.",
+        "requiredToPublish": "Requis pour publier.",
+        "tooLong": "{max} caractères maximum.",
+        "invalidUrl": "URL d’image non valide.",
+        "contentRequired": "Veuillez rédiger le contenu avant de publier.",
         "serverError": "Erreur du serveur\u00a0:",
         "slugTaken": "Le slug «\u00a0{slug}\u00a0» est déjà utilisé par un autre article. Veuillez en choisir un autre.",
         "unauthorized": "Accès non autorisé. Veuillez vous connecter.",
@@ -362,7 +374,7 @@
       "publishSettings": "PARAMÈTRES DE PUBLICATION",
       "status": "Statut",
       "draft": "Brouillon",
-      "published": "Publié",
+      "published": "Public",
       "scheduled": "Programmé",
       "visibility": "Visibilité",
       "public": "Public",

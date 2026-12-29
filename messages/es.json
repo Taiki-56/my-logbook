@@ -337,7 +337,19 @@
       }
     },
     "editor": {
+      "tagInput": {
+        "placeholder": "Escribe una etiqueta (pulsa Intro)",
+        "add": "Añadir",
+        "remove": "Quitar",
+        "rename": "Cambiar nombre",
+        "fallbackHint": "Aún no tiene nombre en este idioma"
+      },
       "errors": {
+        "required": "Campo obligatorio.",
+        "requiredToPublish": "Obligatorio para publicar.",
+        "tooLong": "Máximo {max} caracteres.",
+        "invalidUrl": "URL de imagen no válida.",
+        "contentRequired": "Escribe el contenido antes de publicar.",
         "serverError": "Error del servidor:",
         "slugTaken": "El slug «{slug}» ya está en uso en otro artículo. Elige uno diferente.",
         "unauthorized": "No autorizado. Inicia sesión.",
@@ -362,7 +374,7 @@
       "publishSettings": "Configuración de publicación",
       "status": "Estado",
       "draft": "Borrador",
-      "published": "Publicado",
+      "published": "Público",
       "scheduled": "Programado",
       "visibility": "Visibilidad",
       "public": "Público",

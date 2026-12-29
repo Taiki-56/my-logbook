@@ -7,10 +7,10 @@
  * and taxonomy tags while enforcing strict JSON output schemas.
  */
 
-import { postTranslationPrompt, TagTranslationPrompt } from "@/prompts/translation";
-import { postTranslationSchema, tagTranslationSchema } from "@/schemas/translation";
+import { newTagNamesPrompt, postTranslationPrompt, TagTranslationPrompt } from "@/prompts/translation";
+import { newTagNamesSchema, postTranslationSchema, tagTranslationSchema } from "@/schemas/translation";
 import { Locale } from "@/types/config";
-import { TranslatedPost, TranslatedTag } from "@/types/translation";
+import { NewTagNames, TranslatedPost, TranslatedTag } from "@/types/translation";
 import { GoogleGenAI } from "@google/genai";
 
 const ai = new GoogleGenAI({});
@@ -98,4 +98,27 @@ const translateTags = async (targetLang: Locale, missingTags: string[]): Promise
   }
 };
 
-export { translatePost, translateTags };
+// * Names new tags in every supported language.
+const translateNewTags = async (sourceLang: Locale, names: string[]): Promise<NewTagNames[]> => {
+  const interaction = await ai.interactions.create({
+    model: "gemini-3.5-flash",
+    input: newTagNamesPrompt(getPromptLanguage(sourceLang), names),
+    generation_config: {
+      temperature: 0.2
+    },
+    response_format: {
+      type: "text",
+      mime_type: "application/json",
+      schema: newTagNamesSchema
+    }
+  });
+
+  const resultText = interaction.output_text;
+  if (typeof resultText !== "string") {
+    throw new Error("Failed to retrieve AI response (output_text is undefined)");
+  }
+
+  return JSON.parse(resultText);
+};
+
+export { translateNewTags, translatePost, translateTags };

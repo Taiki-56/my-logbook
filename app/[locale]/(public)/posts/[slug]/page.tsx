@@ -54,7 +54,7 @@ const Page = async (props: Props) => {
           />
           <aside className="lg:col-span-4 space-y-6">
             <AuthorWidget />
-            <TagsWidget postTags={post.postTags} />
+            <TagsWidget tags={displayContent.tags} />
             <TocWidget />
           </aside>
         </div>

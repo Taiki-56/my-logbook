@@ -337,7 +337,19 @@
       }
     },
     "editor": {
+      "tagInput": {
+        "placeholder": "Enter tag (Press Enter)",
+        "add": "Add",
+        "remove": "Remove",
+        "rename": "Rename",
+        "fallbackHint": "No name in this language yet"
+      },
       "errors": {
+        "required": "This field is required.",
+        "requiredToPublish": "Required to publish.",
+        "tooLong": "Max. {max} characters.",
+        "invalidUrl": "Invalid image URL.",
+        "contentRequired": "Please write the post content before publishing.",
         "serverError": "Server Error:",
         "slugTaken": "The slug \"{slug}\" is already used by another post. Please choose a different one.",
         "unauthorized": "Unauthorized. Please log in.",
@@ -362,7 +374,7 @@
       "publishSettings": "PUBLISH SETTINGS",
       "status": "Status",
       "draft": "Draft",
-      "published": "Published",
+      "published": "Public",
       "scheduled": "Scheduled",
       "visibility": "Visibility",
       "public": "Public",

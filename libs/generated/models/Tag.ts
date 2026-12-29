@@ -176,6 +176,7 @@ export type TagWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Tag"> | Date | string
   contents?: Prisma.TagContentListRelationFilter
   tags?: Prisma.PostTagListRelationFilter
+  postContentTags?: Prisma.PostContentTagListRelationFilter
 }
 
 export type TagOrderByWithRelationInput = {
@@ -185,6 +186,7 @@ export type TagOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   contents?: Prisma.TagContentOrderByRelationAggregateInput
   tags?: Prisma.PostTagOrderByRelationAggregateInput
+  postContentTags?: Prisma.PostContentTagOrderByRelationAggregateInput
 }
 
 export type TagWhereUniqueInput = Prisma.AtLeast<{
@@ -197,6 +199,7 @@ export type TagWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Tag"> | Date | string
   contents?: Prisma.TagContentListRelationFilter
   tags?: Prisma.PostTagListRelationFilter
+  postContentTags?: Prisma.PostContentTagListRelationFilter
 }, "id" | "slug">
 
 export type TagOrderByWithAggregationInput = {
@@ -226,6 +229,7 @@ export type TagCreateInput = {
   updatedAt?: Date | string
   contents?: Prisma.TagContentCreateNestedManyWithoutTagInput
   tags?: Prisma.PostTagCreateNestedManyWithoutTagInput
+  postContentTags?: Prisma.PostContentTagCreateNestedManyWithoutTagInput
 }
 
 export type TagUncheckedCreateInput = {
@@ -235,6 +239,7 @@ export type TagUncheckedCreateInput = {
   updatedAt?: Date | string
   contents?: Prisma.TagContentUncheckedCreateNestedManyWithoutTagInput
   tags?: Prisma.PostTagUncheckedCreateNestedManyWithoutTagInput
+  postContentTags?: Prisma.PostContentTagUncheckedCreateNestedManyWithoutTagInput
 }
 
 export type TagUpdateInput = {
@@ -244,6 +249,7 @@ export type TagUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contents?: Prisma.TagContentUpdateManyWithoutTagNestedInput
   tags?: Prisma.PostTagUpdateManyWithoutTagNestedInput
+  postContentTags?: Prisma.PostContentTagUpdateManyWithoutTagNestedInput
 }
 
 export type TagUncheckedUpdateInput = {
@@ -253,6 +259,7 @@ export type TagUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contents?: Prisma.TagContentUncheckedUpdateManyWithoutTagNestedInput
   tags?: Prisma.PostTagUncheckedUpdateManyWithoutTagNestedInput
+  postContentTags?: Prisma.PostContentTagUncheckedUpdateManyWithoutTagNestedInput
 }
 
 export type TagCreateManyInput = {
@@ -316,6 +323,20 @@ export type TagUpdateOneRequiredWithoutContentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TagUpdateToOneWithWhereWithoutContentsInput, Prisma.TagUpdateWithoutContentsInput>, Prisma.TagUncheckedUpdateWithoutContentsInput>
 }
 
+export type TagCreateNestedOneWithoutPostContentTagsInput = {
+  create?: Prisma.XOR<Prisma.TagCreateWithoutPostContentTagsInput, Prisma.TagUncheckedCreateWithoutPostContentTagsInput>
+  connectOrCreate?: Prisma.TagCreateOrConnectWithoutPostContentTagsInput
+  connect?: Prisma.TagWhereUniqueInput
+}
+
+export type TagUpdateOneRequiredWithoutPostContentTagsNestedInput = {
+  create?: Prisma.XOR<Prisma.TagCreateWithoutPostContentTagsInput, Prisma.TagUncheckedCreateWithoutPostContentTagsInput>
+  connectOrCreate?: Prisma.TagCreateOrConnectWithoutPostContentTagsInput
+  upsert?: Prisma.TagUpsertWithoutPostContentTagsInput
+  connect?: Prisma.TagWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TagUpdateToOneWithWhereWithoutPostContentTagsInput, Prisma.TagUpdateWithoutPostContentTagsInput>, Prisma.TagUncheckedUpdateWithoutPostContentTagsInput>
+}
+
 export type TagCreateNestedOneWithoutTagsInput = {
   create?: Prisma.XOR<Prisma.TagCreateWithoutTagsInput, Prisma.TagUncheckedCreateWithoutTagsInput>
   connectOrCreate?: Prisma.TagCreateOrConnectWithoutTagsInput
@@ -336,6 +357,7 @@ export type TagCreateWithoutContentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tags?: Prisma.PostTagCreateNestedManyWithoutTagInput
+  postContentTags?: Prisma.PostContentTagCreateNestedManyWithoutTagInput
 }
 
 export type TagUncheckedCreateWithoutContentsInput = {
@@ -344,6 +366,7 @@ export type TagUncheckedCreateWithoutContentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tags?: Prisma.PostTagUncheckedCreateNestedManyWithoutTagInput
+  postContentTags?: Prisma.PostContentTagUncheckedCreateNestedManyWithoutTagInput
 }
 
 export type TagCreateOrConnectWithoutContentsInput = {
@@ -368,6 +391,7 @@ export type TagUpdateWithoutContentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.PostTagUpdateManyWithoutTagNestedInput
+  postContentTags?: Prisma.PostContentTagUpdateManyWithoutTagNestedInput
 }
 
 export type TagUncheckedUpdateWithoutContentsInput = {
@@ -375,6 +399,59 @@ export type TagUncheckedUpdateWithoutContentsInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tags?: Prisma.PostTagUncheckedUpdateManyWithoutTagNestedInput
+  postContentTags?: Prisma.PostContentTagUncheckedUpdateManyWithoutTagNestedInput
+}
+
+export type TagCreateWithoutPostContentTagsInput = {
+  id?: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  contents?: Prisma.TagContentCreateNestedManyWithoutTagInput
+  tags?: Prisma.PostTagCreateNestedManyWithoutTagInput
+}
+
+export type TagUncheckedCreateWithoutPostContentTagsInput = {
+  id?: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  contents?: Prisma.TagContentUncheckedCreateNestedManyWithoutTagInput
+  tags?: Prisma.PostTagUncheckedCreateNestedManyWithoutTagInput
+}
+
+export type TagCreateOrConnectWithoutPostContentTagsInput = {
+  where: Prisma.TagWhereUniqueInput
+  create: Prisma.XOR<Prisma.TagCreateWithoutPostContentTagsInput, Prisma.TagUncheckedCreateWithoutPostContentTagsInput>
+}
+
+export type TagUpsertWithoutPostContentTagsInput = {
+  update: Prisma.XOR<Prisma.TagUpdateWithoutPostContentTagsInput, Prisma.TagUncheckedUpdateWithoutPostContentTagsInput>
+  create: Prisma.XOR<Prisma.TagCreateWithoutPostContentTagsInput, Prisma.TagUncheckedCreateWithoutPostContentTagsInput>
+  where?: Prisma.TagWhereInput
+}
+
+export type TagUpdateToOneWithWhereWithoutPostContentTagsInput = {
+  where?: Prisma.TagWhereInput
+  data: Prisma.XOR<Prisma.TagUpdateWithoutPostContentTagsInput, Prisma.TagUncheckedUpdateWithoutPostContentTagsInput>
+}
+
+export type TagUpdateWithoutPostContentTagsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  contents?: Prisma.TagContentUpdateManyWithoutTagNestedInput
+  tags?: Prisma.PostTagUpdateManyWithoutTagNestedInput
+}
+
+export type TagUncheckedUpdateWithoutPostContentTagsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  contents?: Prisma.TagContentUncheckedUpdateManyWithoutTagNestedInput
   tags?: Prisma.PostTagUncheckedUpdateManyWithoutTagNestedInput
 }
 
@@ -384,6 +461,7 @@ export type TagCreateWithoutTagsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   contents?: Prisma.TagContentCreateNestedManyWithoutTagInput
+  postContentTags?: Prisma.PostContentTagCreateNestedManyWithoutTagInput
 }
 
 export type TagUncheckedCreateWithoutTagsInput = {
@@ -392,6 +470,7 @@ export type TagUncheckedCreateWithoutTagsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   contents?: Prisma.TagContentUncheckedCreateNestedManyWithoutTagInput
+  postContentTags?: Prisma.PostContentTagUncheckedCreateNestedManyWithoutTagInput
 }
 
 export type TagCreateOrConnectWithoutTagsInput = {
@@ -416,6 +495,7 @@ export type TagUpdateWithoutTagsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contents?: Prisma.TagContentUpdateManyWithoutTagNestedInput
+  postContentTags?: Prisma.PostContentTagUpdateManyWithoutTagNestedInput
 }
 
 export type TagUncheckedUpdateWithoutTagsInput = {
@@ -424,6 +504,7 @@ export type TagUncheckedUpdateWithoutTagsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contents?: Prisma.TagContentUncheckedUpdateManyWithoutTagNestedInput
+  postContentTags?: Prisma.PostContentTagUncheckedUpdateManyWithoutTagNestedInput
 }
 
 
@@ -434,11 +515,13 @@ export type TagUncheckedUpdateWithoutTagsInput = {
 export type TagCountOutputType = {
   contents: number
   tags: number
+  postContentTags: number
 }
 
 export type TagCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   contents?: boolean | TagCountOutputTypeCountContentsArgs
   tags?: boolean | TagCountOutputTypeCountTagsArgs
+  postContentTags?: boolean | TagCountOutputTypeCountPostContentTagsArgs
 }
 
 /**
@@ -465,6 +548,13 @@ export type TagCountOutputTypeCountTagsArgs<ExtArgs extends runtime.Types.Extens
   where?: Prisma.PostTagWhereInput
 }
 
+/**
+ * TagCountOutputType without action
+ */
+export type TagCountOutputTypeCountPostContentTagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PostContentTagWhereInput
+}
+
 
 export type TagSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -473,6 +563,7 @@ export type TagSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   updatedAt?: boolean
   contents?: boolean | Prisma.Tag$contentsArgs<ExtArgs>
   tags?: boolean | Prisma.Tag$tagsArgs<ExtArgs>
+  postContentTags?: boolean | Prisma.Tag$postContentTagsArgs<ExtArgs>
   _count?: boolean | Prisma.TagCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tag"]>
 
@@ -501,6 +592,7 @@ export type TagOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
 export type TagInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   contents?: boolean | Prisma.Tag$contentsArgs<ExtArgs>
   tags?: boolean | Prisma.Tag$tagsArgs<ExtArgs>
+  postContentTags?: boolean | Prisma.Tag$postContentTagsArgs<ExtArgs>
   _count?: boolean | Prisma.TagCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TagIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -511,6 +603,7 @@ export type $TagPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   objects: {
     contents: Prisma.$TagContentPayload<ExtArgs>[]
     tags: Prisma.$PostTagPayload<ExtArgs>[]
+    postContentTags: Prisma.$PostContentTagPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -913,6 +1006,7 @@ export interface Prisma__TagClient<T, Null = never, ExtArgs extends runtime.Type
   readonly [Symbol.toStringTag]: "PrismaPromise"
   contents<T extends Prisma.Tag$contentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tag$contentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TagContentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tags<T extends Prisma.Tag$tagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tag$tagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PostTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  postContentTags<T extends Prisma.Tag$postContentTagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tag$postContentTagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PostContentTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1384,6 +1478,30 @@ export type Tag$tagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   take?: number
   skip?: number
   distinct?: Prisma.PostTagScalarFieldEnum | Prisma.PostTagScalarFieldEnum[]
+}
+
+/**
+ * Tag.postContentTags
+ */
+export type Tag$postContentTagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PostContentTag
+   */
+  select?: Prisma.PostContentTagSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PostContentTag
+   */
+  omit?: Prisma.PostContentTagOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PostContentTagInclude<ExtArgs> | null
+  where?: Prisma.PostContentTagWhereInput
+  orderBy?: Prisma.PostContentTagOrderByWithRelationInput | Prisma.PostContentTagOrderByWithRelationInput[]
+  cursor?: Prisma.PostContentTagWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PostContentTagScalarFieldEnum | Prisma.PostContentTagScalarFieldEnum[]
 }
 
 /**

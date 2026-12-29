@@ -5,12 +5,13 @@
  * user streaks, and formatting data for display and admin interfaces.
  */
 
+import getTagName from "@/helpers/getTagName";
 import pickAvailableSlug from "@/helpers/pickAvailableSlug";
-import slugify from "@/helpers/slugify";
 import { Prisma } from "@/libs/generated/client";
 import { Category } from "@/libs/generated/enums";
 import prisma from "@/libs/prisma";
-import { CreateTranslatedPostInput, PostFormValues } from "@/schemas/postSchema";
+import { CreateTranslatedPostInput, PostFormValues, TagInput } from "@/schemas/postSchema";
+import { resolveTagIds } from "@/services/tag";
 import { Locale } from "@/types/config";
 import { AdminDisplayPost, DisplayPost, PopularTagView, PostWithRelations, UpdatePost } from "@/types/post";
 
@@ -38,56 +39,12 @@ const assertSlugAvailable = async (slug: string, owner?: SlugOwner) => {
   }
 };
 
-// * Resolves tag relations: finds existing tags or creates new ones with localized content.
-const resolveTags = async (tags: string[], locale: Locale) => {
-  const tagIds = [];
+// * Include for a language version together with its tags
+const withTags = {
+  tags: { include: { tag: { include: { contents: true } } } }
+} satisfies Prisma.PostContentInclude;
 
-  for (const tagName of tags) {
-    let tag = await prisma.tag.findFirst({
-      where: {
-        OR: [{ slug: tagName.toLowerCase() }, { contents: { some: { locale, name: tagName } } }]
-      },
-      include: { contents: true }
-    });
-
-    if (!tag) {
-      let safeSlug = slugify(tagName);
-
-      if (!safeSlug) {
-        safeSlug = `tag-${Math.random().toString(36).substring(2, 8)}`;
-      }
-
-      const existingSlug = await prisma.tag.findUnique({ where: { slug: safeSlug } });
-      if (existingSlug) {
-        safeSlug = `${safeSlug}-${Math.random().toString(36).substring(2, 5)}`;
-      }
-
-      tag = await prisma.tag.create({
-        data: {
-          slug: safeSlug,
-          contents: { create: { locale, name: tagName } }
-        },
-        include: { contents: true }
-      });
-    } else {
-      const hasLocale = tag.contents.some((c) => c.locale === locale);
-      if (!hasLocale) {
-        try {
-          await prisma.tag.update({
-            where: { id: tag.id },
-            data: { contents: { create: { locale, name: tagName } } }
-          });
-        } catch (e) {
-          console.warn("Tag content creation skipped due to concurrency:", e);
-        }
-      }
-    }
-
-    tagIds.push(tag.id);
-  }
-
-  return tagIds;
-};
+const toTagLinks = (tagIds: string[]) => tagIds.map((tagId) => ({ tagId }));
 
 // * Updates the author's consecutive daily activity streak.
 const updateStreak = async (authorId: string) => {
@@ -145,10 +102,7 @@ const formatToDisplayPost = (post: PostWithRelations): DisplayPost => {
     readTime: "5 min read",
     title: content?.title || "No Title",
     description: content?.seoDescription || "",
-    tags: post.postTags.map((pt) => {
-      const tagContent = pt.tag.contents?.[0];
-      return tagContent?.name || decodeURIComponent(pt.tag.slug);
-    }),
+    tags: content?.tags.map(({ tag }) => getTagName(tag, content.locale)) ?? [],
     thumbnail: post.thumbnail || "",
     slug: content?.slug || ""
   };
@@ -164,12 +118,12 @@ const formatToDisplayPost = (post: PostWithRelations): DisplayPost => {
  */
 const createPost = async (
   authorId: string,
-  payload: PostFormValues & { projectData?: Prisma.InputJsonValue | null; html?: string | null; tags?: string[] }
+  payload: PostFormValues & { projectData?: Prisma.InputJsonValue | null; html?: string | null }
 ) => {
   const { tags, thumbnail, status, title, slug, seoTitle, seoDescription, projectData, html, isFeatured, category } =
     payload;
   await assertSlugAvailable(slug);
-  const tagIds = tags && tags.length > 0 ? await resolveTags(tags, "ja") : [];
+  const tagIds = await resolveTagIds(tags ?? [], "ja");
 
   const post = await prisma.post.create({
     data: {
@@ -186,18 +140,13 @@ const createPost = async (
           seoTitle,
           seoDescription,
           projectData: projectData ?? undefined,
-          html: html ?? undefined
+          html: html ?? undefined,
+          tags: { create: toTagLinks(tagIds) }
         }
-      },
-      ...(tagIds.length > 0 && {
-        postTags: {
-          create: tagIds.map((tagId) => ({ tag: { connect: { id: tagId } } }))
-        }
-      })
+      }
     },
     include: {
-      contents: true,
-      postTags: { include: { tag: { include: { contents: true } } } }
+      contents: { include: withTags }
     }
   });
 
@@ -215,42 +164,46 @@ const createTranslatedPost = async (
   targetLang: Locale,
   translatedData: CreateTranslatedPostInput["translatedData"]
 ) => {
-  const { title, status, slug, html, seoTitle, seoDescription, tags, thumbnail, isFeatured } = translatedData;
+  const { title, status, category, slug, html, seoTitle, seoDescription, tags, thumbnail, isFeatured } =
+    translatedData;
 
   await assertSlugAvailable(slug, { postId, locale: targetLang });
 
-  if (tags !== undefined) {
-    await prisma.postTag.deleteMany({ where: { postId } });
-    if (tags.length > 0) {
-      const tagIds = await resolveTags(tags, targetLang);
-      await prisma.postTag.createMany({
-        data: tagIds.map((tagId) => ({ postId, tagId }))
-      });
-    }
-  }
+  const tagIds = await resolveTagIds(tags ?? [], targetLang);
 
-  if (thumbnail !== undefined) {
-    await prisma.post.update({
+  // * Category and thumbnail belong to the post and are shared by every language.
+  // ! One transaction, so a failed translation save leaves the post unchanged
+  const [, updated] = await prisma.$transaction([
+    prisma.post.update({
       where: { id: postId },
-      data: { thumbnail: thumbnail === "" ? null : thumbnail }
-    });
-  }
-
-  const updated = await prisma.postContent.upsert({
-    where: { postId_locale: { postId, locale: targetLang } },
-    update: { title, status, slug, html, seoTitle, seoDescription, isFeatured },
-    create: {
-      postId,
-      locale: targetLang,
-      title,
-      slug,
-      html,
-      seoTitle,
-      seoDescription,
-      status,
-      isFeatured: isFeatured ?? false
-    }
-  });
+      data: { category, ...(thumbnail !== undefined && { thumbnail: thumbnail === "" ? null : thumbnail }) }
+    }),
+    prisma.postContent.upsert({
+      where: { postId_locale: { postId, locale: targetLang } },
+      update: {
+        title,
+        status,
+        slug,
+        html,
+        seoTitle,
+        seoDescription,
+        isFeatured,
+        tags: { deleteMany: {}, create: toTagLinks(tagIds) }
+      },
+      create: {
+        postId,
+        locale: targetLang,
+        title,
+        slug,
+        html,
+        seoTitle,
+        seoDescription,
+        status,
+        isFeatured: isFeatured ?? false,
+        tags: { create: toTagLinks(tagIds) }
+      }
+    })
+  ]);
 
   const post = await prisma.post.findUnique({ where: { id: postId }, select: { authorId: true } });
   if (post?.authorId) {
@@ -271,17 +224,7 @@ const createTranslatedPost = async (
 const getPostContentBySlug = async (slug: string) => {
   return await prisma.postContent.findUnique({
     where: { slug },
-    include: {
-      post: {
-        include: {
-          postTags: {
-            include: {
-              tag: { include: { contents: true } }
-            }
-          }
-        }
-      }
-    }
+    include: { ...withTags, post: true }
   });
 };
 
@@ -293,12 +236,7 @@ const getPublishedPostBySlug = async (slug: string) => {
   return await prisma.post.findFirst({
     where: { contents: { some: { slug, status: "PUBLISHED" } } },
     include: {
-      contents: { where: { status: "PUBLISHED" } },
-      postTags: {
-        include: {
-          tag: { include: { contents: true } }
-        }
-      }
+      contents: { where: { status: "PUBLISHED" }, include: withTags }
     }
   });
 };
@@ -321,14 +259,8 @@ const getPublishedPosts = async (locale: Locale) => {
       contents: {
         where: {
           locale: locale
-        }
-      },
-      postTags: {
-        include: {
-          tag: {
-            include: { contents: true }
-          }
-        }
+        },
+        include: withTags
       }
     },
     orderBy: { updatedAt: "desc" }
@@ -347,16 +279,7 @@ const getFeaturedPosts = async (locale: Locale, limit?: number): Promise<Display
     orderBy: { createdAt: "desc" },
     ...(limit ? { take: limit } : {}),
     include: {
-      contents: { where: { locale } },
-      postTags: {
-        include: {
-          tag: {
-            include: {
-              contents: { where: { locale } }
-            }
-          }
-        }
-      }
+      contents: { where: { locale }, include: withTags }
     }
   });
   return rawPosts.map(formatToDisplayPost);
@@ -374,16 +297,7 @@ const getLatestPosts = async (locale: Locale): Promise<DisplayPost[]> => {
     orderBy: { createdAt: "desc" },
     take: 3,
     include: {
-      contents: { where: { locale } },
-      postTags: {
-        include: {
-          tag: {
-            include: {
-              contents: { where: { locale } }
-            }
-          }
-        }
-      }
+      contents: { where: { locale }, include: withTags }
     }
   });
   return rawPosts.map(formatToDisplayPost);
@@ -431,13 +345,7 @@ const getAdminPosts = async (): Promise<AdminDisplayPost[]> => {
 const getSourcePost = async (postId: string, sourceLang: Locale) => {
   return prisma.postContent.findUnique({
     where: { postId_locale: { postId, locale: sourceLang } },
-    include: {
-      post: {
-        include: {
-          postTags: { include: { tag: { include: { contents: true } } } }
-        }
-      }
-    }
+    include: { ...withTags, post: true }
   });
 };
 
@@ -457,25 +365,24 @@ const findAvailableSlug = async (slug: string, owner: SlugOwner) => {
  * Retrieves the most popular tags based on usage count for a specific locale.
  */
 const getPopularTags = async (locale: Locale, limit: number): Promise<PopularTagView[]> => {
+  const published = { postContent: { locale, status: "PUBLISHED" } } satisfies Prisma.PostContentTagWhereInput;
+
   const tagsData = await prisma.tag.findMany({
-    where: {
-      contents: { some: { locale } }
-    },
-    take: limit,
-    orderBy: {
-      tags: { _count: "desc" }
-    },
+    where: { postContentTags: { some: published } },
     include: {
-      contents: { where: { locale } },
-      _count: { select: { tags: true } }
+      contents: true,
+      _count: { select: { postContentTags: { where: published } } }
     }
   });
 
-  return tagsData.map((tag) => ({
-    name: tag.contents[0]?.name || tag.slug,
-    slug: tag.slug,
-    count: tag._count.tags
-  }));
+  return tagsData
+    .map((tag) => ({
+      name: getTagName(tag, locale),
+      slug: tag.slug,
+      count: tag._count.postContentTags
+    }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, limit);
 };
 
 // * ==========================================
@@ -486,7 +393,7 @@ const getPopularTags = async (locale: Locale, limit: number): Promise<PopularTag
  * Updates an existing post and its localized content.
  * Handles tag replacement and updates parent post properties (like category and thumbnail).
  */
-const updatePost = async (payload: UpdatePost & { tags?: string[]; category: Category; isFeatured?: boolean }) => {
+const updatePost = async (payload: UpdatePost & { tags?: TagInput[]; category: Category; isFeatured?: boolean }) => {
   const {
     postId,
     locale,
@@ -505,15 +412,7 @@ const updatePost = async (payload: UpdatePost & { tags?: string[]; category: Cat
 
   await assertSlugAvailable(slug, { postId, locale });
 
-  if (tags !== undefined) {
-    await prisma.postTag.deleteMany({ where: { postId } });
-    if (tags.length > 0) {
-      const tagIds = await resolveTags(tags, locale);
-      await prisma.postTag.createMany({
-        data: tagIds.map((tagId) => ({ postId, tagId }))
-      });
-    }
-  }
+  const tagIds = tags && (await resolveTagIds(tags, locale));
 
   return await prisma.postContent.update({
     where: { postId_locale: { postId, locale } },
@@ -526,13 +425,15 @@ const updatePost = async (payload: UpdatePost & { tags?: string[]; category: Cat
       isFeatured,
       projectData: projectData ?? undefined,
       html: html ?? undefined,
+      ...(tagIds && { tags: { deleteMany: {}, create: toTagLinks(tagIds) } }),
       post: {
         update: {
           category,
           thumbnail: thumbnail === "" ? null : thumbnail
         }
       }
-    }
+    },
+    include: withTags
   });
 };
 

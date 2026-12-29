@@ -12,7 +12,7 @@ import slugify from "@/helpers/slugify";
 import { useRouter } from "@/i18n/navigation";
 import { Prisma } from "@/libs/generated/client";
 import { Category, PostStatus } from "@/libs/generated/enums";
-import { PostFormValues, postSchema } from "@/schemas/postSchema";
+import { PostFormValues, postSchema, TagInput as TagInputValue } from "@/schemas/postSchema";
 import { Locale } from "@/types/config";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { JSONContent } from "@tiptap/react";
@@ -22,6 +22,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import RichEditor from "./RichEditor";
+import TagInput from "./TagInput";
 
 type PostFormProps = {
   mode: "create" | "edit";
@@ -38,10 +39,29 @@ type PostFormProps = {
     seoDescription: string | null;
     projectData: Prisma.InputJsonValue | null;
     html: string | null;
-    tags?: string[];
+    tags?: TagInputValue[];
     thumbnail?: string | null;
   };
 };
+
+// * Marks a field that must be filled in
+const RequiredMark = () => (
+  <span
+    aria-hidden="true"
+    className="text-red-500 ml-1">
+    *
+  </span>
+);
+
+// * Validation message shown under a field
+const FieldError = ({ message }: { message?: string | false }) =>
+  message ? (
+    <p
+      role="alert"
+      className="text-red-500 text-[11px] mt-1">
+      {message}
+    </p>
+  ) : null;
 
 /** Post editor form for the create/translate/edit flows described above. */
 const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
@@ -52,7 +72,8 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
   const [editorAST, setEditorAST] = useState<Prisma.InputJsonValue | null>(initialData?.projectData ?? null);
   const [editorHtml, setEditorHtml] = useState<string>(initialData?.html ?? "");
   const [isUploading, setIsUploading] = useState(false);
-  const [tagInput, setTagInput] = useState("");
+  // * Bumped after saving an edit so the tag input reloads its suggestions
+  const [saveCount, setSaveCount] = useState(0);
 
   const {
     register,
@@ -64,8 +85,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
     resolver: zodResolver(postSchema),
     defaultValues: {
       title: initialData?.title ?? "",
-      // * A translation starts from finished content, so it defaults to published
-      status: initialData?.status ?? (sourceData ? "PUBLISHED" : "DRAFT"),
+      status: initialData?.status ?? "DRAFT",
       category: initialData?.category,
       isFeatured: initialData?.isFeatured ?? false,
       slug: initialData?.slug ?? "",
@@ -97,6 +117,15 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
           setValue("seoTitle", translated.seoTitle ?? "", { shouldDirty: true });
           setValue("seoDescription", translated.seoDescription ?? "", { shouldDirty: true });
 
+          // * A translation starts with the same status as its source post
+          if (translated.status) {
+            setValue("status", translated.status, { shouldDirty: true });
+          }
+
+          if (translated.category) {
+            setValue("category", translated.category, { shouldDirty: true });
+          }
+
           if (translated.thumbnail) {
             setValue("thumbnail", translated.thumbnail, { shouldDirty: true, shouldValidate: true });
           }
@@ -106,8 +135,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
           }
 
           if (translated.tags && Array.isArray(translated.tags)) {
-            const tagNames = translated.tags.map((tag: { name: string }) => tag.name);
-            setValue("tags", tagNames, { shouldDirty: true, shouldValidate: true });
+            setValue("tags", translated.tags, { shouldDirty: true, shouldValidate: true });
           }
 
           setEditorHtml(translated.html);
@@ -129,32 +157,16 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
   const currentThumbnail = watch("thumbnail");
   const tags = watch("tags") || [];
 
-  /** Adds the current tag input value to the tags list, skipping duplicates and blanks. */
-  const handleAddTag = (e?: React.MouseEvent | React.KeyboardEvent) => {
-    e?.preventDefault();
-    const trimmed = tagInput.trim();
-    if (trimmed && !tags.includes(trimmed)) {
-      setValue("tags", [...tags, trimmed], { shouldDirty: true });
-    }
-    setTagInput("");
+  // * SEO fields are required only when the post is published
+  const isPublished = watch("status") === "PUBLISHED";
+  // * Schema "custom" issues are the publish-only checks; any other SEO error is the length limit
+  const getSeoError = (error: typeof errors.seoTitle, max: number) => {
+    if (!error) return false;
+    if (error.type !== "custom") return t("errors.tooLong", { max });
+    return isPublished && t("errors.requiredToPublish");
   };
-
-  /** Submits the tag input on Enter instead of submitting the whole form. */
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      handleAddTag();
-    }
-  };
-
-  /** Removes the given tag from the tags list. */
-  const removeTag = (tagToRemove: string) => {
-    setValue(
-      "tags",
-      tags.filter((tag) => tag !== tagToRemove),
-      { shouldDirty: true }
-    );
-  };
+  const seoTitleError = getSeoError(errors.seoTitle, 60);
+  const seoDescError = getSeoError(errors.seoDescription, 160);
 
   const seoTitleLength = watch("seoTitle")?.length || 0;
   const seoDescLength = watch("seoDescription")?.length || 0;
@@ -195,7 +207,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
     if (data.status === "PUBLISHED") {
       const isEmptyEditor = !editorHtml || editorHtml === "<p></p>" || editorHtml === "";
       if (isEmptyEditor) {
-        alert("Please write the post content before publishing.");
+        alert(t("errors.contentRequired"));
         return;
       }
     }
@@ -218,6 +230,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
             translatedData: {
               title: payload.title,
               status: payload.status,
+              category: payload.category,
               slug: payload.slug,
               html: payload.html ?? "",
               seoTitle: payload.seoTitle ?? "",
@@ -263,6 +276,9 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
         if (!res.success) {
           alert(`${t("errors.serverError")}\n${res.error}`);
         } else {
+          // * Newly created tags now have IDs, so renaming them will not create another tag
+          if (res.data) setValue("tags", res.data);
+          setSaveCount((count) => count + 1);
           alert("Changes saved successfully!");
         }
       } catch (error) {
@@ -289,13 +305,18 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
         className="flex flex-col lg:flex-row gap-6 p-4 lg:p-6 flex-1 min-h-0 items-stretch overflow-y-auto lg:overflow-hidden custom-scrollbar">
         <div className="w-full lg:flex-1 min-w-0 lg:h-full lg:overflow-y-auto flex flex-col pb-2 lg:pb-0 custom-scrollbar space-y-6">
           <div className="bg-white border border-[#c1c6d7] rounded-lg p-6 shadow-sm">
-            <input
-              {...register("title")}
-              type="text"
-              placeholder={t("titlePlaceholder") || "Enter post title..."}
-              className="w-full text-3xl lg:text-[36px] font-bold text-[#1b1c1c] outline-none font-['Liberation_Serif:Bold'] placeholder:text-gray-300 bg-transparent"
-            />
-            {errors.title && <p className="text-red-500 text-xs mt-1">{errors.title.message}</p>}
+            <div className="flex items-start">
+              <input
+                {...register("title")}
+                type="text"
+                aria-required="true"
+                aria-invalid={!!errors.title}
+                placeholder={t("titlePlaceholder") || "Enter post title..."}
+                className="flex-1 min-w-0 text-3xl lg:text-[36px] font-bold text-[#1b1c1c] outline-none font-['Liberation_Serif:Bold'] placeholder:text-gray-300 bg-transparent"
+              />
+              <RequiredMark />
+            </div>
+            <FieldError message={errors.title && t("errors.required")} />
           </div>
 
           <RichEditor
@@ -323,9 +344,13 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
               </div>
 
               <div>
-                <label className="block text-[11px] text-[#414754] tracking-[0.88px] mb-2">Category</label>
+                <label className="block text-[11px] text-[#414754] tracking-[0.88px] mb-2">
+                  Category
+                </label>
                 <select
                   {...register("category")}
+                  aria-required="true"
+                  aria-invalid={!!errors.category}
                   className="w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded bg-white">
                   <option
                     value=""
@@ -339,7 +364,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
                   <option value="TRAVEL">Travel</option>
                   <option value="LIFE">Life & Others</option>
                 </select>
-                {errors.category && <p className="text-red-500 text-xs mt-1">{errors.category.message}</p>}
+                <FieldError message={errors.category && t("errors.required")} />
               </div>
 
               <div className="pt-2 border-t border-[#f0f0f0]">
@@ -393,57 +418,37 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
                 onChange={handleThumbnailUpload}
               />
             </label>
-            {errors.thumbnail && <p className="text-red-500 text-xs mt-1">{errors.thumbnail.message}</p>}
+            <FieldError message={errors.thumbnail && t("errors.invalidUrl")} />
           </div>
           <div className="bg-white border border-[#c1c6d7] rounded-lg p-4 shadow-sm">
-            <h3 className="font-['Geist:Bold'] font-bold text-[11px] text-[#414754] tracking-[0.88px] mb-4">Slug</h3>
+            <h3 className="font-['Geist:Bold'] font-bold text-[11px] text-[#414754] tracking-[0.88px] mb-4">
+              Slug
+              <RequiredMark />
+            </h3>
             <div>
               <input
                 {...register("slug")}
                 type="text"
+                aria-required="true"
+                aria-invalid={!!errors.slug}
                 placeholder="your-url-slug"
-                className="w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded"
+                className="block w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded"
                 onBlur={(e) => {
                   register("slug").onBlur(e);
                   setValue("slug", slugify(e.target.value), { shouldValidate: true, shouldDirty: true });
                 }}
               />
-              {errors.slug && <p className="text-red-500 text-xs mt-1">{errors.slug.message}</p>}
+              <FieldError message={errors.slug && t("errors.required")} />
             </div>
           </div>
           <div className="bg-white border border-[#c1c6d7] rounded-lg p-4 shadow-sm">
             <h3 className="font-['Geist:Bold'] font-bold text-[11px] text-[#414754] tracking-[0.88px] mb-4">Tags</h3>
-            <div className="flex gap-2 mb-3">
-              <input
-                type="text"
-                value={tagInput}
-                onChange={(e) => setTagInput(e.target.value)}
-                onKeyDown={handleKeyDown}
-                placeholder="Enter tag (Press Enter)"
-                className="flex-1 px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded outline-none focus:border-[#0058c3]"
-              />
-              <button
-                type="button"
-                onClick={handleAddTag}
-                className="px-3 py-2 text-[13px] text-white bg-[#414754] rounded hover:bg-[#1b1c1c] transition-colors whitespace-nowrap">
-                Add
-              </button>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="flex items-center gap-1 bg-[#f0f5ff] text-[#0058c3] border border-[#0058c3] px-2 py-1 rounded text-[11px] font-medium">
-                  {tag}
-                  <button
-                    type="button"
-                    onClick={() => removeTag(tag)}
-                    className="text-[#0058c3] hover:text-red-500">
-                    <X className="w-3 h-3" />
-                  </button>
-                </span>
-              ))}
-            </div>
+            <TagInput
+              key={saveCount}
+              value={tags}
+              locale={initialData?.locale ?? sourceData?.targetLang ?? "ja"}
+              onChange={(next) => setValue("tags", next, { shouldDirty: true })}
+            />
           </div>
           <div className="bg-white border border-[#c1c6d7] rounded-lg p-4 shadow-sm">
             <h3 className="font-['Geist:Bold'] font-bold text-[11px] text-[#414754] tracking-[0.88px] mb-4">
@@ -451,26 +456,40 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
             </h3>
             <div className="space-y-4">
               <div>
-                <label className="block text-[11px] text-[#414754] tracking-[0.88px] mb-2">{t("metaTitle")}</label>
+                <label className="block text-[11px] text-[#414754] tracking-[0.88px] mb-2">
+                  {t("metaTitle")}
+                  {isPublished && <RequiredMark />}
+                </label>
                 <input
                   {...register("seoTitle")}
+                  aria-required={isPublished}
+                  aria-invalid={!!seoTitleError}
                   type="text"
                   maxLength={60}
-                  className="w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded"
+                  className="block w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded"
                 />
-                <div className="text-right text-[11px] text-[#999] mt-1">{seoTitleLength}/60</div>
+                <div className="flex items-start gap-2">
+                  <FieldError message={seoTitleError} />
+                  <span className="ml-auto shrink-0 text-[11px] text-[#999] mt-1">{seoTitleLength}/60</span>
+                </div>
               </div>
               <div>
                 <label className="block text-[11px] text-[#414754] tracking-[0.88px] mb-2">
                   {t("metaDescription")}
+                  {isPublished && <RequiredMark />}
                 </label>
                 <textarea
                   {...register("seoDescription")}
+                  aria-required={isPublished}
+                  aria-invalid={!!seoDescError}
                   maxLength={160}
                   rows={3}
-                  className="w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded resize-none"
+                  className="block w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded resize-none"
                 />
-                <div className="text-right text-[11px] text-[#999] mt-1">{seoDescLength}/160</div>
+                <div className="flex items-start gap-2">
+                  <FieldError message={seoDescError} />
+                  <span className="ml-auto shrink-0 text-[11px] text-[#999] mt-1">{seoDescLength}/160</span>
+                </div>
               </div>
             </div>
           </div>

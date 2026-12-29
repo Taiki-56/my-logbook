@@ -58,4 +58,20 @@ const tagTranslationSchema: Schema = {
   }
 };
 
-export { postTranslationSchema, tagTranslationSchema };
+// * Schema defining a new tag's name in every supported language
+const newTagNamesSchema: Schema = {
+  type: Type.ARRAY,
+  items: {
+    type: Type.OBJECT,
+    properties: {
+      originalName: { type: Type.STRING },
+      ja: { type: Type.STRING },
+      en: { type: Type.STRING },
+      fr: { type: Type.STRING },
+      es: { type: Type.STRING }
+    },
+    required: ["originalName", "ja", "en", "fr", "es"]
+  }
+};
+
+export { newTagNamesSchema, postTranslationSchema, tagTranslationSchema };

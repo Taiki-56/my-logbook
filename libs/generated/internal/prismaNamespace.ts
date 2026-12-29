@@ -389,6 +389,7 @@ export const ModelName = {
   PostContent: 'PostContent',
   Tag: 'Tag',
   TagContent: 'TagContent',
+  PostContentTag: 'PostContentTag',
   PostTag: 'PostTag',
   Media: 'Media',
   PostMedia: 'PostMedia'
@@ -407,7 +408,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "post" | "postContent" | "tag" | "tagContent" | "postTag" | "media" | "postMedia"
+    modelProps: "user" | "post" | "postContent" | "tag" | "tagContent" | "postContentTag" | "postTag" | "media" | "postMedia"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -781,6 +782,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PostContentTag: {
+      payload: Prisma.$PostContentTagPayload<ExtArgs>
+      fields: Prisma.PostContentTagFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PostContentTagFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostContentTagPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PostContentTagFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostContentTagPayload>
+        }
+        findFirst: {
+          args: Prisma.PostContentTagFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostContentTagPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PostContentTagFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostContentTagPayload>
+        }
+        findMany: {
+          args: Prisma.PostContentTagFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostContentTagPayload>[]
+        }
+        create: {
+          args: Prisma.PostContentTagCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostContentTagPayload>
+        }
+        createMany: {
+          args: Prisma.PostContentTagCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PostContentTagCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostContentTagPayload>[]
+        }
+        delete: {
+          args: Prisma.PostContentTagDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostContentTagPayload>
+        }
+        update: {
+          args: Prisma.PostContentTagUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostContentTagPayload>
+        }
+        deleteMany: {
+          args: Prisma.PostContentTagDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PostContentTagUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PostContentTagUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostContentTagPayload>[]
+        }
+        upsert: {
+          args: Prisma.PostContentTagUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PostContentTagPayload>
+        }
+        aggregate: {
+          args: Prisma.PostContentTagAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePostContentTag>
+        }
+        groupBy: {
+          args: Prisma.PostContentTagGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PostContentTagGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PostContentTagCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PostContentTagCountAggregateOutputType> | number
+        }
+      }
+    }
     PostTag: {
       payload: Prisma.$PostTagPayload<ExtArgs>
       fields: Prisma.PostTagFieldRefs
@@ -1109,6 +1184,14 @@ export const TagContentScalarFieldEnum = {
 export type TagContentScalarFieldEnum = (typeof TagContentScalarFieldEnum)[keyof typeof TagContentScalarFieldEnum]
 
 
+export const PostContentTagScalarFieldEnum = {
+  postContentId: 'postContentId',
+  tagId: 'tagId'
+} as const
+
+export type PostContentTagScalarFieldEnum = (typeof PostContentTagScalarFieldEnum)[keyof typeof PostContentTagScalarFieldEnum]
+
+
 export const PostTagScalarFieldEnum = {
   postId: 'postId',
   tagId: 'tagId'
@@ -1406,6 +1489,7 @@ export type GlobalOmitConfig = {
   postContent?: Prisma.PostContentOmit
   tag?: Prisma.TagOmit
   tagContent?: Prisma.TagContentOmit
+  postContentTag?: Prisma.PostContentTagOmit
   postTag?: Prisma.PostTagOmit
   media?: Prisma.MediaOmit
   postMedia?: Prisma.PostMediaOmit
