@@ -64,8 +64,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
     resolver: zodResolver(postSchema),
     defaultValues: {
       title: initialData?.title ?? "",
-      // * A translation starts from finished content, so it defaults to published
-      status: initialData?.status ?? (sourceData ? "PUBLISHED" : "DRAFT"),
+      status: initialData?.status ?? "DRAFT",
       category: initialData?.category,
       isFeatured: initialData?.isFeatured ?? false,
       slug: initialData?.slug ?? "",
@@ -96,6 +95,11 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
           setValue("title", translated.title, { shouldDirty: true, shouldValidate: true });
           setValue("seoTitle", translated.seoTitle ?? "", { shouldDirty: true });
           setValue("seoDescription", translated.seoDescription ?? "", { shouldDirty: true });
+
+          // * A translation starts with the same status as its source post
+          if (translated.status) {
+            setValue("status", translated.status, { shouldDirty: true });
+          }
 
           if (translated.category) {
             setValue("category", translated.category, { shouldDirty: true });

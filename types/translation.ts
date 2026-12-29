@@ -5,7 +5,7 @@
  * of blog posts and taxonomy tags.
  */
 
-import { Category } from "@/libs/generated/enums";
+import { Category, PostStatus } from "@/libs/generated/enums";
 import { TagInput } from "@/schemas/postSchema";
 import { Locale } from "./config";
 
@@ -30,6 +30,7 @@ type TranslatedTag = {
 type TranslatedPostResponse = Omit<TranslatedPost, "tags"> & {
   thumbnail?: string | null;
   category?: Category;
+  status?: PostStatus;
   tags: TagInput[];
 };
 

@@ -92,6 +92,7 @@ const translatePostAction = async (targetLang: Locale, postId: string): Promise<
       html: unescapedHtml,
       thumbnail,
       category: sourcePost.post.category,
+      status: sourcePost.status,
       tags: translatedTags
     };
   } catch (error) {
