@@ -40,18 +40,13 @@ const TagInput = ({ value, locale, onChange }: Props) => {
   const key = normalizeTagName(query);
   const isSelected = (option: TagOption) => value.some((tag) => tag.id === option.id);
 
-  // * Search every language, but label each suggestion with the current language's name
+  // * Match names in every language, but only suggest tags that have a name in the current one
   const suggestions = key
     ? options
-        .filter((option) => !isSelected(option))
         .flatMap((option) => {
-          const names = Object.entries(option.names);
-          const match = names.find(([, name]) => normalizeTagName(name).includes(key));
-          if (!match) return [];
-
-          const label = option.names[locale] ?? option.names.ja ?? names[0][1];
-          const hint = match[1] === label ? null : `${match[0]}: ${match[1]}`;
-          return [{ option, label, hint }];
+          const label = option.names[locale];
+          const matches = Object.values(option.names).some((name) => normalizeTagName(name).includes(key));
+          return label && matches && !isSelected(option) ? [{ option, label }] : [];
         })
         .slice(0, MAX_SUGGESTIONS)
     : [];
@@ -61,12 +56,8 @@ const TagInput = ({ value, locale, onChange }: Props) => {
     setActiveIndex(-1);
   };
 
-  const selectOption = (option: TagOption) => {
-    const name = option.names[locale];
-    onChange([
-      ...value,
-      name ? { id: option.id, name } : { id: option.id, name: option.names.ja ?? query.trim(), isFallback: true }
-    ]);
+  const selectOption = (option: TagOption, name: string) => {
+    onChange([...value, { id: option.id, name }]);
     reset();
   };
 
@@ -79,7 +70,7 @@ const TagInput = ({ value, locale, onChange }: Props) => {
     const duplicated = value.some((tag) => normalizeTagName(tag.name) === key || (existing && tag.id === existing.id));
 
     if (duplicated) return reset();
-    if (existing) return selectOption(existing);
+    if (existing) return selectOption(existing, existing.names[locale]!);
 
     onChange([...value, { name }]);
     reset();
@@ -97,7 +88,7 @@ const TagInput = ({ value, locale, onChange }: Props) => {
     } else if (e.key === "Enter") {
       e.preventDefault();
       const active = suggestions[activeIndex];
-      if (active) selectOption(active.option);
+      if (active) selectOption(active.option, active.label);
       else addTyped();
     } else if (e.key === "Escape") {
       reset();
@@ -145,17 +136,16 @@ const TagInput = ({ value, locale, onChange }: Props) => {
         id="tag-suggestions"
         role="listbox"
         className={suggestions.length ? "mt-1 border border-[#c1c6d7] rounded bg-white shadow-sm" : "hidden"}>
-        {suggestions.map(({ option, label, hint }, index) => (
+        {suggestions.map(({ option, label }, index) => (
           <li
             key={option.id}
             id={`tag-suggestion-${index}`}
             role="option"
             aria-selected={index === activeIndex}
             onMouseDown={(e) => e.preventDefault()}
-            onClick={() => selectOption(option)}
+            onClick={() => selectOption(option, label)}
             className={`px-3 py-1.5 text-[13px] text-[#1b1c1c] cursor-pointer hover:bg-[#f0f5ff] ${index === activeIndex ? "bg-[#f0f5ff]" : ""}`}>
             {label}
-            {hint && <span className="ml-2 text-[11px] text-gray-500">({hint})</span>}
           </li>
         ))}
       </ul>
