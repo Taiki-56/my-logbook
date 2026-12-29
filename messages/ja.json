@@ -343,7 +343,7 @@
       },
       "errors": {
         "required": "必須項目です。",
-        "requiredToPublish": "公開には必須です。",
+        "requiredToPublish": "公開時は必須です。",
         "tooLong": "{max}文字以内です。",
         "invalidUrl": "画像のURLが不正です。",
         "contentRequired": "公開する前に本文を入力してください。",

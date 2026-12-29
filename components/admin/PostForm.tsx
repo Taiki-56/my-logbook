@@ -58,7 +58,7 @@ const FieldError = ({ message }: { message?: string | false }) =>
   message ? (
     <p
       role="alert"
-      className="text-red-500 text-[11px]">
+      className="text-red-500 text-[11px] mt-1">
       {message}
     </p>
   ) : null;
@@ -341,7 +341,6 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
               <div>
                 <label className="block text-[11px] text-[#414754] tracking-[0.88px] mb-2">
                   Category
-                  <RequiredMark />
                 </label>
                 <select
                   {...register("category")}
@@ -428,7 +427,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
                 aria-required="true"
                 aria-invalid={!!errors.slug}
                 placeholder="your-url-slug"
-                className="w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded"
+                className="block w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded"
                 onBlur={(e) => {
                   register("slug").onBlur(e);
                   setValue("slug", slugify(e.target.value), { shouldValidate: true, shouldDirty: true });
@@ -461,11 +460,11 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
                   aria-invalid={!!seoTitleError}
                   type="text"
                   maxLength={60}
-                  className="w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded"
+                  className="block w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded"
                 />
-                <div className="flex items-start gap-2 mt-1">
+                <div className="flex items-start gap-2">
                   <FieldError message={seoTitleError} />
-                  <span className="ml-auto shrink-0 text-[11px] text-[#999]">{seoTitleLength}/60</span>
+                  <span className="ml-auto shrink-0 text-[11px] text-[#999] mt-1">{seoTitleLength}/60</span>
                 </div>
               </div>
               <div>
@@ -479,11 +478,11 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
                   aria-invalid={!!seoDescError}
                   maxLength={160}
                   rows={3}
-                  className="w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded resize-none"
+                  className="block w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded resize-none"
                 />
-                <div className="flex items-start gap-2 mt-1">
+                <div className="flex items-start gap-2">
                   <FieldError message={seoDescError} />
-                  <span className="ml-auto shrink-0 text-[11px] text-[#999]">{seoDescLength}/160</span>
+                  <span className="ml-auto shrink-0 text-[11px] text-[#999] mt-1">{seoDescLength}/160</span>
                 </div>
               </div>
             </div>
