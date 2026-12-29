@@ -72,6 +72,8 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
   const [editorAST, setEditorAST] = useState<Prisma.InputJsonValue | null>(initialData?.projectData ?? null);
   const [editorHtml, setEditorHtml] = useState<string>(initialData?.html ?? "");
   const [isUploading, setIsUploading] = useState(false);
+  // * Bumped after saving an edit so the tag input reloads its suggestions
+  const [saveCount, setSaveCount] = useState(0);
 
   const {
     register,
@@ -274,6 +276,9 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
         if (!res.success) {
           alert(`${t("errors.serverError")}\n${res.error}`);
         } else {
+          // * Newly created tags now have IDs, so renaming them will not create another tag
+          if (res.data) setValue("tags", res.data);
+          setSaveCount((count) => count + 1);
           alert("Changes saved successfully!");
         }
       } catch (error) {
@@ -439,6 +444,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
           <div className="bg-white border border-[#c1c6d7] rounded-lg p-4 shadow-sm">
             <h3 className="font-['Geist:Bold'] font-bold text-[11px] text-[#414754] tracking-[0.88px] mb-4">Tags</h3>
             <TagInput
+              key={saveCount}
               value={tags}
               locale={initialData?.locale ?? sourceData?.targetLang ?? "ja"}
               onChange={(next) => setValue("tags", next, { shouldDirty: true })}

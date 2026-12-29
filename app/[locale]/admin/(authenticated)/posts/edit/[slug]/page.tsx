@@ -1,5 +1,5 @@
 import PostForm from "@/components/admin/PostForm";
-import getTagName from "@/helpers/getTagName";
+import toTagInputs from "@/helpers/toTagInputs";
 import { getPostContentBySlug } from "@/services/post";
 import { Locale } from "@/types/config";
 import { Metadata } from "next";
@@ -27,11 +27,7 @@ const Page = async ({ params }: { params: Promise<{ slug: string }> | { slug: st
   const fetchData = await getPostContentBySlug(slug);
   if (!fetchData) notFound();
 
-  const mappedTags = fetchData.tags.map(({ tag }) => ({
-    id: tag.id,
-    name: getTagName(tag, fetchData.locale),
-    isFallback: !tag.contents.some((c) => c.locale === fetchData.locale)
-  }));
+  const mappedTags = toTagInputs(fetchData.tags, fetchData.locale);
 
   const initialData = {
     postId: fetchData.postId,

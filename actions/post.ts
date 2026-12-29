@@ -1,12 +1,14 @@
 "use server";
 
 import { redirect } from "@/i18n/navigation";
+import toTagInputs from "@/helpers/toTagInputs";
 import { auth } from "@/libs/auth";
 import { Prisma } from "@/libs/generated/client";
 import {
   CreateTranslatedPostInput,
   PostFormValues,
   SaveContentInput,
+  TagInput,
   postSchema,
   saveContentSchema,
   translatedPostSchema
@@ -111,9 +113,9 @@ const createTranslatedPostAction = async (input: CreateTranslatedPostInput): Pro
 /**
  * Validates and persists edits to an existing post on the `/edit/[slug]` page.
  * @param input - The post content, metadata, and locale to save.
- * @returns `{ success: true }` on success, or `{ success: false, error }` if auth/validation/database steps fail.
+ * @returns `{ success: true, data }` with the saved tags, or `{ success: false, error }` if a step fails.
  */
-const savePostAction = async (input: SaveContentInput): Promise<PostAction> => {
+const savePostAction = async (input: SaveContentInput): Promise<PostAction<TagInput[]>> => {
   const t = await getErrorTranslations();
 
   const session = await auth();
@@ -136,14 +138,17 @@ const savePostAction = async (input: SaveContentInput): Promise<PostAction> => {
 
   const safeData = JSON.parse(JSON.stringify(validated.data)) as SaveContentInput;
 
+  let savedTags: TagInput[];
+
   try {
-    await updatePost({
+    const saved = await updatePost({
       ...safeData,
       seoTitle: safeData.seoTitle ?? "",
       seoDescription: safeData.seoDescription ?? "",
       thumbnail: safeData.thumbnail ?? "",
       tags: safeData.tags
     });
+    savedTags = toTagInputs(saved.tags, safeData.locale);
   } catch (error) {
     if (error instanceof SlugTakenError) {
       return { success: false, error: t("slugTaken", { slug: error.slug }) };
@@ -159,7 +164,7 @@ const savePostAction = async (input: SaveContentInput): Promise<PostAction> => {
     console.warn("Revalidation failed after content update:", error);
   }
 
-  return { success: true };
+  return { success: true, data: savedTags };
 };
 
 /**

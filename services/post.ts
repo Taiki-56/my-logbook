@@ -430,7 +430,8 @@ const updatePost = async (payload: UpdatePost & { tags?: TagInput[]; category: C
           thumbnail: thumbnail === "" ? null : thumbnail
         }
       }
-    }
+    },
+    include: withTags
   });
 };
 
