@@ -171,37 +171,39 @@ const createTranslatedPost = async (
 
   const tagIds = await resolveTagIds(tags ?? [], targetLang);
 
-  // * Category and thumbnail belong to the post and are shared by every language
-  await prisma.post.update({
-    where: { id: postId },
-    data: { category, ...(thumbnail !== undefined && { thumbnail: thumbnail === "" ? null : thumbnail }) }
-  });
-
-  const updated = await prisma.postContent.upsert({
-    where: { postId_locale: { postId, locale: targetLang } },
-    update: {
-      title,
-      status,
-      slug,
-      html,
-      seoTitle,
-      seoDescription,
-      isFeatured,
-      tags: { deleteMany: {}, create: toTagLinks(tagIds) }
-    },
-    create: {
-      postId,
-      locale: targetLang,
-      title,
-      slug,
-      html,
-      seoTitle,
-      seoDescription,
-      status,
-      isFeatured: isFeatured ?? false,
-      tags: { create: toTagLinks(tagIds) }
-    }
-  });
+  // * Category and thumbnail belong to the post and are shared by every language.
+  // ! One transaction, so a failed translation save leaves the post unchanged
+  const [, updated] = await prisma.$transaction([
+    prisma.post.update({
+      where: { id: postId },
+      data: { category, ...(thumbnail !== undefined && { thumbnail: thumbnail === "" ? null : thumbnail }) }
+    }),
+    prisma.postContent.upsert({
+      where: { postId_locale: { postId, locale: targetLang } },
+      update: {
+        title,
+        status,
+        slug,
+        html,
+        seoTitle,
+        seoDescription,
+        isFeatured,
+        tags: { deleteMany: {}, create: toTagLinks(tagIds) }
+      },
+      create: {
+        postId,
+        locale: targetLang,
+        title,
+        slug,
+        html,
+        seoTitle,
+        seoDescription,
+        status,
+        isFeatured: isFeatured ?? false,
+        tags: { create: toTagLinks(tagIds) }
+      }
+    })
+  ]);
 
   const post = await prisma.post.findUnique({ where: { id: postId }, select: { authorId: true } });
   if (post?.authorId) {
