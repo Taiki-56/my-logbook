@@ -342,10 +342,11 @@
         "fallbackHint": "この言語の名前がまだありません"
       },
       "errors": {
-        "seoTitleRequired": "公開するにはメタタイトルが必要です。",
-        "seoDescriptionRequired": "公開するにはメタディスクリプションが必要です。",
-        "seoTitleTooLong": "メタタイトルは60文字以内にしてください。",
-        "seoDescriptionTooLong": "メタディスクリプションは160文字以内にしてください。",
+        "required": "必須項目です。",
+        "requiredToPublish": "公開には必須です。",
+        "tooLong": "{max}文字以内です。",
+        "invalidUrl": "画像のURLが不正です。",
+        "contentRequired": "公開する前に本文を入力してください。",
         "serverError": "サーバーエラー:",
         "slugTaken": "スラッグ「{slug}」は他の記事で使用されています。別のスラッグを指定してください。",
         "unauthorized": "ログインし直してください。",

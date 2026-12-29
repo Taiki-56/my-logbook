@@ -44,6 +44,25 @@ type PostFormProps = {
   };
 };
 
+// * Marks a field that must be filled in
+const RequiredMark = () => (
+  <span
+    aria-hidden="true"
+    className="text-red-500 ml-1">
+    *
+  </span>
+);
+
+// * Validation message shown under a field
+const FieldError = ({ message }: { message?: string | false }) =>
+  message ? (
+    <p
+      role="alert"
+      className="text-red-500 text-[11px]">
+      {message}
+    </p>
+  ) : null;
+
 /** Post editor form for the create/translate/edit flows described above. */
 const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
   const t = useTranslations("Admin.editor");
@@ -138,12 +157,14 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
 
   // * SEO fields are required only when the post is published
   const isPublished = watch("status") === "PUBLISHED";
-  // * Schema "custom" issues are the required checks; any other error here is the length limit
-  const seoTitleError =
-    errors.seoTitle && (errors.seoTitle.type !== "custom" ? "seoTitleTooLong" : isPublished && "seoTitleRequired");
-  const seoDescError =
-    errors.seoDescription &&
-    (errors.seoDescription.type !== "custom" ? "seoDescriptionTooLong" : isPublished && "seoDescriptionRequired");
+  // * Schema "custom" issues are the publish-only checks; any other SEO error is the length limit
+  const getSeoError = (error: typeof errors.seoTitle, max: number) => {
+    if (!error) return false;
+    if (error.type !== "custom") return t("errors.tooLong", { max });
+    return isPublished && t("errors.requiredToPublish");
+  };
+  const seoTitleError = getSeoError(errors.seoTitle, 60);
+  const seoDescError = getSeoError(errors.seoDescription, 160);
 
   const seoTitleLength = watch("seoTitle")?.length || 0;
   const seoDescLength = watch("seoDescription")?.length || 0;
@@ -184,7 +205,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
     if (data.status === "PUBLISHED") {
       const isEmptyEditor = !editorHtml || editorHtml === "<p></p>" || editorHtml === "";
       if (isEmptyEditor) {
-        alert("Please write the post content before publishing.");
+        alert(t("errors.contentRequired"));
         return;
       }
     }
@@ -279,13 +300,18 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
         className="flex flex-col lg:flex-row gap-6 p-4 lg:p-6 flex-1 min-h-0 items-stretch overflow-y-auto lg:overflow-hidden custom-scrollbar">
         <div className="w-full lg:flex-1 min-w-0 lg:h-full lg:overflow-y-auto flex flex-col pb-2 lg:pb-0 custom-scrollbar space-y-6">
           <div className="bg-white border border-[#c1c6d7] rounded-lg p-6 shadow-sm">
-            <input
-              {...register("title")}
-              type="text"
-              placeholder={t("titlePlaceholder") || "Enter post title..."}
-              className="w-full text-3xl lg:text-[36px] font-bold text-[#1b1c1c] outline-none font-['Liberation_Serif:Bold'] placeholder:text-gray-300 bg-transparent"
-            />
-            {errors.title && <p className="text-red-500 text-xs mt-1">{errors.title.message}</p>}
+            <div className="flex items-start">
+              <input
+                {...register("title")}
+                type="text"
+                aria-required="true"
+                aria-invalid={!!errors.title}
+                placeholder={t("titlePlaceholder") || "Enter post title..."}
+                className="flex-1 min-w-0 text-3xl lg:text-[36px] font-bold text-[#1b1c1c] outline-none font-['Liberation_Serif:Bold'] placeholder:text-gray-300 bg-transparent"
+              />
+              <RequiredMark />
+            </div>
+            <FieldError message={errors.title && t("errors.required")} />
           </div>
 
           <RichEditor
@@ -313,9 +339,14 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
               </div>
 
               <div>
-                <label className="block text-[11px] text-[#414754] tracking-[0.88px] mb-2">Category</label>
+                <label className="block text-[11px] text-[#414754] tracking-[0.88px] mb-2">
+                  Category
+                  <RequiredMark />
+                </label>
                 <select
                   {...register("category")}
+                  aria-required="true"
+                  aria-invalid={!!errors.category}
                   className="w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded bg-white">
                   <option
                     value=""
@@ -329,7 +360,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
                   <option value="TRAVEL">Travel</option>
                   <option value="LIFE">Life & Others</option>
                 </select>
-                {errors.category && <p className="text-red-500 text-xs mt-1">{errors.category.message}</p>}
+                <FieldError message={errors.category && t("errors.required")} />
               </div>
 
               <div className="pt-2 border-t border-[#f0f0f0]">
@@ -383,14 +414,19 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
                 onChange={handleThumbnailUpload}
               />
             </label>
-            {errors.thumbnail && <p className="text-red-500 text-xs mt-1">{errors.thumbnail.message}</p>}
+            <FieldError message={errors.thumbnail && t("errors.invalidUrl")} />
           </div>
           <div className="bg-white border border-[#c1c6d7] rounded-lg p-4 shadow-sm">
-            <h3 className="font-['Geist:Bold'] font-bold text-[11px] text-[#414754] tracking-[0.88px] mb-4">Slug</h3>
+            <h3 className="font-['Geist:Bold'] font-bold text-[11px] text-[#414754] tracking-[0.88px] mb-4">
+              Slug
+              <RequiredMark />
+            </h3>
             <div>
               <input
                 {...register("slug")}
                 type="text"
+                aria-required="true"
+                aria-invalid={!!errors.slug}
                 placeholder="your-url-slug"
                 className="w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded"
                 onBlur={(e) => {
@@ -398,7 +434,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
                   setValue("slug", slugify(e.target.value), { shouldValidate: true, shouldDirty: true });
                 }}
               />
-              {errors.slug && <p className="text-red-500 text-xs mt-1">{errors.slug.message}</p>}
+              <FieldError message={errors.slug && t("errors.required")} />
             </div>
           </div>
           <div className="bg-white border border-[#c1c6d7] rounded-lg p-4 shadow-sm">
@@ -417,7 +453,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
               <div>
                 <label className="block text-[11px] text-[#414754] tracking-[0.88px] mb-2">
                   {t("metaTitle")}
-                  {isPublished && <span className="text-red-500 ml-1">*</span>}
+                  {isPublished && <RequiredMark />}
                 </label>
                 <input
                   {...register("seoTitle")}
@@ -427,19 +463,15 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
                   maxLength={60}
                   className="w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded"
                 />
-                <div className="text-right text-[11px] text-[#999] mt-1">{seoTitleLength}/60</div>
-                {seoTitleError && (
-                  <p
-                    role="alert"
-                    className="text-red-500 text-xs mt-1">
-                    {t(`errors.${seoTitleError}`)}
-                  </p>
-                )}
+                <div className="flex items-start gap-2 mt-1">
+                  <FieldError message={seoTitleError} />
+                  <span className="ml-auto shrink-0 text-[11px] text-[#999]">{seoTitleLength}/60</span>
+                </div>
               </div>
               <div>
                 <label className="block text-[11px] text-[#414754] tracking-[0.88px] mb-2">
                   {t("metaDescription")}
-                  {isPublished && <span className="text-red-500 ml-1">*</span>}
+                  {isPublished && <RequiredMark />}
                 </label>
                 <textarea
                   {...register("seoDescription")}
@@ -449,14 +481,10 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
                   rows={3}
                   className="w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded resize-none"
                 />
-                <div className="text-right text-[11px] text-[#999] mt-1">{seoDescLength}/160</div>
-                {seoDescError && (
-                  <p
-                    role="alert"
-                    className="text-red-500 text-xs mt-1">
-                    {t(`errors.${seoDescError}`)}
-                  </p>
-                )}
+                <div className="flex items-start gap-2 mt-1">
+                  <FieldError message={seoDescError} />
+                  <span className="ml-auto shrink-0 text-[11px] text-[#999]">{seoDescLength}/160</span>
+                </div>
               </div>
             </div>
           </div>

@@ -345,10 +345,11 @@
         "fallbackHint": "Aún no tiene nombre en este idioma"
       },
       "errors": {
-        "seoTitleRequired": "El metatítulo es obligatorio para publicar.",
-        "seoDescriptionRequired": "La metadescripción es obligatoria para publicar.",
-        "seoTitleTooLong": "El metatítulo debe tener 60 caracteres como máximo.",
-        "seoDescriptionTooLong": "La metadescripción debe tener 160 caracteres como máximo.",
+        "required": "Campo obligatorio.",
+        "requiredToPublish": "Obligatorio para publicar.",
+        "tooLong": "Máximo {max} caracteres.",
+        "invalidUrl": "URL de imagen no válida.",
+        "contentRequired": "Escribe el contenido antes de publicar.",
         "serverError": "Error del servidor:",
         "slugTaken": "El slug «{slug}» ya está en uso en otro artículo. Elige uno diferente.",
         "unauthorized": "No autorizado. Inicia sesión.",

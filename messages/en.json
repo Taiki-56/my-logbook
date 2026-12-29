@@ -345,10 +345,11 @@
         "fallbackHint": "No name in this language yet"
       },
       "errors": {
-        "seoTitleRequired": "A meta title is required to publish.",
-        "seoDescriptionRequired": "A meta description is required to publish.",
-        "seoTitleTooLong": "The meta title must be 60 characters or less.",
-        "seoDescriptionTooLong": "The meta description must be 160 characters or less.",
+        "required": "This field is required.",
+        "requiredToPublish": "Required to publish.",
+        "tooLong": "Max. {max} characters.",
+        "invalidUrl": "Invalid image URL.",
+        "contentRequired": "Please write the post content before publishing.",
         "serverError": "Server Error:",
         "slugTaken": "The slug \"{slug}\" is already used by another post. Please choose a different one.",
         "unauthorized": "Unauthorized. Please log in.",
