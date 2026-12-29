@@ -63,7 +63,8 @@ const TagInput = ({ value, locale, onChange }: Props) => {
 
   const addTyped = () => {
     const name = query.trim();
-    if (!name) return;
+    // * A name made only of ignored characters (".", "-") has nothing to compare
+    if (!name || !key) return;
 
     // * Typing an existing name of this language selects that tag
     const existing = options.find((option) => normalizeTagName(option.names[locale] ?? "") === key);
