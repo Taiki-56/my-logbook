@@ -345,6 +345,10 @@
         "fallbackHint": "No name in this language yet"
       },
       "errors": {
+        "seoTitleRequired": "A meta title is required to publish.",
+        "seoDescriptionRequired": "A meta description is required to publish.",
+        "seoTitleTooLong": "The meta title must be 60 characters or less.",
+        "seoDescriptionTooLong": "The meta description must be 160 characters or less.",
         "serverError": "Server Error:",
         "slugTaken": "The slug \"{slug}\" is already used by another post. Please choose a different one.",
         "unauthorized": "Unauthorized. Please log in.",
@@ -369,7 +373,7 @@
       "publishSettings": "PUBLISH SETTINGS",
       "status": "Status",
       "draft": "Draft",
-      "published": "Published",
+      "published": "Public",
       "scheduled": "Scheduled",
       "visibility": "Visibility",
       "public": "Public",

@@ -345,6 +345,10 @@
         "fallbackHint": "Pas encore de nom dans cette langue"
       },
       "errors": {
+        "seoTitleRequired": "Un méta-titre est requis pour publier.",
+        "seoDescriptionRequired": "Une méta-description est requise pour publier.",
+        "seoTitleTooLong": "Le méta-titre doit contenir 60 caractères maximum.",
+        "seoDescriptionTooLong": "La méta-description doit contenir 160 caractères maximum.",
         "serverError": "Erreur du serveur\u00a0:",
         "slugTaken": "Le slug «\u00a0{slug}\u00a0» est déjà utilisé par un autre article. Veuillez en choisir un autre.",
         "unauthorized": "Accès non autorisé. Veuillez vous connecter.",
@@ -369,7 +373,7 @@
       "publishSettings": "PARAMÈTRES DE PUBLICATION",
       "status": "Statut",
       "draft": "Brouillon",
-      "published": "Publié",
+      "published": "Public",
       "scheduled": "Programmé",
       "visibility": "Visibilité",
       "public": "Public",

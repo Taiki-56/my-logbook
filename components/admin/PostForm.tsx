@@ -136,6 +136,15 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
   const currentThumbnail = watch("thumbnail");
   const tags = watch("tags") || [];
 
+  // * SEO fields are required only when the post is published
+  const isPublished = watch("status") === "PUBLISHED";
+  // * Schema "custom" issues are the required checks; any other error here is the length limit
+  const seoTitleError =
+    errors.seoTitle && (errors.seoTitle.type !== "custom" ? "seoTitleTooLong" : isPublished && "seoTitleRequired");
+  const seoDescError =
+    errors.seoDescription &&
+    (errors.seoDescription.type !== "custom" ? "seoDescriptionTooLong" : isPublished && "seoDescriptionRequired");
+
   const seoTitleLength = watch("seoTitle")?.length || 0;
   const seoDescLength = watch("seoDescription")?.length || 0;
 
@@ -406,26 +415,48 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
             </h3>
             <div className="space-y-4">
               <div>
-                <label className="block text-[11px] text-[#414754] tracking-[0.88px] mb-2">{t("metaTitle")}</label>
+                <label className="block text-[11px] text-[#414754] tracking-[0.88px] mb-2">
+                  {t("metaTitle")}
+                  {isPublished && <span className="text-red-500 ml-1">*</span>}
+                </label>
                 <input
                   {...register("seoTitle")}
+                  aria-required={isPublished}
+                  aria-invalid={!!seoTitleError}
                   type="text"
                   maxLength={60}
                   className="w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded"
                 />
                 <div className="text-right text-[11px] text-[#999] mt-1">{seoTitleLength}/60</div>
+                {seoTitleError && (
+                  <p
+                    role="alert"
+                    className="text-red-500 text-xs mt-1">
+                    {t(`errors.${seoTitleError}`)}
+                  </p>
+                )}
               </div>
               <div>
                 <label className="block text-[11px] text-[#414754] tracking-[0.88px] mb-2">
                   {t("metaDescription")}
+                  {isPublished && <span className="text-red-500 ml-1">*</span>}
                 </label>
                 <textarea
                   {...register("seoDescription")}
+                  aria-required={isPublished}
+                  aria-invalid={!!seoDescError}
                   maxLength={160}
                   rows={3}
                   className="w-full px-3 py-2 text-[13px] text-[#1b1c1c] border border-[#c1c6d7] rounded resize-none"
                 />
                 <div className="text-right text-[11px] text-[#999] mt-1">{seoDescLength}/160</div>
+                {seoDescError && (
+                  <p
+                    role="alert"
+                    className="text-red-500 text-xs mt-1">
+                    {t(`errors.${seoDescError}`)}
+                  </p>
+                )}
               </div>
             </div>
           </div>

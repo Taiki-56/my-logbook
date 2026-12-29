@@ -342,6 +342,10 @@
         "fallbackHint": "この言語の名前がまだありません"
       },
       "errors": {
+        "seoTitleRequired": "公開するにはメタタイトルが必要です。",
+        "seoDescriptionRequired": "公開するにはメタディスクリプションが必要です。",
+        "seoTitleTooLong": "メタタイトルは60文字以内にしてください。",
+        "seoDescriptionTooLong": "メタディスクリプションは160文字以内にしてください。",
         "serverError": "サーバーエラー:",
         "slugTaken": "スラッグ「{slug}」は他の記事で使用されています。別のスラッグを指定してください。",
         "unauthorized": "ログインし直してください。",
@@ -366,7 +370,7 @@
       "publishSettings": "公開設定",
       "status": "ステータス",
       "draft": "下書き",
-      "published": "公開済み",
+      "published": "公開",
       "scheduled": "予約投稿",
       "visibility": "表示設定",
       "public": "公開",

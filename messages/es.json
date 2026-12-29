@@ -345,6 +345,10 @@
         "fallbackHint": "Aún no tiene nombre en este idioma"
       },
       "errors": {
+        "seoTitleRequired": "El metatítulo es obligatorio para publicar.",
+        "seoDescriptionRequired": "La metadescripción es obligatoria para publicar.",
+        "seoTitleTooLong": "El metatítulo debe tener 60 caracteres como máximo.",
+        "seoDescriptionTooLong": "La metadescripción debe tener 160 caracteres como máximo.",
         "serverError": "Error del servidor:",
         "slugTaken": "El slug «{slug}» ya está en uso en otro artículo. Elige uno diferente.",
         "unauthorized": "No autorizado. Inicia sesión.",
@@ -369,7 +373,7 @@
       "publishSettings": "Configuración de publicación",
       "status": "Estado",
       "draft": "Borrador",
-      "published": "Publicado",
+      "published": "Público",
       "scheduled": "Programado",
       "visibility": "Visibilidad",
       "public": "Público",
