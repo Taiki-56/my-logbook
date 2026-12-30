@@ -21,6 +21,7 @@ const postTranslationPrompt = (targetLang: string, sourceContent: string) => {
        - You MUST replace actual line breaks with \\n to ensure valid JSON stringification.
     3. If the original data is null or an empty string, return null or an empty string exactly as is.
     4. Translate the original tags into ${targetLang} and include them in the "tags" array as objects with a "name" property.
+    5. Write every text field with the correct spelling of ${targetLang}, keeping all accents and special characters (e.g., é, è, à, ç, ñ, í, ¿, ¡). Never replace them with plain ASCII letters.
 
     【Translation Quality Guidelines】
     1. Tone & Voice Adaptation: Apply the most appropriate tone (e.g., "logical and professional" for tech, "friendly" for daily life, "energetic" for fitness).
@@ -34,7 +35,6 @@ const postTranslationPrompt = (targetLang: string, sourceContent: string) => {
       - Translate the "slug" field from the Source Data into ${targetLang} to create the new slug. Do NOT generate it from the title.
       - Keep it as concise as the original slug.
       - The slug MUST be in ${targetLang}, NOT English (unless ${targetLang} is English).
-      - Remove all accents/diacritics (e.g., é -> e, ç -> c, à -> a).
       - Use ONLY lowercase alphabet letters (a-z) and hyphens (-). Remove all other symbols.
       - ONLY IF ${targetLang} is "Japanese", use Romaji (e.g., kin-tore-nikki).    【Source Data】
     ${sourceContent}
@@ -63,6 +63,7 @@ const TagTranslationPrompt = (targetLang: string, sourceTags: string[]) => {
     【Rules】
     1. translatedName: Provide a natural-sounding tag name in ${targetLang}.
        - Keep technology and product names unchanged (e.g., React, Next.js, AWS).
+       - Keep all accents and special characters of ${targetLang}.
     2. translatedSlug: Generate a URL-friendly slug based on the translated tag name.
        - Use ONLY half-width lowercase letters, separate words with hyphens (-). No symbols allowed.
        - If the target language is "Japanese (ja)", the slug MUST be generated in "Romaji".
