@@ -5,6 +5,7 @@
  */
 
 import getTagName from "@/helpers/getTagName";
+import removeLatinAccents from "@/helpers/removeLatinAccents";
 import slugify from "@/helpers/slugify";
 import { TagInput } from "@/schemas/postSchema";
 import { findAvailableSlug, getSourcePost } from "@/services/post";
@@ -83,7 +84,7 @@ const translatePostAction = async (targetLang: Locale, postId: string): Promise<
     const thumbnail = sourcePost.post?.thumbnail;
 
     // * Slugs are unique across locales, so suggest a free one before the admin reviews the form
-    const slug = await findAvailableSlug(slugify(translatedData.slug), { postId, locale: targetLang });
+    const slug = await findAvailableSlug(slugify(removeLatinAccents(translatedData.slug)), { postId, locale: targetLang });
 
     // * 4. Merge the translated post data with the organized tag list and return it
     return {
