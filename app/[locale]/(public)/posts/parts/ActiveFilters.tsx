@@ -14,7 +14,7 @@ const ActiveFilters = ({ searchKeywords = [], activeTags = [] }: ActiveFiltersPr
     return null;
   }
 
-  //* 指定した検索キーワードを除外したURLを生成する関数
+  //* Builds the /posts URL with the given search keyword removed.
   const getRemoveKeywordUrl = (keywordToRemove: string) => {
     const params = new URLSearchParams();
     const newKeywords = searchKeywords.filter((k) => k !== keywordToRemove);
@@ -52,7 +52,7 @@ const ActiveFilters = ({ searchKeywords = [], activeTags = [] }: ActiveFiltersPr
           <Link
             href={getRemoveKeywordUrl(keyword)}
             className="size-4 rounded-xl flex items-center justify-center text-[#414754] hover:bg-[#e5e3e3] transition-colors"
-            aria-label={`Remove ${keyword}`}>
+            aria-label={t("removeFilter", { value: keyword })}>
             <CloseIcon />
           </Link>
         </div>
@@ -69,7 +69,7 @@ const ActiveFilters = ({ searchKeywords = [], activeTags = [] }: ActiveFiltersPr
           <Link
             href={getRemoveTagUrl(tag)}
             className="size-4 rounded-xl flex items-center justify-center text-[#001a43] hover:bg-[#b0c4f5] transition-colors"
-            aria-label={`Remove ${tag}`}>
+            aria-label={t("removeFilter", { value: tag })}>
             <CloseIcon />
           </Link>
         </div>

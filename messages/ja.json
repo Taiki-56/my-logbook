@@ -34,6 +34,7 @@
     "contact": "お問い合わせ"
   },
   "SearchBar": {
+    "button": "検索",
     "placeholder": "記事、タグ、トピックを検索..."
   },
   "NotFound": {
@@ -225,6 +226,13 @@
     }
   },
   "Posts": {
+    "searchResults": "「{query}」の検索結果",
+    "searchResultsWithTags": "「{query}」の検索結果 ({tags})",
+    "taggedPosts": "{tags} の記事",
+    "loadError": "記事を読み込めませんでした。時間をおいて再度お試しください。",
+    "noDescription": "説明はありません",
+    "noTitle": "無題",
+    "removeFilter": "「{value}」を解除",
     "pageTitle": "すべての投稿",
     "searchPrefix": "検索:",
     "tagPrefix": "タグ:",

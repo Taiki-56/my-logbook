@@ -34,6 +34,7 @@
     "contact": "Contact"
   },
   "SearchBar": {
+    "button": "Search",
     "placeholder": "Search articles, tags, topics..."
   },
   "NotFound": {
@@ -225,6 +226,13 @@
     }
   },
   "Posts": {
+    "searchResults": "Search results for “{query}”",
+    "searchResultsWithTags": "Search results for “{query}” ({tags})",
+    "taggedPosts": "Posts tagged {tags}",
+    "loadError": "We couldn't load the posts. Please try again later.",
+    "noDescription": "No description",
+    "noTitle": "Untitled",
+    "removeFilter": "Remove {value}",
     "pageTitle": "All Posts",
     "searchPrefix": "Search:",
     "tagPrefix": "Tag:",

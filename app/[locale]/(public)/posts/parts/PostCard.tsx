@@ -3,6 +3,7 @@ import ClockIcon from "@/components/ui/ClockIcon";
 import { Link } from "@/i18n/navigation";
 import DEFAULT_POST_IMAGE from "@/libs/constants";
 import { DisplayPost } from "@/types/post";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 
 interface PostCardProps {
@@ -12,6 +13,8 @@ interface PostCardProps {
 
 /** Post preview card used on the posts list page, in either a grid or horizontal layout. */
 const PostCard = ({ post, layout = "grid" }: PostCardProps) => {
+  const t = useTranslations("Posts");
+
   if (layout === "grid") {
     return (
       <div className="bg-[#fbf9f8] border border-transparent rounded-sm hover:shadow-md transition-shadow p-2.25 flex flex-col gap-4 relative group">
@@ -48,7 +51,7 @@ const PostCard = ({ post, layout = "grid" }: PostCardProps) => {
           </h3>
 
           <p className="mt-2 font-['Noto_Sans_JP'] font-medium text-[14px] lg:text-base leading-relaxed lg:leading-6 text-[#414754] line-clamp-2">
-            {post.description || "説明はありません"}
+            {post.description || t("noDescription")}
           </p>
 
           <div className="mt-2 flex gap-2 items-start pt-2 flex-wrap pointer-events-auto z-20">

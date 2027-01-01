@@ -49,7 +49,7 @@ const SearchBar = () => {
         className="absolute left-4 top-1/2 -translate-y-1/2 cursor-pointer flex items-center justify-center p-1"
         onClick={handleSearch}
         role="button"
-        aria-label="検索">
+        aria-label={t("button")}>
         <svg
           width="18"
           height="18"

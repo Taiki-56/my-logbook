@@ -34,6 +34,7 @@
     "contact": "Contact"
   },
   "SearchBar": {
+    "button": "Rechercher",
     "placeholder": "Rechercher des articles, des tags, des sujets..."
   },
   "NotFound": {
@@ -225,9 +226,16 @@
     }
   },
   "Posts": {
+    "searchResults": "Résultats pour «\u00a0{query}\u00a0»",
+    "searchResultsWithTags": "Résultats pour «\u00a0{query}\u00a0» ({tags})",
+    "taggedPosts": "Articles avec {tags}",
+    "loadError": "Impossible de charger les articles. Veuillez réessayer plus tard.",
+    "noDescription": "Aucune description",
+    "noTitle": "Sans titre",
+    "removeFilter": "Retirer {value}",
     "pageTitle": "Tous les articles",
-    "searchPrefix": "Recherche:",
-    "tagPrefix": "Tag:",
+    "searchPrefix": "Recherche\u00a0:",
+    "tagPrefix": "Tag\u00a0:",
     "clear": "Effacer",
     "activeFilters": "FILTRES ACTIFS",
     "readTime": "min de lecture",

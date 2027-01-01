@@ -34,6 +34,7 @@
     "contact": "Contacto"
   },
   "SearchBar": {
+    "button": "Buscar",
     "placeholder": "Buscar artículos, etiquetas, temas..."
   },
   "NotFound": {
@@ -225,6 +226,13 @@
     }
   },
   "Posts": {
+    "searchResults": "Resultados para «{query}»",
+    "searchResultsWithTags": "Resultados para «{query}» ({tags})",
+    "taggedPosts": "Artículos con {tags}",
+    "loadError": "No se pudieron cargar los artículos. Inténtalo de nuevo más tarde.",
+    "noDescription": "Sin descripción",
+    "noTitle": "Sin título",
+    "removeFilter": "Quitar {value}",
     "pageTitle": "Todas las publicaciones",
     "searchPrefix": "Búsqueda:",
     "tagPrefix": "Etiqueta:",
