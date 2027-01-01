@@ -260,13 +260,18 @@
     },
     "featuredPosts": "注目の記事",
     "slug": {
+      "tocWidget": {
+        "heading": "目次"
+      },
       "postContent": {
         "noContent": "本文がありません。"
       },
       "authorWidget": {
+        "heading": "著者",
         "description": "ソフトウェアエンジニアリングやAIの探求から、ボディビル初出場への挑戦、音楽、料理、異文化への旅まで。枠に囚われず、日々の「面白い」を好奇心の赴くままに形にする記録を発信しています。"
       },
       "tagsWidget": {
+        "heading": "タグ",
         "noTags": "タグがありません"
       }
     }

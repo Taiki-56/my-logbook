@@ -21,7 +21,7 @@ const AuthorWidget = async () => {
             cy="7"
             r="4"></circle>
         </svg>
-        Author
+        {t("heading")}
       </h3>
       <Link
         href="/about"

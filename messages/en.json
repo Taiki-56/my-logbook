@@ -260,13 +260,18 @@
     },
     "featuredPosts": "Featured Posts",
     "slug": {
+      "tocWidget": {
+        "heading": "Table of Contents"
+      },
       "postContent": {
         "noContent": "No content available."
       },
       "authorWidget": {
+        "heading": "Author",
         "description": "From exploring software engineering and AI, to challenging my first bodybuilding competition, music, cooking, and traveling to diverse cultures. Unbound by conventions, I share records of shaping my daily fascinations driven purely by curiosity."
       },
       "tagsWidget": {
+        "heading": "Tags",
         "noTags": "No tags available"
       }
     }

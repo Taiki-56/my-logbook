@@ -260,13 +260,18 @@
     },
     "featuredPosts": "Articles en vedette",
     "slug": {
+      "tocWidget": {
+        "heading": "Sommaire"
+      },
       "postContent": {
         "noContent": "Aucun contenu disponible."
       },
       "authorWidget": {
+        "heading": "Auteur",
         "description": "De l'exploration de l'ingénierie logicielle et de l'IA à mon premier concours de culturisme, en passant par la musique, la cuisine et la découverte de différentes cultures. Sans m'enfermer dans un cadre, je partage ici mes expériences pour donner vie à mes curiosités quotidiennes."
       },
       "tagsWidget": {
+        "heading": "Tags",
         "noTags": "Aucun tag disponible"
       }
     }

@@ -28,7 +28,7 @@ const TagsWidget = async ({ tags }: Props) => {
             x2="7.01"
             y2="7"></line>
         </svg>
-        Tags
+        {t("heading")}
       </h3>
       <div className="flex flex-wrap gap-2">
         {tags.map((pt) => {

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 // * Shape of a single table-of-contents entry
@@ -15,6 +16,7 @@ type TocItem = {
  * Assigns anchor ids to headings that lack one and computes hierarchical numbering.
  */
 const TocWidget = () => {
+  const t = useTranslations("Posts.slug.tocWidget");
   const [toc, setToc] = useState<TocItem[]>([]);
 
   useEffect(() => {
@@ -120,7 +122,7 @@ const TocWidget = () => {
             x2="3.01"
             y2="18"></line>
         </svg>
-        Table of Contents
+        {t("heading")}
       </h3>
       <ul className="space-y-4 text-[14px] text-[#414754]">
         {toc.map((item) => (
