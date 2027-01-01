@@ -236,6 +236,8 @@ cp .env.example .env
 
 Set `NEXT_PUBLIC_SITE_URL` to the public URL of the site, without a trailing slash. `sitemap.xml` and `robots.txt` use it (default: `http://localhost:3000`). On Vercel, add it to the Production environment.
 
+For the AWS trial deploy (`AWS_DATABASE_URL` and the `cdk` scripts), see [docs/architecture/aws-migration.md](docs/architecture/aws-migration.md).
+
 To use the contact form, also set the following (see `.env.example`):
 
 | Variable            | Description                                                                                         |
@@ -523,6 +525,8 @@ cp .env.example .env
 ```
 
 `NEXT_PUBLIC_SITE_URL` には、サイトの公開 URL を末尾の `/` なしで設定してください。`sitemap.xml` と `robots.txt` で使います（未設定の場合は `http://localhost:3000`）。Vercel では Production 環境に登録します。
+
+AWS への試験デプロイ（`AWS_DATABASE_URL` と `cdk` スクリプト）は [docs/architecture/aws-migration.md](docs/architecture/aws-migration.md) を参照してください。
 
 お問い合わせフォームを使う場合は、以下も設定してください（`.env.example` 参照）。
 

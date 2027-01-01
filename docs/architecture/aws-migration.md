@@ -45,19 +45,60 @@ flowchart LR
 | ECS Fargate | Always-on cost |
 | Aurora Serverless v2 | Roughly USD 5-12 per month (estimate) |
 
+## Compatibility check (2027-01-02)
+
+Checked against the `cdk-nextjs` 0.8.10 documentation and a local `cdk synth`. Nothing has been deployed.
+
+| Item | Result |
+|---|---|
+| Next.js 16.5.3, Node.js 26 | Within the requirements (16.4.5+, 22.2+) |
+| Construct | `NextjsGlobalFunctions`: Lambda (zip, no Docker) + CloudFront + S3 + DynamoDB |
+| Prisma | Uses the `pg` driver adapter, so no Prisma engine binary is needed |
+| `bcrypt`, `sharp` | Linux binaries are in the package; loading them on Lambda is untested |
+| Fixed-cost resources | None in the template (no NAT Gateway, load balancer or WAF) |
+| Request bodies from a browser | Signed by a wrapper that `cdk-nextjs` adds, so Server Actions need no change |
+
+Settings the app needs, all in `infra/app.ts`:
+
+- `cdk-nextjs` copies `.env` into the Lambda package. `infra/removeEnvFiles.ts` deletes it before zipping and
+  fails the build if the staged layout changes.
+- Lambda and CloudFront time out after 30 seconds by default; both are raised to 60 for AI translation.
+- `AUTH_TRUST_HOST=true` for Auth.js behind CloudFront.
+- `maxDuration` in `vercel.json` and in routes is ignored on AWS.
+
 ## Estimated monthly cost
 
-About USD 1-3, excluding the domain. This is an unverified estimate: check the generated CloudFormation
-template for fixed-cost resources (for example a NAT Gateway) before the first deploy.
+About USD 0.5-1 at the current traffic, excluding the domain. This is an estimate, not a measurement.
+
+| Service | Expected cost |
+|---|---|
+| Lambda | Within the free tier (1M requests and 400,000 GB-seconds per month) |
+| CloudFront | Within the [always-free tier](https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/) (1 TB and 10M requests per month) |
+| [Secrets Manager](https://aws.amazon.com/secrets-manager/pricing/) | USD 0.40 (one secret) |
+| S3, DynamoDB, CloudWatch Logs | A few cents |
+
+- The AWS account must be on the **Paid plan**: a [Free plan](https://aws.amazon.com/free/) account closes after
+  6 months or when its credits run out.
+- The CloudFront flat-rate Free plan lists no custom caching rules, which Next.js needs, so use pay-as-you-go.
+- Pointing the apex domain at CloudFront may require Route 53 (USD 0.50 per month); decide at the DNS switch.
+
+## Trial deploy
+
+Requires AWS CLI 2.32+ and an IAM user allowed to use `aws login` (`SignInLocalDevelopmentAccess`).
+
+1. Set `AWS_DATABASE_URL` in `.env` to the Supabase transaction pooler URL (port 6543).
+2. `aws login`
+3. `pnpm aws:secrets` saves the runtime secrets to Secrets Manager (`my-logbook/app`).
+4. `pnpm cdk bootstrap` (once per account and region)
+5. Stop `pnpm dev`, then `pnpm cdk diff` and `pnpm cdk deploy`.
+
+Redeploy after changing a secret. `pnpm cdk destroy` removes the stack; the secret and the bootstrap stack stay.
 
 ## Constraints and open questions
 
-- `cdk-nextjs` is marked experimental: pin its version.
-- It requires Next.js 16.4.5+ and Node.js 22.2+.
-- `proxy.ts` support is unconfirmed.
+- `cdk-nextjs` is marked experimental: its version is pinned.
+- `proxy.ts` routing, admin login, post editing, the contact form and translation duration are untested on AWS.
 - Lambda limits request payloads to 6 MB, but image uploads currently allow 10 MB: upload directly to S3.
-- AI translation may exceed the default CloudFront origin timeout: measure it.
-- Database connections from Lambda should go through the Supabase connection pooler.
 - The backup bucket must block public access, expire old objects, and be restore-tested. Dumps must never
   appear in GitHub artifacts or logs, because this repository is public.
 
