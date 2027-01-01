@@ -308,6 +308,17 @@ const getLatestPosts = async (locale: Locale): Promise<DisplayPost[]> => {
 };
 
 /**
+ * Retrieves the slug and last update of every published language version, for the sitemap.
+ */
+const getSitemapContents = async () => {
+  return await prisma.postContent.findMany({
+    where: { status: "PUBLISHED" },
+    select: { postId: true, locale: true, slug: true, updatedAt: true },
+    orderBy: { createdAt: "desc" }
+  });
+};
+
+/**
  * Retrieves all posts with their localization statuses for the admin dashboard.
  * Maps the data to an aggregated view showing status across all supported languages.
  */
@@ -452,6 +463,7 @@ export {
   getPublishedPostBySlug,
   getPostContentBySlug,
   getPublishedPosts,
+  getSitemapContents,
   getSourcePost,
   SlugTakenError,
   updatePost

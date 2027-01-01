@@ -5,5 +5,9 @@ export const routing = defineRouting({
   locales: ["ja", "en", "fr", "es"],
 
   // Used when no locale matches
-  defaultLocale: "ja"
+  defaultLocale: "ja",
+
+  // ! The automatic Link header assumes the same slug in every locale, which is wrong for posts.
+  // * hreflang alternates are declared in app/sitemap.ts instead.
+  alternateLinks: false
 });
