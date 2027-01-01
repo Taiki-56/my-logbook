@@ -25,6 +25,7 @@
     "privacyDescription": "MyLogbookにおける個人情報の取り扱いについて説明します。"
   },
   "Common": {
+    "readTimeShort": "{minutes}分",
     "siteName": "Chronicle",
     "minRead": "分"
   },

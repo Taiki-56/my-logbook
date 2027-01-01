@@ -14,6 +14,7 @@ import { CreateTranslatedPostInput, PostFormValues, TagInput } from "@/schemas/p
 import { resolveTagIds } from "@/services/tag";
 import { Locale } from "@/types/config";
 import { AdminDisplayPost, DisplayPost, PopularTagView, PostWithRelations, UpdatePost } from "@/types/post";
+import { getTranslations } from "next-intl/server";
 
 // * ==========================================
 // * Internal Helpers
@@ -92,15 +93,16 @@ const updateStreak = async (authorId: string) => {
 };
 
 // * Formats raw database post relations into a clean DisplayPost object for the UI.
-const formatToDisplayPost = (post: PostWithRelations): DisplayPost => {
+const formatToDisplayPost = (post: PostWithRelations, locale: Locale, untitled: string): DisplayPost => {
   const content = post.contents[0];
 
   return {
     id: post.id,
     category: post.category,
-    date: post.createdAt.toLocaleDateString("ja-JP", { month: "short", day: "numeric" }),
-    readTime: "5 min read",
-    title: content?.title || "No Title",
+    date: post.createdAt.toLocaleDateString(locale, { month: "short", day: "numeric" }),
+    // TODO: Placeholder until the read time is calculated from the post body
+    readTime: "5",
+    title: content?.title || untitled,
     description: content?.seoDescription || "",
     tags: content?.tags.map(({ tag }) => getTagName(tag, content.locale)) ?? [],
     thumbnail: post.thumbnail || "",
@@ -282,7 +284,8 @@ const getFeaturedPosts = async (locale: Locale, limit?: number): Promise<Display
       contents: { where: { locale }, include: withTags }
     }
   });
-  return rawPosts.map(formatToDisplayPost);
+  const t = await getTranslations({ locale, namespace: "Posts" });
+  return rawPosts.map((post) => formatToDisplayPost(post, locale, t("noTitle")));
 };
 
 /**
@@ -300,7 +303,8 @@ const getLatestPosts = async (locale: Locale): Promise<DisplayPost[]> => {
       contents: { where: { locale }, include: withTags }
     }
   });
-  return rawPosts.map(formatToDisplayPost);
+  const t = await getTranslations({ locale, namespace: "Posts" });
+  return rawPosts.map((post) => formatToDisplayPost(post, locale, t("noTitle")));
 };
 
 /**

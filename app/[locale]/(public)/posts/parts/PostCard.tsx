@@ -15,6 +15,7 @@ interface PostCardProps {
 const PostCard = ({ post, layout = "grid" }: PostCardProps) => {
   const t = useTranslations("Posts");
   const tCategory = useTranslations("Category");
+  const tCommon = useTranslations("Common");
 
   if (layout === "grid") {
     return (
@@ -108,7 +109,7 @@ const PostCard = ({ post, layout = "grid" }: PostCardProps) => {
           <div className="flex gap-1 items-center">
             <ClockIcon />
             <span className="font-['JetBrains_Mono'] font-normal text-[11px] sm:text-xs text-[#5e5e5e]">
-              {post.readTime} min
+              {tCommon("readTimeShort", { minutes: post.readTime })}
             </span>
           </div>
         </div>

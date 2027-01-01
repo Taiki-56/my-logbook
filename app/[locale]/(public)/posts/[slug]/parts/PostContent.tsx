@@ -1,6 +1,6 @@
 import DEFAULT_POST_IMAGE from "@/libs/constants";
 import { PostWithRelations } from "@/types/post";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 type Props = {
@@ -11,6 +11,7 @@ type Props = {
 /** Renders the post: title, meta info, thumbnail, and the post's HTML body. */
 const PostContent = async ({ post, displayContent }: Props) => {
   const t = await getTranslations("Posts.slug.postContent");
+  const locale = await getLocale();
 
   return (
     <article className="lg:col-span-8 bg-white rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-[#e4e2e2] overflow-hidden flex flex-col">
@@ -18,7 +19,7 @@ const PostContent = async ({ post, displayContent }: Props) => {
       <header className="px-4 pt-6 sm:px-6 sm:pt-8 md:px-10 md:pt-10 lg:px-12 lg:pt-12">
         <div className="flex items-center gap-3 text-[#5e5e5e] font-['JetBrains_Mono'] text-xs sm:text-sm mb-3 sm:mb-4">
           <time dateTime={post.createdAt.toISOString()}>
-            {new Date(post.createdAt).toLocaleDateString("ja-JP", {
+            {new Date(post.createdAt).toLocaleDateString(locale, {
               year: "numeric",
               month: "long",
               day: "numeric"

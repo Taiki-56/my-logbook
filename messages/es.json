@@ -25,6 +25,7 @@
     "privacyDescription": "Cómo trata MyLogbook los datos personales."
   },
   "Common": {
+    "readTimeShort": "{minutes} min",
     "siteName": "Chronicle",
     "minRead": "min"
   },

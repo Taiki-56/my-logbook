@@ -97,7 +97,7 @@ const Page = async (props: Props) => {
 
       return {
         id: post.id,
-        date: new Date(post.createdAt).toLocaleDateString("ja-JP"),
+        date: new Date(post.createdAt).toLocaleDateString(locale),
         readTime: "5",
         title: content?.title || t("noTitle"),
         description: content?.seoDescription || null,
