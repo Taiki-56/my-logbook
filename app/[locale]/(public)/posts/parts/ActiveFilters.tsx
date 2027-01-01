@@ -5,9 +5,11 @@ import { useTranslations } from "next-intl";
 interface ActiveFiltersProps {
   searchKeywords?: string[];
   activeTags?: string[];
+  // * Display name per tag slug, because the URL holds the language-neutral slug
+  tagNames?: Record<string, string>;
 }
 
-const ActiveFilters = ({ searchKeywords = [], activeTags = [] }: ActiveFiltersProps) => {
+const ActiveFilters = ({ searchKeywords = [], activeTags = [], tagNames = {} }: ActiveFiltersProps) => {
   const t = useTranslations("Posts");
 
   if (searchKeywords.length === 0 && activeTags.length === 0) {
@@ -64,12 +66,12 @@ const ActiveFilters = ({ searchKeywords = [], activeTags = [] }: ActiveFiltersPr
           key={`tag-${index}`}
           className="bg-[#d8e2ff] border border-[#0058c3] rounded-xl px-3.25 py-1.25 flex items-center gap-2">
           <span className="font-['JetBrains_Mono'] font-medium text-[14px] leading-[19.6px] text-[#001a43] whitespace-nowrap">
-            {t("tagPrefix")} {tag}
+            {t("tagPrefix")} {tagNames[tag] ?? tag}
           </span>
           <Link
             href={getRemoveTagUrl(tag)}
             className="size-4 rounded-xl flex items-center justify-center text-[#001a43] hover:bg-[#b0c4f5] transition-colors"
-            aria-label={t("removeFilter", { value: tag })}>
+            aria-label={t("removeFilter", { value: tagNames[tag] ?? tag })}>
             <CloseIcon />
           </Link>
         </div>
