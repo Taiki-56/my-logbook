@@ -14,6 +14,7 @@ interface PostCardProps {
 /** Post preview card used on the posts list page, in either a grid or horizontal layout. */
 const PostCard = ({ post, layout = "grid" }: PostCardProps) => {
   const t = useTranslations("Posts");
+  const tCategory = useTranslations("Category");
 
   if (layout === "grid") {
     return (
@@ -91,7 +92,7 @@ const PostCard = ({ post, layout = "grid" }: PostCardProps) => {
       <div className="flex flex-col gap-1.5 justify-center p-3 sm:p-4 flex-1 z-10 pointer-events-none">
         {post.category && (
           <div className="font-['JetBrains_Mono'] font-normal text-xs text-[#0058c3] uppercase tracking-wider">
-            {post.category}
+            {tCategory(post.category)}
           </div>
         )}
         <h3 className="font-['Noto_Sans_JP'] font-medium text-[15px] sm:text-base leading-snug text-[#1b1c1c] line-clamp-2 group-hover:text-[#0058c3] transition-colors">

@@ -33,6 +33,15 @@
     "about": "プロフィール",
     "contact": "お問い合わせ"
   },
+  "Category": {
+    "TECH": "テクノロジー",
+    "WORK": "仕事",
+    "FITNESS": "フィットネス",
+    "FOOD": "グルメ",
+    "TRAVEL": "旅行",
+    "LIFE": "ライフ",
+    "BLOG": "ブログ"
+  },
   "SearchBar": {
     "button": "検索",
     "placeholder": "記事、タグ、トピックを検索..."

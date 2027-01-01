@@ -33,6 +33,15 @@
     "about": "Perfil",
     "contact": "Contacto"
   },
+  "Category": {
+    "TECH": "Tecnología",
+    "WORK": "Trabajo",
+    "FITNESS": "Fitness",
+    "FOOD": "Comida",
+    "TRAVEL": "Viajes",
+    "LIFE": "Vida",
+    "BLOG": "Blog"
+  },
   "SearchBar": {
     "button": "Buscar",
     "placeholder": "Buscar artículos, etiquetas, temas..."
