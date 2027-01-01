@@ -25,6 +25,7 @@
     "privacyDescription": "Comment MyLogbook traite les données personnelles."
   },
   "Common": {
+    "readTimeShort": "{minutes}\u00a0min",
     "siteName": "Chronicle",
     "minRead": "min de lecture"
   },
@@ -33,7 +34,17 @@
     "about": "À propos",
     "contact": "Contact"
   },
+  "Category": {
+    "TECH": "Journal de dev",
+    "WORK": "Travail",
+    "FITNESS": "Fitness",
+    "FOOD": "Cuisine",
+    "TRAVEL": "Voyage",
+    "LIFE": "Vie",
+    "BLOG": "Blog"
+  },
   "SearchBar": {
+    "button": "Rechercher",
     "placeholder": "Rechercher des articles, des tags, des sujets..."
   },
   "NotFound": {
@@ -225,9 +236,16 @@
     }
   },
   "Posts": {
+    "searchResults": "Résultats pour «\u00a0{query}\u00a0»",
+    "searchResultsWithTags": "Résultats pour «\u00a0{query}\u00a0» ({tags})",
+    "taggedPosts": "Articles avec {tags}",
+    "loadError": "Impossible de charger les articles. Veuillez réessayer plus tard.",
+    "noDescription": "Aucune description",
+    "noTitle": "Sans titre",
+    "removeFilter": "Retirer {value}",
     "pageTitle": "Tous les articles",
-    "searchPrefix": "Recherche:",
-    "tagPrefix": "Tag:",
+    "searchPrefix": "Recherche\u00a0:",
+    "tagPrefix": "Tag\u00a0:",
     "clear": "Effacer",
     "activeFilters": "FILTRES ACTIFS",
     "readTime": "min de lecture",
@@ -242,13 +260,18 @@
     },
     "featuredPosts": "Articles en vedette",
     "slug": {
+      "tocWidget": {
+        "heading": "Sommaire"
+      },
       "postContent": {
         "noContent": "Aucun contenu disponible."
       },
       "authorWidget": {
+        "heading": "Auteur",
         "description": "De l'exploration de l'ingénierie logicielle et de l'IA à mon premier concours de culturisme, en passant par la musique, la cuisine et la découverte de différentes cultures. Sans m'enfermer dans un cadre, je partage ici mes expériences pour donner vie à mes curiosités quotidiennes."
       },
       "tagsWidget": {
+        "heading": "Tags",
         "noTags": "Aucun tag disponible"
       }
     }

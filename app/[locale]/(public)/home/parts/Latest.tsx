@@ -11,6 +11,7 @@ type Props = {
 /** Renders the home page's "Latest posts" list. */
 const Latest = ({ posts }: Props) => {
   const t = useTranslations("Home.latest");
+  const tCategory = useTranslations("Category");
 
   if (!posts || posts.length === 0) return null;
 
@@ -51,7 +52,7 @@ const Latest = ({ posts }: Props) => {
               </p>
               <div className="flex gap-1 lg:gap-2 items-center">
                 <span className="font-['JetBrains_Mono'] font-medium text-[11px] sm:text-sm text-[#0058c3] uppercase leading-[19.6px] tracking-wider">
-                  {post.category}
+                  {tCategory(post.category)}
                 </span>
                 <span className="font-['Noto_Sans_JP'] lg:font-['JetBrains_Mono'] font-normal text-[11px] lg:text-[13px] text-[#707581] lg:text-[#414754] leading-normal lg:leading-[20.8px]">
                   {post.date}

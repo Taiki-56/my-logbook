@@ -71,7 +71,14 @@ const Page = async (props: Props) => {
   } else {
     const res = await getPublishedPostsAction(locale);
     if (!res.success || !res.data) {
-      return <div>エラーが発生しました。:{res.error}</div>;
+      // ! Never render res.error: it can expose database details to readers (the action already logs it)
+      return (
+        <div
+          role="alert"
+          className="max-w-400 w-full mx-auto px-4 lg:px-35 py-8 lg:py-16 text-[#414754]">
+          {t("loadError")}
+        </div>
+      );
     }
 
     viewPosts = res.data.map((post) => {
@@ -90,9 +97,9 @@ const Page = async (props: Props) => {
 
       return {
         id: post.id,
-        date: new Date(post.createdAt).toLocaleDateString("ja-JP"),
+        date: new Date(post.createdAt).toLocaleDateString(locale),
         readTime: "5",
-        title: content?.title || "No Title",
+        title: content?.title || t("noTitle"),
         description: content?.seoDescription || null,
         tags: localizedTags,
         thumbnail: post.thumbnail || DEFAULT_POST_IMAGE,
@@ -136,18 +143,19 @@ const Page = async (props: Props) => {
     return activeTags.map((slug) => uniqueTagsMap.get(slug) || decodeURIComponent(slug));
   };
 
+  const query = searchKeywords.join(" ");
+  const tagList = getActiveTagNames()
+    .map((tag) => `#${tag}`)
+    .join(", ");
+
   if (isFeaturedOnly) {
-    dynamicPageTitle = t("featuredPosts") || "注目の記事";
+    dynamicPageTitle = t("featuredPosts");
   } else if (searchKeywords.length > 0 && activeTags.length > 0) {
-    dynamicPageTitle = `「${searchKeywords.join(" ")}」の検索結果 (${getActiveTagNames()
-      .map((tag) => `#${tag}`)
-      .join(", ")})`;
+    dynamicPageTitle = t("searchResultsWithTags", { query, tags: tagList });
   } else if (searchKeywords.length > 0) {
-    dynamicPageTitle = `「${searchKeywords.join(" ")}」の検索結果`;
+    dynamicPageTitle = t("searchResults", { query });
   } else if (activeTags.length > 0) {
-    dynamicPageTitle = `${getActiveTagNames()
-      .map((tag) => `#${tag}`)
-      .join(", ")} の記事`;
+    dynamicPageTitle = t("taggedPosts", { tags: tagList });
   }
 
   return (

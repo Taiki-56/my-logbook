@@ -17,6 +17,8 @@ type Props = {
  */
 const Featured = ({ posts }: Props) => {
   const t = useTranslations("Home.featured");
+  const tCategory = useTranslations("Category");
+  const tCommon = useTranslations("Common");
 
   if (!posts || posts.length === 0) return null;
 
@@ -68,7 +70,7 @@ const Featured = ({ posts }: Props) => {
               </p>
               <div className="flex flex-wrap gap-1.5 items-center">
                 <span className="font-['JetBrains_Mono'] font-medium text-[10px] sm:text-xs text-[#0058c3] uppercase tracking-wider">
-                  {post.category}
+                  {tCategory(post.category)}
                 </span>
                 <span className="text-[#c1c6d7] text-[10px]">•</span>
                 <span className="font-['Noto_Sans_JP'] font-normal text-[10px] sm:text-xs text-[#707581] leading-normal">
@@ -77,7 +79,7 @@ const Featured = ({ posts }: Props) => {
                 <span className="text-[#c1c6d7] text-[10px]">•</span>
                 <span className="font-['Noto_Sans_JP'] font-normal text-[10px] sm:text-xs text-[#707581] leading-normal flex items-center gap-1">
                   <ClockIcon />
-                  {post.readTime.toString().replace(" read", "")} min
+                  {tCommon("readTimeShort", { minutes: post.readTime })}
                 </span>
               </div>
               <div className="flex gap-1.5 flex-wrap mt-auto pt-2 pointer-events-auto z-20">

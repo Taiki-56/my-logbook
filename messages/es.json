@@ -25,6 +25,7 @@
     "privacyDescription": "Cómo trata MyLogbook los datos personales."
   },
   "Common": {
+    "readTimeShort": "{minutes} min",
     "siteName": "Chronicle",
     "minRead": "min"
   },
@@ -33,7 +34,17 @@
     "about": "Perfil",
     "contact": "Contacto"
   },
+  "Category": {
+    "TECH": "Diario de desarrollo",
+    "WORK": "Trabajo",
+    "FITNESS": "Fitness",
+    "FOOD": "Comida",
+    "TRAVEL": "Viajes",
+    "LIFE": "Vida",
+    "BLOG": "Blog"
+  },
   "SearchBar": {
+    "button": "Buscar",
     "placeholder": "Buscar artículos, etiquetas, temas..."
   },
   "NotFound": {
@@ -225,6 +236,13 @@
     }
   },
   "Posts": {
+    "searchResults": "Resultados para «{query}»",
+    "searchResultsWithTags": "Resultados para «{query}» ({tags})",
+    "taggedPosts": "Artículos con {tags}",
+    "loadError": "No se pudieron cargar los artículos. Inténtalo de nuevo más tarde.",
+    "noDescription": "Sin descripción",
+    "noTitle": "Sin título",
+    "removeFilter": "Quitar {value}",
     "pageTitle": "Todas las publicaciones",
     "searchPrefix": "Búsqueda:",
     "tagPrefix": "Etiqueta:",
@@ -242,13 +260,18 @@
     },
     "featuredPosts": "Artículos destacados",
     "slug": {
+      "tocWidget": {
+        "heading": "Índice"
+      },
       "postContent": {
         "noContent": "No hay contenido disponible."
       },
       "authorWidget": {
+        "heading": "Autor",
         "description": "Desde la exploración de la ingeniería de software y la IA hasta el desafío de mi primer torneo de culturismo, pasando por la música, la cocina y los viajes a diferentes culturas. Sin limitarme a un solo molde, comparto registros de cómo doy forma a mis fascinaciones diarias guiado por la curiosidad."
       },
       "tagsWidget": {
+        "heading": "Etiquetas",
         "noTags": "No hay etiquetas"
       }
     }

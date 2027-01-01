@@ -25,6 +25,7 @@
     "privacyDescription": "How MyLogbook handles personal information."
   },
   "Common": {
+    "readTimeShort": "{minutes} min",
     "siteName": "Chronicle",
     "minRead": "min read"
   },
@@ -33,7 +34,17 @@
     "about": "About",
     "contact": "Contact"
   },
+  "Category": {
+    "TECH": "Dev Log",
+    "WORK": "Work",
+    "FITNESS": "Fitness",
+    "FOOD": "Food",
+    "TRAVEL": "Travel",
+    "LIFE": "Life",
+    "BLOG": "Blog"
+  },
   "SearchBar": {
+    "button": "Search",
     "placeholder": "Search articles, tags, topics..."
   },
   "NotFound": {
@@ -225,6 +236,13 @@
     }
   },
   "Posts": {
+    "searchResults": "Search results for “{query}”",
+    "searchResultsWithTags": "Search results for “{query}” ({tags})",
+    "taggedPosts": "Posts tagged {tags}",
+    "loadError": "We couldn't load the posts. Please try again later.",
+    "noDescription": "No description",
+    "noTitle": "Untitled",
+    "removeFilter": "Remove {value}",
     "pageTitle": "All Posts",
     "searchPrefix": "Search:",
     "tagPrefix": "Tag:",
@@ -242,13 +260,18 @@
     },
     "featuredPosts": "Featured Posts",
     "slug": {
+      "tocWidget": {
+        "heading": "Table of Contents"
+      },
       "postContent": {
         "noContent": "No content available."
       },
       "authorWidget": {
+        "heading": "Author",
         "description": "From exploring software engineering and AI, to challenging my first bodybuilding competition, music, cooking, and traveling to diverse cultures. Unbound by conventions, I share records of shaping my daily fascinations driven purely by curiosity."
       },
       "tagsWidget": {
+        "heading": "Tags",
         "noTags": "No tags available"
       }
     }

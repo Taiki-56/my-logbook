@@ -5,16 +5,18 @@ import { useTranslations } from "next-intl";
 interface ActiveFiltersProps {
   searchKeywords?: string[];
   activeTags?: string[];
+  // * Display name per tag slug, because the URL holds the language-neutral slug
+  tagNames?: Record<string, string>;
 }
 
-const ActiveFilters = ({ searchKeywords = [], activeTags = [] }: ActiveFiltersProps) => {
+const ActiveFilters = ({ searchKeywords = [], activeTags = [], tagNames = {} }: ActiveFiltersProps) => {
   const t = useTranslations("Posts");
 
   if (searchKeywords.length === 0 && activeTags.length === 0) {
     return null;
   }
 
-  //* 指定した検索キーワードを除外したURLを生成する関数
+  //* Builds the /posts URL with the given search keyword removed.
   const getRemoveKeywordUrl = (keywordToRemove: string) => {
     const params = new URLSearchParams();
     const newKeywords = searchKeywords.filter((k) => k !== keywordToRemove);
@@ -52,7 +54,7 @@ const ActiveFilters = ({ searchKeywords = [], activeTags = [] }: ActiveFiltersPr
           <Link
             href={getRemoveKeywordUrl(keyword)}
             className="size-4 rounded-xl flex items-center justify-center text-[#414754] hover:bg-[#e5e3e3] transition-colors"
-            aria-label={`Remove ${keyword}`}>
+            aria-label={t("removeFilter", { value: keyword })}>
             <CloseIcon />
           </Link>
         </div>
@@ -64,12 +66,12 @@ const ActiveFilters = ({ searchKeywords = [], activeTags = [] }: ActiveFiltersPr
           key={`tag-${index}`}
           className="bg-[#d8e2ff] border border-[#0058c3] rounded-xl px-3.25 py-1.25 flex items-center gap-2">
           <span className="font-['JetBrains_Mono'] font-medium text-[14px] leading-[19.6px] text-[#001a43] whitespace-nowrap">
-            {t("tagPrefix")} {tag}
+            {t("tagPrefix")} {tagNames[tag] ?? tag}
           </span>
           <Link
             href={getRemoveTagUrl(tag)}
             className="size-4 rounded-xl flex items-center justify-center text-[#001a43] hover:bg-[#b0c4f5] transition-colors"
-            aria-label={`Remove ${tag}`}>
+            aria-label={t("removeFilter", { value: tagNames[tag] ?? tag })}>
             <CloseIcon />
           </Link>
         </div>

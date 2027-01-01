@@ -66,6 +66,7 @@ const PageHeader = async ({ title, allAvailableTags, activeTags, searchKeywords,
         <ActiveFilters
           searchKeywords={searchKeywords}
           activeTags={activeTags}
+          tagNames={Object.fromEntries(allAvailableTags.map(({ slug, name }) => [slug, name]))}
         />
       </div>
     </div>
