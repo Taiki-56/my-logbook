@@ -35,7 +35,7 @@
     "contact": "Contact"
   },
   "Category": {
-    "TECH": "Journal de dev",
+    "DEVLOG": "Journal de dev",
     "WORK": "Travail",
     "FITNESS": "Fitness",
     "FOOD": "Cuisine",

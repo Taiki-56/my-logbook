@@ -10,7 +10,7 @@ import { Prisma } from "@/libs/generated/client";
 import { routingLocales } from "@/types/config";
 import * as z from "zod";
 
-const CATEGORY_VALUES = ["TECH", "WORK", "FITNESS", "FOOD", "TRAVEL", "LIFE"] as const;
+const CATEGORY_VALUES = ["DEVLOG", "WORK", "FITNESS", "FOOD", "TRAVEL", "LIFE"] as const;
 const STATUS_VALUES = ["DRAFT", "PUBLISHED"] as const;
 
 // * A selected tag. Without an id it is matched or created by name when saved.
