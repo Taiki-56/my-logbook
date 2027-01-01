@@ -13,7 +13,7 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   // * Override default ignores to exclude build artifacts and environment typings
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"])
+  globalIgnores([".next/**", "out/**", "build/**", "cdk.out/**", "next-env.d.ts"])
 ]);
 
 export default eslintConfig;

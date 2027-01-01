@@ -141,6 +141,18 @@ importers:
       '@types/uuid':
         specifier: ^11.0.0
         version: 11.0.0
+      aws-cdk:
+        specifier: 2.1153.0
+        version: 2.1153.0
+      aws-cdk-lib:
+        specifier: 2.280.1
+        version: 2.280.1(constructs@10.8.1)
+      cdk-nextjs:
+        specifier: 0.8.10
+        version: 0.8.10(aws-cdk-lib@2.280.1(constructs@10.8.1))(constructs@10.8.1)
+      constructs:
+        specifier: 10.8.1
+        version: 10.8.1
       eslint:
         specifier: ^9
         version: 9.39.4(jiti@2.7.0)
@@ -184,6 +196,19 @@ packages:
     resolution: {integrity: sha512-jZbpVAO6PTc9zNtdTWc0RLWG8qap4iMc54/3oWaWbuKdj92wHxzPrs3HivWB2mB9975GPW0l3YM/wFUWiUlTlg==}
     peerDependencies:
       '@prisma/client': '>=2.26.0 || >=3 || >=4 || >=5 || >=6'
+
+  '@aws-cdk/asset-awscli-v1@2.2.298':
+    resolution: {integrity: sha512-RdZtjdGvEU2LXxjtXWKpWgaacFELzUzr/dLv+a7CdlfVqEtieDPDJi29XhxRlNkLk0pKt3N23dBFLE1ELZkbLA==}
+
+  '@aws-cdk/asset-node-proxy-agent-v6@2.1.3':
+    resolution: {integrity: sha512-98We1QWfin9vtuuQtNFhIIAEWb8CreyYTAP0Vn8HqSBoNiFJM9nZgifJeQawT9Wq0NX1HCNFlxCyTccIrK1PSA==}
+
+  '@aws-cdk/cloud-assembly-schema@56.4.0':
+    resolution: {integrity: sha512-HJAhdsMdoP549K6w+AMNX5XiToL5Vafkxkc1mIiKPbizwi6N7RwEqMDttKbUPHns2aambDzJVwEP+RXNYMzkdA==}
+    engines: {node: '>= 22.0.0'}
+    bundledDependencies:
+      - jsonschema
+      - semver
 
   '@babel/code-frame@7.29.7':
     resolution: {integrity: sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==}
@@ -1980,6 +2005,30 @@ packages:
     resolution: {integrity: sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==}
     engines: {node: '>= 0.4'}
 
+  aws-cdk-lib@2.280.1:
+    resolution: {integrity: sha512-BLhuR9WWnO7UwUA3ZaXZIbaEs6kAbSPL1idPMY3GXSR67dFn4ayal6OJdKNm4vbzNGX7RoFQUjQbSmm51Flkpg==}
+    engines: {node: '>= 20.0.0'}
+    peerDependencies:
+      constructs: ^10.5.0
+    bundledDependencies:
+      - '@aws/cloudformation-validate'
+      - '@balena/dockerignore'
+      - '@aws-cdk/cloud-assembly-api'
+      - case
+      - fs-extra
+      - ignore
+      - jsonschema
+      - minimatch
+      - punycode
+      - semver
+      - yaml
+      - mime-types
+
+  aws-cdk@2.1153.0:
+    resolution: {integrity: sha512-oOHVKMMDnZ6ANjq4wa4QPEXQ60SLo/djBKhNW7gWapHp8E9dGNoCLxal2IKLcwCL1uzKIpraTga/6rL4vfcstw==}
+    engines: {node: '>= 22.0.0'}
+    hasBin: true
+
   aws-ssl-profiles@1.1.2:
     resolution: {integrity: sha512-NZKeq9AfyQvEeNlN0zSYAaWrmBffJh3IELMZfRpJVWgrpEbtEpnjvzqBPf+mxoI287JohRDoa+/nsfqqiZmF6g==}
     engines: {node: '>= 6.0.0'}
@@ -2063,6 +2112,13 @@ packages:
   caniuse-lite@1.0.30001793:
     resolution: {integrity: sha512-iwSsYWaCOoh26cV8NwNRViHlrfUvYsHDfRVcbtmw0Kg6PJIZZXwMkj1442FYLBGkeUf1juAsU3DTfxW579mrPA==}
 
+  cdk-nextjs@0.8.10:
+    resolution: {integrity: sha512-Lub87rOnrcCxBdL6ejxFANaey2ADGgVpyozO/r50qrMNBp2xHe9E4z+C4LjYmvJR2Y2rOix7jwgekxO0s+t/3g==}
+    engines: {node: '>= 22.2.0'}
+    peerDependencies:
+      aws-cdk-lib: ^2.276.0
+      constructs: ^10.5.1
+
   chalk@4.1.2:
     resolution: {integrity: sha512-oKnbhFyRIXpUuez8iBMmyEa4nbj4IOQyuhc/wy9kY7/WVPcwIO9VA668Pu8RkO7+0G76SLROeyw9CpQ061i4mA==}
     engines: {node: '>=10'}
@@ -2090,6 +2146,9 @@ packages:
 
   confbox@0.2.4:
     resolution: {integrity: sha512-ysOGlgTFbN2/Y6Cg3Iye8YKulHw+R2fNXHrgSmXISQdMnomY6eNDprVdW9R5xBguEqI954+S6709UyiO7B+6OQ==}
+
+  constructs@10.8.1:
+    resolution: {integrity: sha512-98yGXYyhePqPYh3cYu8nzBERmAhC0DONe3UD03okK0nehZ7hYP4wgZuf02a04+uOWxnTJ5Rpp5m0GRNpwyLGGA==}
 
   convert-source-map@2.0.0:
     resolution: {integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==}
@@ -3832,6 +3891,12 @@ snapshots:
       - '@simplewebauthn/server'
       - nodemailer
 
+  '@aws-cdk/asset-awscli-v1@2.2.298': {}
+
+  '@aws-cdk/asset-node-proxy-agent-v6@2.1.3': {}
+
+  '@aws-cdk/cloud-assembly-schema@56.4.0': {}
+
   '@babel/code-frame@7.29.7':
     dependencies:
       '@babel/helper-validator-identifier': 7.29.7
@@ -5455,6 +5520,15 @@ snapshots:
     dependencies:
       possible-typed-array-names: 1.1.0
 
+  aws-cdk-lib@2.280.1(constructs@10.8.1):
+    dependencies:
+      '@aws-cdk/asset-awscli-v1': 2.2.298
+      '@aws-cdk/asset-node-proxy-agent-v6': 2.1.3
+      '@aws-cdk/cloud-assembly-schema': 56.4.0
+      constructs: 10.8.1
+
+  aws-cdk@2.1153.0: {}
+
   aws-ssl-profiles@1.1.2: {}
 
   axe-core@4.12.0: {}
@@ -5537,6 +5611,11 @@ snapshots:
 
   caniuse-lite@1.0.30001793: {}
 
+  cdk-nextjs@0.8.10(aws-cdk-lib@2.280.1(constructs@10.8.1))(constructs@10.8.1):
+    dependencies:
+      aws-cdk-lib: 2.280.1(constructs@10.8.1)
+      constructs: 10.8.1
+
   chalk@4.1.2:
     dependencies:
       ansi-styles: 4.3.0
@@ -5561,6 +5640,8 @@ snapshots:
   concat-map@0.0.1: {}
 
   confbox@0.2.4: {}
+
+  constructs@10.8.1: {}
 
   convert-source-map@2.0.0: {}
 
