@@ -357,7 +357,7 @@ const PostForm = ({ mode, sourceData, initialData }: PostFormProps) => {
                     disabled>
                     Select a category
                   </option>
-                  <option value="TECH">Technology</option>
+                  <option value="DEVLOG">Dev Log</option>
                   <option value="WORK">Work & Career</option>
                   <option value="FITNESS">Fitness</option>
                   <option value="FOOD">Food</option>

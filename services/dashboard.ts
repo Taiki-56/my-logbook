@@ -62,7 +62,7 @@ const getDashboardStats = async (authorId: string) => {
 
   const totalCategoryPosts = totalPostsCount || 1;
   const categoryColors: Record<string, string> = {
-    TECH: "bg-[#0058c3]",
+    DEVLOG: "bg-[#0058c3]",
     FITNESS: "bg-[#1b1c1c]",
     FOOD: "bg-[#e5a00d]",
     TRAVEL: "bg-[#10b981]",

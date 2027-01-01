@@ -35,7 +35,7 @@
     "contact": "Contact"
   },
   "Category": {
-    "TECH": "Dev Log",
+    "DEVLOG": "Dev Log",
     "WORK": "Work",
     "FITNESS": "Fitness",
     "FOOD": "Food",

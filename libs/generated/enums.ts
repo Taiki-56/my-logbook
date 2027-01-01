@@ -18,7 +18,7 @@ export type PostStatus = (typeof PostStatus)[keyof typeof PostStatus]
 
 
 export const Category = {
-  TECH: 'TECH',
+  DEVLOG: 'DEVLOG',
   WORK: 'WORK',
   FITNESS: 'FITNESS',
   FOOD: 'FOOD',
