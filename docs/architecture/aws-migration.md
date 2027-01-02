@@ -1,6 +1,6 @@
 # AWS Migration: Architecture Design
 
-- Status: Accepted (not implemented yet)
+- Status: Accepted (trial deploy passed; DNS still points to the current host)
 - Date: 2026-12-23
 
 ## Goals
@@ -47,14 +47,14 @@ flowchart LR
 
 ## Compatibility check (2027-01-02)
 
-Checked against the `cdk-nextjs` 0.8.10 documentation and a local `cdk synth`. Nothing has been deployed.
+Checked against the `cdk-nextjs` 0.8.10 documentation and a local `cdk synth`, before the trial deploy.
 
 | Item | Result |
 |---|---|
 | Next.js 16.5.3, Node.js 26 | Within the requirements (16.4.5+, 22.2+) |
 | Construct | `NextjsGlobalFunctions`: Lambda (zip, no Docker) + CloudFront + S3 + DynamoDB |
 | Prisma | Uses the `pg` driver adapter, so no Prisma engine binary is needed |
-| `bcrypt`, `sharp` | Linux binaries are in the package; loading them on Lambda is untested |
+| `bcrypt`, `sharp` | Linux binaries are in the package |
 | Fixed-cost resources | None in the template (no NAT Gateway, load balancer or WAF) |
 | Request bodies from a browser | Signed by a wrapper that `cdk-nextjs` adds, so Server Actions need no change |
 
@@ -84,20 +84,30 @@ About USD 0.5-1 at the current traffic, excluding the domain. This is an estimat
 
 ## Trial deploy
 
-Requires AWS CLI 2.32+ and an IAM user allowed to use `aws login` (`SignInLocalDevelopmentAccess`).
+Requires AWS CLI credentials for an IAM user. Prefer `aws login` (AWS CLI 2.32+, `SignInLocalDevelopmentAccess`)
+over long-lived access keys.
 
 1. Set `AWS_DATABASE_URL` in `.env` to the Supabase transaction pooler URL (port 6543).
-2. `aws login`
+2. `aws login` (skip if the CLI already has credentials)
 3. `pnpm aws:secrets` saves the runtime secrets to Secrets Manager (`my-logbook/app`).
 4. `pnpm cdk bootstrap` (once per account and region)
 5. Stop `pnpm dev`, then `pnpm cdk diff` and `pnpm cdk deploy`.
 
 Redeploy after changing a secret. `pnpm cdk destroy` removes the stack; the secret and the bootstrap stack stay.
 
+## Trial deploy result (2027-01-02): go
+
+| Check | Result |
+|---|---|
+| Public pages in four locales, sitemap, robots.txt, static assets | Passed |
+| `proxy.ts` redirects, compared with the current host | Same behavior |
+| Admin login, post saving, image upload, AI translation | Passed |
+| Contact form (notification and auto-reply) | Passed |
+| Lambda logs | No errors or timeouts; longest request 6.7 s, peak memory 355 MB |
+
 ## Constraints and open questions
 
 - `cdk-nextjs` is marked experimental: its version is pinned.
-- `proxy.ts` routing, admin login, post editing, the contact form and translation duration are untested on AWS.
 - Lambda limits request payloads to 6 MB, but image uploads currently allow 10 MB: upload directly to S3.
 - The backup bucket must block public access, expire old objects, and be restore-tested. Dumps must never
   appear in GitHub artifacts or logs, because this repository is public.
